@@ -1,0 +1,934 @@
+{
+  "dual_ma": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "双均线策略",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 973579.26,
+    "total_return": -2.64,
+    "sharpe_ratio": -4.7763,
+    "max_drawdown": 2.76,
+    "total_trades": 2,
+    "win_rate": 0.0,
+    "trade_list": [
+      {
+        "date": "2024-12-16",
+        "buy_date": "2024-12-13",
+        "buy_price": 1471.75,
+        "buy_size": 638,
+        "sell_price": 1444.2,
+        "sell_size": 638,
+        "pnl": -17573.87,
+        "pnlcomm": -19434.25
+      }
+    ]
+  },
+  "rsi": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "RSI超买超卖",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 1147659.46,
+    "total_return": 14.77,
+    "sharpe_ratio": 0.3036,
+    "max_drawdown": 28.45,
+    "total_trades": 7,
+    "win_rate": 57.14,
+    "trade_list": [
+      {
+        "date": "2021-05-26",
+        "buy_date": "2021-05-10",
+        "buy_price": 1665.41,
+        "buy_size": 569,
+        "sell_price": 1935.36,
+        "sell_size": 569,
+        "pnl": 153603.66,
+        "pnlcomm": 151554.82
+      },
+      {
+        "date": "2021-09-28",
+        "buy_date": "2021-07-26",
+        "buy_price": 1662.51,
+        "buy_size": 650,
+        "sell_price": 1635.08,
+        "sell_size": 650,
+        "pnl": -17828.38,
+        "pnlcomm": -19971.81
+      },
+      {
+        "date": "2022-06-09",
+        "buy_date": "2022-02-25",
+        "buy_price": 1570.49,
+        "buy_size": 688,
+        "sell_price": 1656.31,
+        "sell_size": 688,
+        "pnl": 59046.88,
+        "pnlcomm": 56826.84
+      },
+      {
+        "date": "2022-12-07",
+        "buy_date": "2022-08-25",
+        "buy_price": 1662.56,
+        "buy_size": 680,
+        "sell_price": 1500.51,
+        "sell_size": 680,
+        "pnl": -110189.56,
+        "pnlcomm": -112340.45
+      },
+      {
+        "date": "2023-06-19",
+        "buy_date": "2023-04-13",
+        "buy_price": 1530.67,
+        "buy_size": 666,
+        "sell_price": 1621.24,
+        "sell_size": 666,
+        "pnl": 60321.02,
+        "pnlcomm": 58221.85
+      },
+      {
+        "date": "2024-05-07",
+        "buy_date": "2023-10-17",
+        "buy_price": 1599.23,
+        "buy_size": 677,
+        "sell_price": 1642.6,
+        "sell_size": 677,
+        "pnl": 29366.29,
+        "pnlcomm": 27171.56
+      },
+      {
+        "date": "2024-09-27",
+        "buy_date": "2024-05-31",
+        "buy_price": 1535.36,
+        "buy_size": 719,
+        "sell_price": 1519.21,
+        "sell_size": 719,
+        "pnl": -11607.12,
+        "pnlcomm": -13803.36
+      }
+    ]
+  },
+  "macd": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "MACD策略",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 1220828.01,
+    "total_return": 22.08,
+    "sharpe_ratio": 0.9897,
+    "max_drawdown": 15.53,
+    "total_trades": 17,
+    "win_rate": 41.18,
+    "trade_list": [
+      {
+        "date": "2020-06-09",
+        "buy_date": "2020-06-03",
+        "buy_price": 1225.97,
+        "buy_size": 777,
+        "sell_price": 1219.91,
+        "sell_size": 777,
+        "pnl": -4712.41,
+        "pnlcomm": -6612.86
+      },
+      {
+        "date": "2020-07-21",
+        "buy_date": "2020-06-24",
+        "buy_price": 1282.89,
+        "buy_size": 738,
+        "sell_price": 1443.33,
+        "sell_size": 738,
+        "pnl": 118404.76,
+        "pnlcomm": 116392.81
+      },
+      {
+        "date": "2020-09-09",
+        "buy_date": "2020-08-26",
+        "buy_price": 1519.9,
+        "buy_size": 696,
+        "sell_price": 1489.81,
+        "sell_size": 696,
+        "pnl": -20943.53,
+        "pnlcomm": -23038.29
+      },
+      {
+        "date": "2020-12-25",
+        "buy_date": "2020-12-04",
+        "buy_price": 1535.68,
+        "buy_size": 673,
+        "sell_price": 1580.37,
+        "sell_size": 673,
+        "pnl": 30079.24,
+        "pnlcomm": 27982.13
+      },
+      {
+        "date": "2021-01-20",
+        "buy_date": "2020-12-31",
+        "buy_price": 1701.34,
+        "buy_size": 625,
+        "sell_price": 1760.07,
+        "sell_size": 625,
+        "pnl": 36704.69,
+        "pnlcomm": 34541.31
+      },
+      {
+        "date": "2021-02-25",
+        "buy_date": "2021-02-05",
+        "buy_price": 2037.93,
+        "buy_size": 536,
+        "sell_price": 1936.25,
+        "sell_size": 536,
+        "pnl": -54499.13,
+        "pnlcomm": -56629.29
+      },
+      {
+        "date": "2021-10-26",
+        "buy_date": "2021-10-25",
+        "buy_price": 1663.39,
+        "buy_size": 617,
+        "sell_price": 1649.26,
+        "sell_size": 617,
+        "pnl": -8718.2,
+        "pnlcomm": -10762.11
+      },
+      {
+        "date": "2021-12-22",
+        "buy_date": "2021-11-23",
+        "buy_price": 1638.62,
+        "buy_size": 626,
+        "sell_price": 1804.96,
+        "sell_size": 626,
+        "pnl": 104128.34,
+        "pnlcomm": 101972.66
+      },
+      {
+        "date": "2021-12-29",
+        "buy_date": "2021-12-27",
+        "buy_price": 1918.21,
+        "buy_size": 579,
+        "sell_price": 1902.28,
+        "sell_size": 579,
+        "pnl": -9221.21,
+        "pnlcomm": -11433.27
+      },
+      {
+        "date": "2022-05-11",
+        "buy_date": "2022-04-28",
+        "buy_price": 1586.42,
+        "buy_size": 701,
+        "sell_price": 1552.79,
+        "sell_size": 701,
+        "pnl": -23568.85,
+        "pnlcomm": -25769.44
+      },
+      {
+        "date": "2022-07-08",
+        "buy_date": "2022-06-01",
+        "buy_price": 1594.38,
+        "buy_size": 682,
+        "sell_price": 1793.13,
+        "sell_size": 682,
+        "pnl": 135547.96,
+        "pnlcomm": 133237.68
+      },
+      {
+        "date": "2023-01-31",
+        "buy_date": "2023-01-09",
+        "buy_price": 1662.0,
+        "buy_size": 744,
+        "sell_price": 1717.7,
+        "sell_size": 744,
+        "pnl": 41442.17,
+        "pnlcomm": 38927.67
+      },
+      {
+        "date": "2023-08-14",
+        "buy_date": "2023-07-13",
+        "buy_price": 1583.59,
+        "buy_size": 794,
+        "sell_price": 1664.52,
+        "sell_size": 794,
+        "pnl": 64263.34,
+        "pnlcomm": 61684.34
+      },
+      {
+        "date": "2023-09-11",
+        "buy_date": "2023-09-04",
+        "buy_price": 1712.89,
+        "buy_size": 770,
+        "sell_price": 1662.68,
+        "sell_size": 770,
+        "pnl": -38662.87,
+        "pnlcomm": -41262.07
+      },
+      {
+        "date": "2023-12-04",
+        "buy_date": "2023-12-01",
+        "buy_price": 1645.49,
+        "buy_size": 772,
+        "sell_price": 1618.8,
+        "sell_size": 772,
+        "pnl": -20609.86,
+        "pnlcomm": -23129.9
+      },
+      {
+        "date": "2024-03-21",
+        "buy_date": "2024-03-13",
+        "buy_price": 1618.59,
+        "buy_size": 770,
+        "sell_price": 1588.94,
+        "sell_size": 770,
+        "pnl": -22827.95,
+        "pnlcomm": -25297.74
+      },
+      {
+        "date": "2024-11-14",
+        "buy_date": "2024-11-08",
+        "buy_price": 1577.03,
+        "buy_size": 783,
+        "sell_price": 1490.73,
+        "sell_size": 783,
+        "pnl": -67573.58,
+        "pnlcomm": -69975.64
+      }
+    ]
+  },
+  "bollinger": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "布林带策略",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 1200026.51,
+    "total_return": 20.0,
+    "sharpe_ratio": 1.3592,
+    "max_drawdown": 12.51,
+    "total_trades": 6,
+    "win_rate": 50.0,
+    "trade_list": [
+      {
+        "date": "2021-08-18",
+        "buy_date": "2021-07-29",
+        "buy_price": 1601.47,
+        "buy_size": 606,
+        "sell_price": 1437.47,
+        "sell_size": 606,
+        "pnl": -99380.68,
+        "pnlcomm": -101222.28
+      },
+      {
+        "date": "2023-06-16",
+        "buy_date": "2023-06-02",
+        "buy_price": 1489.91,
+        "buy_size": 576,
+        "sell_price": 1591.35,
+        "sell_size": 576,
+        "pnl": 58429.87,
+        "pnlcomm": 56655.07
+      },
+      {
+        "date": "2024-01-18",
+        "buy_date": "2023-10-23",
+        "buy_price": 1498.96,
+        "buy_size": 599,
+        "sell_price": 1464.19,
+        "sell_size": 599,
+        "pnl": -20825.16,
+        "pnlcomm": -22600.09
+      },
+      {
+        "date": "2024-05-07",
+        "buy_date": "2024-04-12",
+        "buy_price": 1535.82,
+        "buy_size": 578,
+        "sell_price": 1642.6,
+        "sell_size": 578,
+        "pnl": 61720.01,
+        "pnlcomm": 59882.88
+      },
+      {
+        "date": "2024-06-19",
+        "buy_date": "2024-06-13",
+        "buy_price": 1466.77,
+        "buy_size": 645,
+        "sell_price": 1422.35,
+        "sell_size": 645,
+        "pnl": -28648.57,
+        "pnlcomm": -30512.05
+      },
+      {
+        "date": "2024-09-27",
+        "buy_date": "2024-09-23",
+        "buy_price": 1203.98,
+        "buy_size": 761,
+        "sell_price": 1519.21,
+        "sell_size": 761,
+        "pnl": 239895.35,
+        "pnlcomm": 237823.0
+      }
+    ]
+  },
+  "momentum": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "动量策略",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 1280333.01,
+    "total_return": 28.03,
+    "sharpe_ratio": 0.5404,
+    "max_drawdown": 34.74,
+    "total_trades": 19,
+    "win_rate": 26.32,
+    "trade_list": [
+      {
+        "date": "2020-08-05",
+        "buy_date": "2020-04-15",
+        "buy_price": 1032.76,
+        "buy_size": 925,
+        "sell_price": 1456.87,
+        "sell_size": 925,
+        "pnl": 392300.5,
+        "pnlcomm": 389997.58
+      },
+      {
+        "date": "2020-09-22",
+        "buy_date": "2020-08-24",
+        "buy_price": 1490.1,
+        "buy_size": 898,
+        "sell_price": 1446.27,
+        "sell_size": 898,
+        "pnl": -39356.2,
+        "pnlcomm": -41993.06
+      },
+      {
+        "date": "2021-03-02",
+        "buy_date": "2020-11-24",
+        "buy_price": 1551.45,
+        "buy_size": 816,
+        "sell_price": 1910.84,
+        "sell_size": 816,
+        "pnl": 293259.03,
+        "pnlcomm": 290433.8
+      },
+      {
+        "date": "2021-04-16",
+        "buy_date": "2021-04-07",
+        "buy_price": 1844.27,
+        "buy_size": 835,
+        "sell_price": 1775.04,
+        "sell_size": 835,
+        "pnl": -57805.66,
+        "pnlcomm": -60827.79
+      },
+      {
+        "date": "2021-04-29",
+        "buy_date": "2021-04-21",
+        "buy_price": 1819.68,
+        "buy_size": 816,
+        "sell_price": 1794.29,
+        "sell_size": 816,
+        "pnl": -20713.6,
+        "pnlcomm": -23662.59
+      },
+      {
+        "date": "2021-06-24",
+        "buy_date": "2021-05-26",
+        "buy_price": 1935.36,
+        "buy_size": 767,
+        "sell_price": 1788.13,
+        "sell_size": 767,
+        "pnl": -112925.98,
+        "pnlcomm": -115781.9
+      },
+      {
+        "date": "2021-11-02",
+        "buy_date": "2021-09-28",
+        "buy_price": 1635.08,
+        "buy_size": 832,
+        "sell_price": 1589.69,
+        "sell_size": 832,
+        "pnl": -37763.95,
+        "pnlcomm": -40446.96
+      },
+      {
+        "date": "2022-01-07",
+        "buy_date": "2021-11-25",
+        "buy_price": 1727.98,
+        "buy_size": 773,
+        "sell_price": 1747.45,
+        "sell_size": 773,
+        "pnl": 15046.62,
+        "pnlcomm": 12360.11
+      },
+      {
+        "date": "2022-04-26",
+        "buy_date": "2022-04-15",
+        "buy_price": 1594.56,
+        "buy_size": 836,
+        "sell_price": 1507.08,
+        "sell_size": 836,
+        "pnl": -73132.02,
+        "pnlcomm": -75724.99
+      },
+      {
+        "date": "2022-05-10",
+        "buy_date": "2022-04-28",
+        "buy_price": 1586.42,
+        "buy_size": 798,
+        "sell_price": 1521.83,
+        "sell_size": 798,
+        "pnl": -51542.15,
+        "pnlcomm": -54022.53
+      },
+      {
+        "date": "2022-07-25",
+        "buy_date": "2022-06-09",
+        "buy_price": 1656.31,
+        "buy_size": 736,
+        "sell_price": 1743.5,
+        "sell_size": 736,
+        "pnl": 64171.51,
+        "pnlcomm": 61669.25
+      },
+      {
+        "date": "2023-02-15",
+        "buy_date": "2022-12-06",
+        "buy_price": 1480.11,
+        "buy_size": 856,
+        "sell_price": 1669.95,
+        "sell_size": 856,
+        "pnl": 162499.42,
+        "pnlcomm": 159802.96
+      },
+      {
+        "date": "2023-07-19",
+        "buy_date": "2023-06-19",
+        "buy_price": 1621.24,
+        "buy_size": 876,
+        "sell_price": 1577.17,
+        "sell_size": 876,
+        "pnl": -38609.28,
+        "pnlcomm": -41411.08
+      },
+      {
+        "date": "2023-08-23",
+        "buy_date": "2023-07-25",
+        "buy_price": 1655.33,
+        "buy_size": 851,
+        "sell_price": 1652.57,
+        "sell_size": 851,
+        "pnl": -2347.8,
+        "pnlcomm": -5162.82
+      },
+      {
+        "date": "2023-11-30",
+        "buy_date": "2023-11-22",
+        "buy_price": 1639.97,
+        "buy_size": 839,
+        "sell_price": 1633.92,
+        "sell_size": 839,
+        "pnl": -5076.9,
+        "pnlcomm": -7823.69
+      },
+      {
+        "date": "2024-03-21",
+        "buy_date": "2024-02-23",
+        "buy_price": 1591.74,
+        "buy_size": 860,
+        "sell_price": 1588.94,
+        "sell_size": 860,
+        "pnl": -2408.01,
+        "pnlcomm": -5143.4
+      },
+      {
+        "date": "2024-05-27",
+        "buy_date": "2024-05-10",
+        "buy_price": 1638.24,
+        "buy_size": 838,
+        "sell_price": 1560.94,
+        "sell_size": 838,
+        "pnl": -64779.73,
+        "pnlcomm": -67460.64
+      },
+      {
+        "date": "2024-11-01",
+        "buy_date": "2024-09-27",
+        "buy_price": 1519.21,
+        "buy_size": 899,
+        "sell_price": 1444.2,
+        "sell_size": 899,
+        "pnl": -67435.08,
+        "pnlcomm": -70099.19
+      },
+      {
+        "date": "2024-11-22",
+        "buy_date": "2024-11-15",
+        "buy_price": 1489.78,
+        "buy_size": 829,
+        "sell_price": 1463.34,
+        "sell_size": 829,
+        "pnl": -21921.93,
+        "pnlcomm": -24370.06
+      }
+    ]
+  },
+  "boll_rsi": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "布林带+RSI组合",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 1216104.79,
+    "total_return": 21.61,
+    "sharpe_ratio": 0.5774,
+    "max_drawdown": 32.54,
+    "total_trades": 18,
+    "win_rate": 33.33,
+    "trade_list": [
+      {
+        "date": "2020-04-15",
+        "buy_date": "2020-03-19",
+        "buy_price": 861.2,
+        "buy_size": 1087,
+        "sell_price": 1032.76,
+        "sell_size": 1087,
+        "pnl": 186483.81,
+        "pnlcomm": 184425.06
+      },
+      {
+        "date": "2021-05-26",
+        "buy_date": "2021-05-10",
+        "buy_price": 1665.41,
+        "buy_size": 674,
+        "sell_price": 1935.36,
+        "sell_size": 674,
+        "pnl": 181948.8,
+        "pnlcomm": 179521.88
+      },
+      {
+        "date": "2021-07-28",
+        "buy_date": "2021-07-27",
+        "buy_price": 1595.26,
+        "buy_size": 811,
+        "sell_price": 1506.79,
+        "sell_size": 811,
+        "pnl": -71755.9,
+        "pnlcomm": -74271.66
+      },
+      {
+        "date": "2021-08-18",
+        "buy_date": "2021-07-29",
+        "buy_price": 1601.47,
+        "buy_size": 782,
+        "sell_price": 1437.47,
+        "sell_size": 782,
+        "pnl": -128243.72,
+        "pnlcomm": -130620.17
+      },
+      {
+        "date": "2021-09-28",
+        "buy_date": "2021-08-23",
+        "buy_price": 1360.69,
+        "buy_size": 803,
+        "sell_price": 1635.08,
+        "sell_size": 803,
+        "pnl": 220334.29,
+        "pnlcomm": 217928.69
+      },
+      {
+        "date": "2022-03-16",
+        "buy_date": "2022-02-25",
+        "buy_price": 1570.49,
+        "buy_size": 838,
+        "sell_price": 1445.74,
+        "sell_size": 838,
+        "pnl": -104544.19,
+        "pnlcomm": -107071.79
+      },
+      {
+        "date": "2022-10-11",
+        "buy_date": "2022-08-25",
+        "buy_price": 1662.56,
+        "buy_size": 727,
+        "sell_price": 1599.95,
+        "sell_size": 727,
+        "pnl": -45512.4,
+        "pnlcomm": -47884.25
+      },
+      {
+        "date": "2022-10-20",
+        "buy_date": "2022-10-13",
+        "buy_price": 1538.66,
+        "buy_size": 737,
+        "sell_price": 1449.71,
+        "sell_size": 737,
+        "pnl": -65556.12,
+        "pnlcomm": -67758.55
+      },
+      {
+        "date": "2022-10-28",
+        "buy_date": "2022-10-25",
+        "buy_price": 1323.09,
+        "buy_size": 816,
+        "sell_price": 1243.81,
+        "sell_size": 816,
+        "pnl": -64694.33,
+        "pnlcomm": -66788.91
+      },
+      {
+        "date": "2023-06-01",
+        "buy_date": "2023-04-13",
+        "buy_price": 1530.67,
+        "buy_size": 673,
+        "sell_price": 1465.46,
+        "sell_size": 673,
+        "pnl": -43887.62,
+        "pnlcomm": -45904.01
+      },
+      {
+        "date": "2023-06-16",
+        "buy_date": "2023-06-02",
+        "buy_price": 1489.91,
+        "buy_size": 667,
+        "sell_price": 1591.35,
+        "sell_size": 667,
+        "pnl": 67660.98,
+        "pnlcomm": 65605.78
+      },
+      {
+        "date": "2023-10-20",
+        "buy_date": "2023-10-17",
+        "buy_price": 1599.23,
+        "buy_size": 661,
+        "sell_price": 1498.99,
+        "sell_size": 661,
+        "pnl": -66258.06,
+        "pnlcomm": -68305.98
+      },
+      {
+        "date": "2024-01-18",
+        "buy_date": "2023-10-23",
+        "buy_price": 1498.96,
+        "buy_size": 652,
+        "sell_price": 1464.19,
+        "sell_size": 652,
+        "pnl": -22667.79,
+        "pnlcomm": -24599.77
+      },
+      {
+        "date": "2024-05-07",
+        "buy_date": "2024-04-15",
+        "buy_price": 1520.95,
+        "buy_size": 633,
+        "sell_price": 1642.6,
+        "sell_size": 633,
+        "pnl": 77008.58,
+        "pnlcomm": 75006.05
+      },
+      {
+        "date": "2024-06-19",
+        "buy_date": "2024-06-12",
+        "buy_price": 1460.47,
+        "buy_size": 709,
+        "sell_price": 1422.35,
+        "sell_size": 709,
+        "pnl": -27026.14,
+        "pnlcomm": -29070.06
+      },
+      {
+        "date": "2024-09-10",
+        "buy_date": "2024-07-09",
+        "buy_price": 1348.3,
+        "buy_size": 747,
+        "sell_price": 1300.85,
+        "sell_size": 747,
+        "pnl": -35449.98,
+        "pnlcomm": -37428.89
+      },
+      {
+        "date": "2024-09-19",
+        "buy_date": "2024-09-13",
+        "buy_price": 1263.8,
+        "buy_size": 766,
+        "sell_price": 1198.28,
+        "sell_size": 766,
+        "pnl": -50185.35,
+        "pnlcomm": -52071.3
+      },
+      {
+        "date": "2024-09-27",
+        "buy_date": "2024-09-20",
+        "buy_price": 1197.81,
+        "buy_size": 770,
+        "sell_price": 1519.21,
+        "sell_size": 770,
+        "pnl": 247484.77,
+        "pnlcomm": 245392.67
+      }
+    ]
+  },
+  "atr_turtle": {
+    "symbol": "600519",
+    "market": "cn",
+    "strategy": "ATR海龟策略",
+    "start": "2020-01-01",
+    "end": "2025-01-01",
+    "initial_cash": 1000000,
+    "final_value": 1602152.83,
+    "total_return": 60.22,
+    "sharpe_ratio": 1.1121,
+    "max_drawdown": 28.67,
+    "total_trades": 14,
+    "win_rate": 50.0,
+    "trade_list": [
+      {
+        "date": "2020-07-17",
+        "buy_date": "2020-04-15",
+        "buy_price": 1032.76,
+        "buy_size": 925,
+        "sell_price": 1419.98,
+        "sell_size": 925,
+        "pnl": 358174.33,
+        "pnlcomm": 355905.55
+      },
+      {
+        "date": "2020-09-18",
+        "buy_date": "2020-08-26",
+        "buy_price": 1519.9,
+        "buy_size": 850,
+        "sell_price": 1459.42,
+        "sell_size": 850,
+        "pnl": -51408.48,
+        "pnlcomm": -53940.91
+      },
+      {
+        "date": "2020-12-01",
+        "buy_date": "2020-11-24",
+        "buy_price": 1551.45,
+        "buy_size": 788,
+        "sell_price": 1512.89,
+        "sell_size": 788,
+        "pnl": -30384.14,
+        "pnlcomm": -32798.84
+      },
+      {
+        "date": "2021-02-23",
+        "buy_date": "2020-12-08",
+        "buy_price": 1590.9,
+        "buy_size": 758,
+        "sell_price": 1985.46,
+        "sell_size": 758,
+        "pnl": 299077.4,
+        "pnlcomm": 296366.52
+      },
+      {
+        "date": "2021-04-13",
+        "buy_date": "2021-04-06",
+        "buy_price": 1894.18,
+        "buy_size": 784,
+        "sell_price": 1770.59,
+        "sell_size": 784,
+        "pnl": -96895.13,
+        "pnlcomm": -99768.31
+      },
+      {
+        "date": "2021-06-21",
+        "buy_date": "2021-05-26",
+        "buy_price": 1935.36,
+        "buy_size": 723,
+        "sell_price": 1827.57,
+        "sell_size": 723,
+        "pnl": -77936.26,
+        "pnlcomm": -80656.86
+      },
+      {
+        "date": "2021-11-04",
+        "buy_date": "2021-09-28",
+        "buy_price": 1635.08,
+        "buy_size": 801,
+        "sell_price": 1573.09,
+        "sell_size": 801,
+        "pnl": -49652.31,
+        "pnlcomm": -52222.05
+      },
+      {
+        "date": "2022-01-07",
+        "buy_date": "2021-11-25",
+        "buy_price": 1727.98,
+        "buy_size": 737,
+        "sell_price": 1747.45,
+        "sell_size": 737,
+        "pnl": 14345.87,
+        "pnlcomm": 11784.48
+      },
+      {
+        "date": "2022-07-12",
+        "buy_date": "2022-04-15",
+        "buy_price": 1594.56,
+        "buy_size": 798,
+        "sell_price": 1757.36,
+        "sell_size": 798,
+        "pnl": 129914.85,
+        "pnlcomm": 127240.02
+      },
+      {
+        "date": "2023-02-07",
+        "buy_date": "2022-12-07",
+        "buy_price": 1500.51,
+        "buy_size": 926,
+        "sell_price": 1637.62,
+        "sell_size": 926,
+        "pnl": 126956.35,
+        "pnlcomm": 124050.44
+      },
+      {
+        "date": "2023-08-15",
+        "buy_date": "2023-06-16",
+        "buy_price": 1591.35,
+        "buy_size": 953,
+        "sell_price": 1663.6,
+        "sell_size": 953,
+        "pnl": 68854.09,
+        "pnlcomm": 65752.12
+      },
+      {
+        "date": "2024-04-09",
+        "buy_date": "2024-02-07",
+        "buy_price": 1563.76,
+        "buy_size": 1012,
+        "sell_price": 1544.82,
+        "sell_size": 1012,
+        "pnl": -19166.92,
+        "pnlcomm": -22312.8
+      },
+      {
+        "date": "2024-05-14",
+        "buy_date": "2024-05-07",
+        "buy_price": 1642.6,
+        "buy_size": 951,
+        "sell_price": 1586.98,
+        "sell_size": 951,
+        "pnl": -52902.45,
+        "pnlcomm": -55973.78
+      },
+      {
+        "date": "2024-10-10",
+        "buy_date": "2024-09-27",
+        "buy_price": 1519.21,
+        "buy_size": 1036,
+        "sell_price": 1540.35,
+        "sell_size": 1036,
+        "pnl": 21896.97,
+        "pnlcomm": 18727.26
+      }
+    ]
+  }
+}

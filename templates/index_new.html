@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>量化交易系统 - 改进版</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e0e0e0; }
+
+    .header {
+      background: linear-gradient(135deg, #1a1d2e 0%, #16213e 100%);
+      padding: 16px 32px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid #2a2d3e;
+    }
+    .header h1 { font-size: 20px; color: #fff; }
+    .header .badge { background: #00d4aa; color: #000; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+    .tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #2a2d3e; }
+    .tab { padding: 10px 20px; cursor: pointer; color: #888; border-bottom: 2px solid transparent; transition: all .2s; font-size: 14px; }
+    .tab.active { color: #00d4aa; border-color: #00d4aa; }
+    .tab:hover { color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: #1a1d2e;
+      border: 1px solid #2a2d3e;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h3 { font-size: 14px; color: #888; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+    .form-group label { font-size: 12px; color: #888; }
+    .form-group input:not(.styled-date), .form-group select {
+      background: #0f1117; border: 1px solid #2a2d3e; color: #fff;
+      padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:not(.styled-date):focus, .form-group select:focus { border-color: #00d4aa; }
+
+    /* ===== 改进的市场选择器 ===== */
+    .market-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .market-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid #2a2d3e;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #0f1117;
+      font-size: 13px;
+    }
+    .market-option:hover {
+      border-color: #00d4aa;
+      background: #1a1d2e;
+    }
+    .market-option.selected {
+      border-color: #00d4aa;
+      background: #00d4aa22;
+      color: #00d4aa;
+    }
+    .market-icon {
+      font-size: 16px;
+    }
+
+    /* ===== Autocomplete 搜索下拉 ===== */
+    .search-wrap { position: relative; }
+    .search-input-row { display: flex; align-items: center; gap: 0; }
+    .search-input-row input {
+      flex: 1;
+      border-radius: 8px 0 0 8px;
+    }
+    .search-clear {
+      background: #1a1d2e; border: 1px solid #2a2d3e; border-left: none;
+      color: #888; padding: 8px 10px; border-radius: 0 8px 8px 0;
+      cursor: pointer; font-size: 14px; line-height: 1;
+      transition: color .2s;
+    }
+    .search-clear:hover { color: #fff; }
+
+    .search-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #00d4aa22; border: 1px solid #00d4aa55; color: #00d4aa;
+      font-size: 12px; padding: 4px 10px; border-radius: 6px;
+      margin-top: 6px;
+    }
+    .search-tag .tag-x { cursor: pointer; color: #888; font-size: 14px; line-height: 1; }
+    .search-tag .tag-x:hover { color: #ff4d6a; }
+
+    .dropdown {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999;
+      background: #1a1d2e; border: 1px solid #2a2d3e; border-radius: 10px;
+      overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.6);
+      max-height: 280px; overflow-y: auto;
+    }
+    .dropdown:empty { display: none; }
+    .dd-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; cursor: pointer; transition: background .15s;
+      font-size: 13px;
+    }
+    .dd-item:hover, .dd-item.active { background: #2a2d3e; }
+    .dd-item .dd-code { color: #00d4aa; font-weight: 600; min-width: 70px; }
+    .dd-item .dd-name { color: #ccc; flex: 1; padding: 0 8px; }
+    .dd-loading { padding: 14px; text-align: center; color: #888; font-size: 12px; }
+    .dd-empty  { padding: 14px; text-align: center; color: #555; font-size: 12px; }
+
+    .btn {
+      padding: 10px 24px; border-radius: 8px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 600; transition: all .2s;
+    }
+    .btn-primary { background: #00d4aa; color: #000; }
+    .btn-primary:hover { background: #00f0c0; }
+    .btn-primary:disabled { background: #2a2d3e; color: #666; cursor: not-allowed; }
+
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .metric { background: #0f1117; border: 1px solid #2a2d3e; border-radius: 8px; padding: 12px; text-align: center; }
+    .metric .value { font-size: 18px; font-weight: 600; color: #00d4aa; margin-bottom: 4px; }
+    .metric .label { font-size: 11px; color: #888; }
+
+    .chart-container { height: 300px; margin-bottom: 20px; }
+
+    .signal-container { display: flex; gap: 20px; margin-top: 20px; }
+    .signal-box {
+      flex: 1; background: #0f1117; border: 1px solid #2a2d3e; border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .signal-value {
+      font-size: 24px; font-weight: 700; margin-bottom: 8px;
+    }
+    .signal-buy { color: #f56c6c; }
+    .signal-sell { color: #67c23a; }
+    .signal-hold { color: #e6a23c; }
+    .signal-label { font-size: 12px; color: #888; }
+
+    .signal-history {
+      background: #0f1117; border: 1px solid #2a2d3e; border-radius: 10px; padding: 16px;
+      max-height: 200px; overflow-y: auto;
+    }
+    .signal-history h4 { font-size: 12px; color: #888; margin-bottom: 8px; }
+    .signal-history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid #2a2d3e;
+      font-size: 12px;
+    }
+    .signal-history-item:last-child { border-bottom: none; }
+
+    .spinner { width: 32px; height: 32px; border: 3px solid #2a2d3e; border-top-color: #00d4aa; border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .market-tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+    .tag-cn { background: #ff4d6a22; color: #ff4d6a; }
+    .tag-hk { background: #ffd70022; color: #ffd700; }
+    .tag-us { background: #00d4aa22; color: #00d4aa; }
+    .tag-shsz { background: #ff4d6a22; color: #ff4d6a; }
+    .tag-star { background: #ffa50022; color: #ffa500; }
+    .tag-gem { background: #00d4aa22; color: #00d4aa; }
+
+    .stock-search-info {
+      font-size: 12px; color: #888; margin-top: 8px; padding: 8px;
+      background: #0f1117; border-radius: 6px; border-left: 3px solid #00d4aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📈 量化交易系统</h1>
+    <span class="badge">改进版</span>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('signal', this)">📊 策略信号</div>
+      <div class="tab" onclick="switchTab('backtest', this)">📈 策略回测</div>
+      <div class="tab" onclick="switchTab('kline', this)">📊 K线分析</div>
+      <div class="tab" onclick="switchTab('realtime', this)">⚡ 实时行情</div>
+      <div class="tab" onclick="switchTab('compare', this)">📈 策略对比</div>
+    </div>
+
+    <!-- ===== 策略信号面板 ===== -->
+    <div id="panel-signal" class="panel active">
+      <div class="card">
+        <h3>策略信号参数</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>市场选择</label>
+            <div class="market-selector">
+              <div class="market-option selected" data-value="shsz">
+                <span class="market-icon">🇨🇳</span>
+                <span>沪深主板</span>
+              </div>
+              <div class="market-option" data-value="star">
+                <span class="market-icon">🚀</span>
+                <span>科创板</span>
+              </div>
+              <div class="market-option" data-value="gem">
+                <span class="market-icon">💡</span>
+                <span>创业板</span>
+              </div>
+              <div class="market-option" data-value="hk">
+                <span class="market-icon">🇭🇰</span>
+                <span>港股</span>
+              </div>
+              <div class="market-option" data-value="us">
+                <span class="market-icon">🇺🇸</span>
+                <span>美股</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="grid-column: span 2">
+            <label>股票代码 / 名称搜索</label>
+            <div id="sig-stock-wrap">
+              <div class="search-wrap">
+                <div class="search-input-row">
+                  <input type="text" id="sig-search" placeholder="输入股票代码或名称..." autocomplete="off" />
+                  <span class="search-clear" onclick="clearSearch('sig')">×</span>
+                </div>
+                <div class="dropdown" id="sig-dropdown"></div>
+              </div>
+              <div id="sig-search-info" class="stock-search-info">
+                当前搜索范围：沪深主板市场，可搜索代码（如：600519）或名称（如：贵州茅台）
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>策略</label>
+            <select id="sig-strategy">
+              <option value="dual_ma">双均线策略</option>
+              <option value="rsi">RSI超买超卖</option>
+              <option value="macd">MACD策略</option>
+              <option value="bollinger">布林带策略</option>
+              <option value="momentum">动量策略</option>
+              <option value="boll_rsi">布林带+RSI组合</option>
+              <option value="atr_turtle">ATR海龟策略</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+          <button class="btn btn-primary" id="btn-signal" onclick="loadSignal()">🔍 查看实时信号</button>
+          <div class="signal-auto-row">
+            <label>
+              <input type="checkbox" id="sig-auto" onchange="toggleAutoRefresh()" />
+              自动刷新
+            </label>
+            <select id="sig-interval" style="background:#0f1117;border:1px solid #2a2d3e;color:#888;padding:4px 8px;border-radius:6px;font-size:12px">
+              <option value="30">每 30 秒</option>
+              <option value="60" selected>每 1 分钟</option>
+              <option value="300">每 5 分钟</option>
+            </select>
+            <span class="signal-countdown" id="sig-countdown"></span>
+            <button class="refresh-btn" onclick="loadSignal()" title="立即刷新">↻ 刷新</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sig-result" style="display:none">
+        <div class="card">
+          <h3>策略信号结果</h3>
+          <div class="signal-container">
+            <div class="signal-box">
+              <div class="signal-value signal-hold" id="sig-value">--</div>
+              <div class="signal-label" id="sig-label">信号强度</div>
+            </div>
+            <div class="signal-box">
+              <div class="signal-value" id="sig-price">--</div>
+              <div class="signal-label">当前价格</div>
+            </div>
+            <div class="signal-box">
+              <div class="signal-value" id="sig-change">--</div>
+              <div class="signal-label">涨跌幅</div>
+            </div>
+          </div>
+          <div class="chart-container" id="sig-chart"></div>
+          <div class="signal-history">
+            <h4>信号历史</h4>
+            <div id="sig-history"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 其他面板内容保持不变 -->
+    <div id="panel-backtest" class="panel">
+      <!-- 回测面板内容 -->
+    </div>
+
+    <div id="panel-kline" class="panel">
+      <!-- K线面板内容 -->
+    </div>
+
+    <div id="panel-realtime" class="panel">
+      <!-- 实时行情面板内容 -->
+    </div>
+
+    <div id="panel-compare" class="panel">
+      <!-- 策略对比面板内容 -->
+    </div>
+  </div>
+
+  <script>
+    // 市场数据映射
+    const marketConfig = {
+      'shsz': { name: '沪深主板', apiMarket: 'cn', tag: 'tag-shsz', icon: '🇨🇳' },
+      'star': { name: '科创板', apiMarket: 'cn', tag: 'tag-star', icon: '🚀' },
+      'gem': { name: '创业板', apiMarket: 'cn', tag: 'tag-gem', icon: '💡' },
+      'hk': { name: '港股', apiMarket: 'hk', tag: 'tag-hk', icon: '🇭🇰' },
+      'us': { name: '美股', apiMarket: 'us', tag: 'tag-us', icon: '🇺🇸' }
+    };
+
+    // 当前选择的市场
+    let currentMarket = 'shsz';
+    let currentApiMarket = 'cn';
+
+    // 初始化市场选择器
+    function initMarketSelector() {
+      const marketOptions = document.querySelectorAll('.market-option');
+      
+      marketOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          // 移除所有选中状态
+          marketOptions.forEach(opt => opt.classList.remove('selected'));
+          // 添加当前选中状态
+          option.classList.add('selected');
+          
+          const market = option.getAttribute('data-value');
+          currentMarket = market;
+          currentApiMarket = marketConfig[market].apiMarket;
+          
+          // 更新搜索提示信息
+          updateSearchInfo();
+          
+          // 清空搜索框和下拉框
+          clearSearch('sig');
+          
+          console.log(`切换到市场: ${marketConfig[market].name}`);
+        });
+      });
+    }
+
+    // 更新搜索提示信息
+    function updateSearchInfo() {
+      const infoElement = document.getElementById('sig-search-info');
+      if (infoElement) {
+        infoElement.textContent = `当前搜索范围：${marketConfig[currentMarket].name}，可搜索代码或名称`;
+      }
+    }
+
+    // 搜索股票
+    async function searchStocks(query, prefix = 'sig') {
+      if (!query.trim()) {
+        document.getElementById(`${prefix}-dropdown`).innerHTML = '';
+        return;
+      }
+
+      const dropdown = document.getElementById(`${prefix}-dropdown`);
+      dropdown.innerHTML = '<div class="dd-loading">搜索中...</div>';
+
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&market=${currentApiMarket}`);
+        const results = await response.json();
+        
+        if (results.length === 0) {
+          dropdown.innerHTML = '<div class="dd-empty">未找到匹配的股票</div>';
+          return;
+        }
+
+        dropdown.innerHTML = results.map(stock => `
+          <div class="dd-item" onclick="selectStock('${prefix}', '${stock.code}', '${stock.name.replace(/'/g, "\\'")}')">
+            <span class="dd-code">${stock.code}</span>
+            <span class="dd-name">${stock.name}</span>
+            <span class="market-tag ${marketConfig[currentMarket].tag}">${marketConfig[currentMarket].name}</span>
+          </div>
+        `).join('');
+      } catch (error) {
+        dropdown.innerHTML = '<div class="dd-empty">搜索失败</div>';
+        console.error('搜索失败:', error);
+      }
+    }
+
+    // 选择股票
+    function selectStock(prefix, code, name) {
+      const searchInput = document.getElementById(`${prefix}-search`);
+      const dropdown = document.getElementById(`${prefix}-dropdown`);
+      
+      searchInput.value = `${code} ${name}`;
+      dropdown.innerHTML = '';
+      
+      // 保存当前选择的股票
+      window[`${prefix}SelectedStock`] = { code, name, market: currentApiMarket };
+      
+      console.log(`选择股票: ${code} ${name} (${marketConfig[currentMarket].name})`);
+    }
+
+    // 清空搜索
+    function clearSearch(prefix) {
+      const searchInput = document.getElementById(`${prefix}-search`);
+      const dropdown = document.getElementById(`${prefix}-dropdown`);
+      
+      searchInput.value = '';
+      dropdown.innerHTML = '';
+      
+      // 清除选中的股票
+      window[`${prefix}SelectedStock`] = null;
+    }
+
+    // 面板切换
+    function switchTab(tabName, element) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+      
+      element.classList.add('active');
+      document.getElementById(`panel-${tabName}`).classList.add('active');
+    }
+
+    // 加载策略信号
+    async function loadSignal() {
+      const stock = window.sigSelectedStock;
+      if (!stock) {
+        alert('请先选择股票');
+        return;
+      }
+
+      const strategyElement = document.getElementById('sig-strategy');
+      const resultElement = document.getElementById('sig-result');
+      if (!strategyElement || !resultElement) {
+        console.error('无法找到必要的DOM元素');
+        return;
+      }
+
+      const strategy = strategyElement.value;
+      resultElement.style.display = 'block';
+      
+      try {
+        const response = await fetch(`/api/signal?symbol=${stock.code}&market=${stock.market}&strategy=${strategy}`);
+        const data = await response.json();
+        
+        // 更新显示结果
+        const sigValue = document.getElementById('sig-value');
+        const sigPrice = document.getElementById('sig-price');
+        const sigChange = document.getElementById('sig-change');
+        
+        if (sigValue) sigValue.textContent = data.signal || '--';
+        if (sigPrice) sigPrice.textContent = data.price || '--';
+        if (sigChange) sigChange.textContent = data.change || '--';
+        
+        // 根据信号设置颜色
+        if (sigValue) {
+          sigValue.className = 'signal-value ';
+          if (data.signal === '买入') sigValue.classList.add('signal-buy');
+          else if (data.signal === '卖出') sigValue.classList.add('signal-sell');
+          else sigValue.classList.add('signal-hold');
+        }
+        
+      } catch (error) {
+        console.error('加载信号失败:', error);
+        alert('加载信号失败');
+      }
+    }
+
+    // 自动刷新功能
+    function toggleAutoRefresh() {
+      const autoCheckbox = document.getElementById('sig-auto');
+      if (!autoCheckbox) return;
+      
+      if (autoCheckbox.checked) {
+        startAutoRefresh();
+      } else {
+        stopAutoRefresh();
+      }
+    }
+
+    let refreshInterval;
+    function startAutoRefresh() {
+      const intervalElement = document.getElementById('sig-interval');
+      if (!intervalElement) return;
+      
+      const interval = parseInt(intervalElement.value) * 1000;
+      refreshInterval = setInterval(loadSignal, interval);
+    }
+    
+    function stopAutoRefresh() {
+      if (refreshInterval) {
+        clearInterval(refreshInterval);
+        refreshInterval = null;
+      }
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      initMarketSelector();
+      
+      // 搜索输入事件
+      const searchInput = document.getElementById('sig-search');
+      let searchTimeout;
+      
+      searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          searchStocks(this.value, 'sig');
+        }, 300);
+      });
+      
+      // 点击外部关闭下拉框
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-wrap')) {
+          document.querySelectorAll('.dropdown').forEach(dd => dd.innerHTML = '');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

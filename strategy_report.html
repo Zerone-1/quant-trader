@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量化策略分析报告 · 贵州茅台 600519</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* ── 顶栏 ── */
+.topbar{background:#161b22;border-bottom:1px solid #21262d;padding:16px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar h1{font-size:1.25rem;font-weight:700;color:#e6edf3}
+.topbar .meta{font-size:.82rem;color:#7d8590}
+.topbar .dot{color:#30363d}
+
+/* ── 主布局 ── */
+.layout{display:flex;min-height:calc(100vh - 57px)}
+
+/* ── 左侧 Tab 栏 ── */
+.sidebar{width:130px;flex-shrink:0;background:#161b22;border-right:1px solid #21262d;padding:16px 8px;display:flex;flex-direction:column;gap:6px}
+.tab-btn{background:transparent;border:1px solid transparent;border-radius:8px;color:#7d8590;cursor:pointer;padding:10px 8px;text-align:center;font-size:.8rem;font-weight:600;line-height:1.4;transition:all .15s;width:100%}
+.tab-btn:hover{background:#21262d;color:#e6edf3;border-color:#30363d}
+.tab-btn.active{background:#1c2d4d;border-color:#1f6feb;color:#58a6ff}
+.tab-sub{font-size:.72rem;font-weight:400}
+
+/* ── 右侧内容区 ── */
+.content{flex:1;padding:24px 28px;overflow:auto;min-width:0}
+
+/* ── 总览区 ── */
+.overview-wrap{background:#161b22;border:1px solid #21262d;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.overview-hd{padding:14px 20px;border-bottom:1px solid #21262d;font-size:.95rem;font-weight:700;color:#e6edf3;display:flex;align-items:center;gap:8px}
+.overview-hd .sub{font-size:.78rem;font-weight:400;color:#7d8590}
+.overview-table{width:100%;border-collapse:collapse}
+.overview-table th{background:#1c2128;font-size:.75rem;color:#7d8590;font-weight:600;padding:9px 14px;text-align:right;border-bottom:1px solid #21262d;white-space:nowrap}
+.overview-table th:first-child,.overview-table th:nth-child(2){text-align:left}
+.overview-table td{padding:10px 14px;text-align:right;border-bottom:1px solid #21262d;font-size:.85rem;vertical-align:middle}
+.overview-table td:first-child{text-align:left}
+.overview-table td:nth-child(2){text-align:left}
+.overview-table tr:last-child td{border-bottom:none}
+.overview-row{cursor:pointer;transition:background .1s}
+.overview-row:hover td{background:rgba(88,166,255,.06)}
+.overview-row.active td{background:rgba(31,111,235,.1)}
+.strat-name{font-weight:600;font-size:.88rem}
+.sub{font-size:.75rem;color:#7d8590}
+
+/* ── 面板 ── */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.panel-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.panel-title{font-size:1.3rem;font-weight:700}
+.panel-period{font-size:.78rem;color:#7d8590;margin-left:auto}
+.section-title{font-size:.9rem;font-weight:700;color:#58a6ff;margin:24px 0 12px;display:flex;align-items:center;gap:8px;border-left:3px solid #58a6ff;padding-left:10px}
+.trade-count{font-size:.75rem;color:#7d8590;font-weight:400}
+
+/* ── 指标卡 ── */
+.metrics-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.mcard{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:12px 16px;min-width:110px;flex:1}
+.mval{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.mlbl{font-size:.72rem;color:#7d8590}
+
+/* ── 资产曲线 ── */
+.chart-wrap{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:16px 20px;margin-bottom:4px}
+
+/* ── 交易表 ── */
+.table-scroll{overflow-x:auto;border-radius:10px;border:1px solid #21262d}
+.trade-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.trade-table th{background:#1c2128;color:#7d8590;font-size:.74rem;font-weight:600;padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #21262d}
+.trade-table th:nth-child(1),.trade-table th:nth-child(2),.trade-table th:nth-child(3),.trade-table th:nth-child(4){text-align:center}
+.trade-table td{padding:8px 12px;text-align:right;border-bottom:1px solid #21262d}
+.trade-table td:nth-child(1),.trade-table td:nth-child(2),.trade-table td:nth-child(3),.trade-table td:nth-child(4){text-align:center}
+.trade-table tr:last-child td{border-bottom:none}
+.trade-table tr:hover td{background:rgba(255,255,255,.025)}
+.win-mark{color:#3fb950;font-weight:700;font-size:.8rem}
+.loss-mark{color:#f85149;font-weight:700;font-size:.8rem}
+.hold-tag{display:inline-block;background:rgba(88,166,255,.1);color:#58a6ff;border-radius:3px;padding:1px 5px;font-size:.7rem;margin-left:4px}
+.empty{text-align:center;color:#484f58;padding:32px}
+
+/* ── 通用色 ── */
+.c-green{color:#3fb950}.c-red{color:#f85149}.c-yellow{color:#f0b429}.c-gray{color:#7d8590}.c-blue{color:#58a6ff}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ── 徽章 ── */
+.badge-green{background:rgba(63,185,80,.15);color:#3fb950;border:1px solid rgba(63,185,80,.3);padding:2px 9px;border-radius:20px;font-size:.73rem;font-weight:600;white-space:nowrap}
+.badge-blue {background:rgba(88,166,255,.15);color:#58a6ff;border:1px solid rgba(88,166,255,.3);padding:2px 9px;border-radius:20px;font-size:.73rem;font-weight:600;white-space:nowrap}
+.badge-yellow{background:rgba(240,180,41,.15);color:#f0b429;border:1px solid rgba(240,180,41,.3);padding:2px 9px;border-radius:20px;font-size:.73rem;font-weight:600;white-space:nowrap}
+.badge-red  {background:rgba(248,81,73,.12);color:#f85149;border:1px solid rgba(248,81,73,.3);padding:2px 9px;border-radius:20px;font-size:.73rem;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>量化策略回测分析报告</h1>
+  <span class="dot">·</span>
+  <span class="meta">标的：贵州茅台 600519</span>
+  <span class="dot">·</span>
+  <span class="meta">区间：2020-01-01 → 2025-01-01</span>
+  <span class="dot">·</span>
+  <span class="meta">初始资金：¥100万</span>
+  <span class="dot">·</span>
+  <span class="meta">共 7 个策略</span>
+</div>
+
+<div class="layout">
+
+  <!-- 左侧 Tab 按钮 -->
+  <div class="sidebar">
+    <div style="font-size:.7rem;color:#484f58;padding:4px 6px 8px;border-bottom:1px solid #21262d;margin-bottom:4px">策略</div>
+    <button class="tab-btn active" onclick="switchTab('dual_ma')" id="tab-btn-dual_ma">双均线<br><span class="tab-sub">-2.6%</span></button>
+<button class="tab-btn " onclick="switchTab('rsi')" id="tab-btn-rsi">RSI<br><span class="tab-sub">+14.8%</span></button>
+<button class="tab-btn " onclick="switchTab('macd')" id="tab-btn-macd">MACD<br><span class="tab-sub">+22.1%</span></button>
+<button class="tab-btn " onclick="switchTab('bollinger')" id="tab-btn-bollinger">布林带<br><span class="tab-sub">+20.0%</span></button>
+<button class="tab-btn " onclick="switchTab('momentum')" id="tab-btn-momentum">动量<br><span class="tab-sub">+28.0%</span></button>
+<button class="tab-btn " onclick="switchTab('boll_rsi')" id="tab-btn-boll_rsi">布林+RSI<br><span class="tab-sub">+21.6%</span></button>
+<button class="tab-btn " onclick="switchTab('atr_turtle')" id="tab-btn-atr_turtle">ATR海龟<br><span class="tab-sub">+60.2%</span></button>
+
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="content">
+
+    <!-- 总览对比表（常驻，始终显示） -->
+    <div class="overview-wrap">
+      <div class="overview-hd">策略总览对比 <span class="sub">· 点击行切换详情</span></div>
+      <table class="overview-table">
+        <thead>
+          <tr>
+            <th>策略</th><th>评级</th>
+            <th>总收益率</th><th>期末资产</th>
+            <th>夏普比率</th><th>胜率</th>
+            <th>最大回撤</th><th>交易次数</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr data-key="atr_turtle" class="overview-row" onclick="switchTab('atr_turtle')">
+          <td><span class="strat-name">🥇ATR海龟</span></td>
+          <td><span class="badge-blue">良好</span></td>
+          <td class="c-green mono">+60.22%</td>
+          <td class="mono c-gray">¥160.2w</td>
+          <td class="c-green mono">1.112</td>
+          <td class="c-green mono">50.0% <span class="sub">(7胜7败)</span></td>
+          <td class="c-red mono">-28.67%</td>
+          <td class="mono c-gray">14</td>
+        </tr>
+        <tr data-key="momentum" class="overview-row" onclick="switchTab('momentum')">
+          <td><span class="strat-name">🥈动量</span></td>
+          <td><span class="badge-blue">良好</span></td>
+          <td class="c-green mono">+28.03%</td>
+          <td class="mono c-gray">¥128.0w</td>
+          <td class="c-green mono">0.540</td>
+          <td class="c-red mono">26.3% <span class="sub">(5胜14败)</span></td>
+          <td class="c-red mono">-34.74%</td>
+          <td class="mono c-gray">19</td>
+        </tr>
+        <tr data-key="macd" class="overview-row" onclick="switchTab('macd')">
+          <td><span class="strat-name">🥉MACD</span></td>
+          <td><span class="badge-blue">良好</span></td>
+          <td class="c-green mono">+22.08%</td>
+          <td class="mono c-gray">¥122.1w</td>
+          <td class="c-green mono">0.990</td>
+          <td class="c-yellow mono">41.2% <span class="sub">(7胜10败)</span></td>
+          <td class="c-yellow mono">-15.53%</td>
+          <td class="mono c-gray">17</td>
+        </tr>
+        <tr data-key="boll_rsi" class="overview-row" onclick="switchTab('boll_rsi')">
+          <td><span class="strat-name">布林+RSI</span></td>
+          <td><span class="badge-blue">良好</span></td>
+          <td class="c-green mono">+21.61%</td>
+          <td class="mono c-gray">¥121.6w</td>
+          <td class="c-green mono">0.577</td>
+          <td class="c-red mono">33.3% <span class="sub">(6胜12败)</span></td>
+          <td class="c-red mono">-32.54%</td>
+          <td class="mono c-gray">18</td>
+        </tr>
+        <tr data-key="bollinger" class="overview-row" onclick="switchTab('bollinger')">
+          <td><span class="strat-name">布林带</span></td>
+          <td><span class="badge-blue">良好</span></td>
+          <td class="c-green mono">+20.00%</td>
+          <td class="mono c-gray">¥120.0w</td>
+          <td class="c-green mono">1.359</td>
+          <td class="c-green mono">50.0% <span class="sub">(3胜3败)</span></td>
+          <td class="c-yellow mono">-12.51%</td>
+          <td class="mono c-gray">6</td>
+        </tr>
+        <tr data-key="rsi" class="overview-row" onclick="switchTab('rsi')">
+          <td><span class="strat-name">RSI</span></td>
+          <td><span class="badge-blue">良好</span></td>
+          <td class="c-green mono">+14.77%</td>
+          <td class="mono c-gray">¥114.8w</td>
+          <td class="c-green mono">0.304</td>
+          <td class="c-green mono">57.1% <span class="sub">(4胜3败)</span></td>
+          <td class="c-red mono">-28.45%</td>
+          <td class="mono c-gray">7</td>
+        </tr>
+        <tr data-key="dual_ma" class="overview-row" onclick="switchTab('dual_ma')">
+          <td><span class="strat-name">双均线</span></td>
+          <td><span class="badge-yellow">一般</span></td>
+          <td class="c-red mono">-2.64%</td>
+          <td class="mono c-gray">¥97.4w</td>
+          <td class="c-red mono">-4.776</td>
+          <td class="c-red mono">0.0% <span class="sub">(0胜2败)</span></td>
+          <td class="c-green mono">-2.76%</td>
+          <td class="mono c-gray">2</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <!-- 各策略详情面板 -->
+    
+  <div class="tab-panel" id="panel-dual_ma" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2024-12-16", "y": 980565.75}, {"x": "2025-01-01", "y": 973579.26}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">双均线策略</span>
+      <span class="badge-yellow">一般</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-red">-2.64%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-4.776</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">0.0%</div>
+        <div class="mlbl">胜率 (0胜/1败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-2.76%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">0.00</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">2</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">¥-1.94w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥97.36w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-dual_ma" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">1 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2024-12-13</td>
+              <td class="mono">2024-12-16<span class="hold-tag">3天</span></td>
+              <td class="mono">1,471.75</td>
+              <td class="mono">638</td>
+              <td class="mono c-gray">938,976</td>
+              <td class="mono">1,444.20</td>
+              <td class="mono">638</td>
+              <td class="mono c-gray">921,400</td>
+              <td class="mono c-red">-17,573.87</td>
+              <td class="mono c-red">-19,434.25</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-rsi" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2021-05-26", "y": 1151554.82}, {"x": "2021-09-28", "y": 1131583.01}, {"x": "2022-06-09", "y": 1188409.85}, {"x": "2022-12-07", "y": 1076069.4}, {"x": "2023-06-19", "y": 1134291.25}, {"x": "2024-05-07", "y": 1161462.81}, {"x": "2024-09-27", "y": 1147659.45}, {"x": "2025-01-01", "y": 1147659.46}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">RSI策略</span>
+      <span class="badge-blue">良好</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-green">+14.77%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">0.304</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">57.1%</div>
+        <div class="mlbl">胜率 (4胜/3败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-28.45%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">1.62</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">7</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">¥14.77w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥114.77w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-rsi" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">7 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2021-05-10</td>
+              <td class="mono">2021-05-26<span class="hold-tag">16天</span></td>
+              <td class="mono">1,665.41</td>
+              <td class="mono">569</td>
+              <td class="mono c-gray">947,618</td>
+              <td class="mono">1,935.36</td>
+              <td class="mono">569</td>
+              <td class="mono c-gray">1,101,220</td>
+              <td class="mono c-green">+153,603.66</td>
+              <td class="mono c-green">+151,554.82</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#2</td>
+              <td class="mono">2021-07-26</td>
+              <td class="mono">2021-09-28<span class="hold-tag">64天</span></td>
+              <td class="mono">1,662.51</td>
+              <td class="mono">650</td>
+              <td class="mono c-gray">1,080,632</td>
+              <td class="mono">1,635.08</td>
+              <td class="mono">650</td>
+              <td class="mono c-gray">1,062,802</td>
+              <td class="mono c-red">-17,828.38</td>
+              <td class="mono c-red">-19,971.81</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#3</td>
+              <td class="mono">2022-02-25</td>
+              <td class="mono">2022-06-09<span class="hold-tag">104天</span></td>
+              <td class="mono">1,570.49</td>
+              <td class="mono">688</td>
+              <td class="mono c-gray">1,080,497</td>
+              <td class="mono">1,656.31</td>
+              <td class="mono">688</td>
+              <td class="mono c-gray">1,139,541</td>
+              <td class="mono c-green">+59,046.88</td>
+              <td class="mono c-green">+56,826.84</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#4</td>
+              <td class="mono">2022-08-25</td>
+              <td class="mono">2022-12-07<span class="hold-tag">104天</span></td>
+              <td class="mono">1,662.56</td>
+              <td class="mono">680</td>
+              <td class="mono c-gray">1,130,541</td>
+              <td class="mono">1,500.51</td>
+              <td class="mono">680</td>
+              <td class="mono c-gray">1,020,347</td>
+              <td class="mono c-red">-110,189.56</td>
+              <td class="mono c-red">-112,340.45</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#5</td>
+              <td class="mono">2023-04-13</td>
+              <td class="mono">2023-06-19<span class="hold-tag">67天</span></td>
+              <td class="mono">1,530.67</td>
+              <td class="mono">666</td>
+              <td class="mono c-gray">1,019,426</td>
+              <td class="mono">1,621.24</td>
+              <td class="mono">666</td>
+              <td class="mono c-gray">1,079,746</td>
+              <td class="mono c-green">+60,321.02</td>
+              <td class="mono c-green">+58,221.85</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#6</td>
+              <td class="mono">2023-10-17</td>
+              <td class="mono">2024-05-07<span class="hold-tag">203天</span></td>
+              <td class="mono">1,599.23</td>
+              <td class="mono">677</td>
+              <td class="mono c-gray">1,082,679</td>
+              <td class="mono">1,642.60</td>
+              <td class="mono">677</td>
+              <td class="mono c-gray">1,112,040</td>
+              <td class="mono c-green">+29,366.29</td>
+              <td class="mono c-green">+27,171.56</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#7</td>
+              <td class="mono">2024-05-31</td>
+              <td class="mono">2024-09-27<span class="hold-tag">119天</span></td>
+              <td class="mono">1,535.36</td>
+              <td class="mono">719</td>
+              <td class="mono c-gray">1,103,924</td>
+              <td class="mono">1,519.21</td>
+              <td class="mono">719</td>
+              <td class="mono c-gray">1,092,312</td>
+              <td class="mono c-red">-11,607.12</td>
+              <td class="mono c-red">-13,803.36</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-macd" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2020-06-09", "y": 993387.14}, {"x": "2020-07-21", "y": 1109779.95}, {"x": "2020-09-09", "y": 1086741.66}, {"x": "2020-12-25", "y": 1114723.79}, {"x": "2021-01-20", "y": 1149265.1}, {"x": "2021-02-25", "y": 1092635.81}, {"x": "2021-10-26", "y": 1081873.7}, {"x": "2021-12-22", "y": 1183846.36}, {"x": "2021-12-29", "y": 1172413.09}, {"x": "2022-05-11", "y": 1146643.65}, {"x": "2022-07-08", "y": 1279881.33}, {"x": "2023-01-31", "y": 1318809.0}, {"x": "2023-08-14", "y": 1380493.34}, {"x": "2023-09-11", "y": 1339231.27}, {"x": "2023-12-04", "y": 1316101.37}, {"x": "2024-03-21", "y": 1290803.63}, {"x": "2024-11-14", "y": 1220827.99}, {"x": "2025-01-01", "y": 1220828.01}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">MACD策略</span>
+      <span class="badge-blue">良好</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-green">+22.08%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">0.990</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-yellow">41.2%</div>
+        <div class="mlbl">胜率 (7胜/10败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-15.53%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">2.79</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">17</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">¥22.08w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥122.08w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-macd" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">17 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2020-06-03</td>
+              <td class="mono">2020-06-09<span class="hold-tag">6天</span></td>
+              <td class="mono">1,225.97</td>
+              <td class="mono">777</td>
+              <td class="mono c-gray">952,579</td>
+              <td class="mono">1,219.91</td>
+              <td class="mono">777</td>
+              <td class="mono c-gray">947,870</td>
+              <td class="mono c-red">-4,712.41</td>
+              <td class="mono c-red">-6,612.86</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#2</td>
+              <td class="mono">2020-06-24</td>
+              <td class="mono">2020-07-21<span class="hold-tag">27天</span></td>
+              <td class="mono">1,282.89</td>
+              <td class="mono">738</td>
+              <td class="mono c-gray">946,773</td>
+              <td class="mono">1,443.33</td>
+              <td class="mono">738</td>
+              <td class="mono c-gray">1,065,178</td>
+              <td class="mono c-green">+118,404.76</td>
+              <td class="mono c-green">+116,392.81</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#3</td>
+              <td class="mono">2020-08-26</td>
+              <td class="mono">2020-09-09<span class="hold-tag">14天</span></td>
+              <td class="mono">1,519.90</td>
+              <td class="mono">696</td>
+              <td class="mono c-gray">1,057,850</td>
+              <td class="mono">1,489.81</td>
+              <td class="mono">696</td>
+              <td class="mono c-gray">1,036,908</td>
+              <td class="mono c-red">-20,943.53</td>
+              <td class="mono c-red">-23,038.29</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#4</td>
+              <td class="mono">2020-12-04</td>
+              <td class="mono">2020-12-25<span class="hold-tag">21天</span></td>
+              <td class="mono">1,535.68</td>
+              <td class="mono">673</td>
+              <td class="mono c-gray">1,033,513</td>
+              <td class="mono">1,580.37</td>
+              <td class="mono">673</td>
+              <td class="mono c-gray">1,063,589</td>
+              <td class="mono c-green">+30,079.24</td>
+              <td class="mono c-green">+27,982.13</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#5</td>
+              <td class="mono">2020-12-31</td>
+              <td class="mono">2021-01-20<span class="hold-tag">20天</span></td>
+              <td class="mono">1,701.34</td>
+              <td class="mono">625</td>
+              <td class="mono c-gray">1,063,338</td>
+              <td class="mono">1,760.07</td>
+              <td class="mono">625</td>
+              <td class="mono c-gray">1,100,044</td>
+              <td class="mono c-green">+36,704.69</td>
+              <td class="mono c-green">+34,541.31</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#6</td>
+              <td class="mono">2021-02-05</td>
+              <td class="mono">2021-02-25<span class="hold-tag">20天</span></td>
+              <td class="mono">2,037.93</td>
+              <td class="mono">536</td>
+              <td class="mono c-gray">1,092,330</td>
+              <td class="mono">1,936.25</td>
+              <td class="mono">536</td>
+              <td class="mono c-gray">1,037,830</td>
+              <td class="mono c-red">-54,499.13</td>
+              <td class="mono c-red">-56,629.29</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#7</td>
+              <td class="mono">2021-10-25</td>
+              <td class="mono">2021-10-26<span class="hold-tag">1天</span></td>
+              <td class="mono">1,663.39</td>
+              <td class="mono">617</td>
+              <td class="mono c-gray">1,026,312</td>
+              <td class="mono">1,649.26</td>
+              <td class="mono">617</td>
+              <td class="mono c-gray">1,017,593</td>
+              <td class="mono c-red">-8,718.20</td>
+              <td class="mono c-red">-10,762.11</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#8</td>
+              <td class="mono">2021-11-23</td>
+              <td class="mono">2021-12-22<span class="hold-tag">29天</span></td>
+              <td class="mono">1,638.62</td>
+              <td class="mono">626</td>
+              <td class="mono c-gray">1,025,776</td>
+              <td class="mono">1,804.96</td>
+              <td class="mono">626</td>
+              <td class="mono c-gray">1,129,905</td>
+              <td class="mono c-green">+104,128.34</td>
+              <td class="mono c-green">+101,972.66</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#9</td>
+              <td class="mono">2021-12-27</td>
+              <td class="mono">2021-12-29<span class="hold-tag">2天</span></td>
+              <td class="mono">1,918.21</td>
+              <td class="mono">579</td>
+              <td class="mono c-gray">1,110,644</td>
+              <td class="mono">1,902.28</td>
+              <td class="mono">579</td>
+              <td class="mono c-gray">1,101,420</td>
+              <td class="mono c-red">-9,221.21</td>
+              <td class="mono c-red">-11,433.27</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#10</td>
+              <td class="mono">2022-04-28</td>
+              <td class="mono">2022-05-11<span class="hold-tag">13天</span></td>
+              <td class="mono">1,586.42</td>
+              <td class="mono">701</td>
+              <td class="mono c-gray">1,112,080</td>
+              <td class="mono">1,552.79</td>
+              <td class="mono">701</td>
+              <td class="mono c-gray">1,088,506</td>
+              <td class="mono c-red">-23,568.85</td>
+              <td class="mono c-red">-25,769.44</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#11</td>
+              <td class="mono">2022-06-01</td>
+              <td class="mono">2022-07-08<span class="hold-tag">37天</span></td>
+              <td class="mono">1,594.38</td>
+              <td class="mono">682</td>
+              <td class="mono c-gray">1,087,367</td>
+              <td class="mono">1,793.13</td>
+              <td class="mono">682</td>
+              <td class="mono c-gray">1,222,915</td>
+              <td class="mono c-green">+135,547.96</td>
+              <td class="mono c-green">+133,237.68</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#12</td>
+              <td class="mono">2023-01-09</td>
+              <td class="mono">2023-01-31<span class="hold-tag">22天</span></td>
+              <td class="mono">1,662.00</td>
+              <td class="mono">744</td>
+              <td class="mono c-gray">1,236,528</td>
+              <td class="mono">1,717.70</td>
+              <td class="mono">744</td>
+              <td class="mono c-gray">1,277,969</td>
+              <td class="mono c-green">+41,442.17</td>
+              <td class="mono c-green">+38,927.67</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#13</td>
+              <td class="mono">2023-07-13</td>
+              <td class="mono">2023-08-14<span class="hold-tag">32天</span></td>
+              <td class="mono">1,583.59</td>
+              <td class="mono">794</td>
+              <td class="mono c-gray">1,257,370</td>
+              <td class="mono">1,664.52</td>
+              <td class="mono">794</td>
+              <td class="mono c-gray">1,321,629</td>
+              <td class="mono c-green">+64,263.34</td>
+              <td class="mono c-green">+61,684.34</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#14</td>
+              <td class="mono">2023-09-04</td>
+              <td class="mono">2023-09-11<span class="hold-tag">7天</span></td>
+              <td class="mono">1,712.89</td>
+              <td class="mono">770</td>
+              <td class="mono c-gray">1,318,925</td>
+              <td class="mono">1,662.68</td>
+              <td class="mono">770</td>
+              <td class="mono c-gray">1,280,264</td>
+              <td class="mono c-red">-38,662.87</td>
+              <td class="mono c-red">-41,262.07</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#15</td>
+              <td class="mono">2023-12-01</td>
+              <td class="mono">2023-12-04<span class="hold-tag">3天</span></td>
+              <td class="mono">1,645.49</td>
+              <td class="mono">772</td>
+              <td class="mono c-gray">1,270,318</td>
+              <td class="mono">1,618.80</td>
+              <td class="mono">772</td>
+              <td class="mono c-gray">1,249,714</td>
+              <td class="mono c-red">-20,609.86</td>
+              <td class="mono c-red">-23,129.90</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#16</td>
+              <td class="mono">2024-03-13</td>
+              <td class="mono">2024-03-21<span class="hold-tag">8天</span></td>
+              <td class="mono">1,618.59</td>
+              <td class="mono">770</td>
+              <td class="mono c-gray">1,246,314</td>
+              <td class="mono">1,588.94</td>
+              <td class="mono">770</td>
+              <td class="mono c-gray">1,223,484</td>
+              <td class="mono c-red">-22,827.95</td>
+              <td class="mono c-red">-25,297.74</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#17</td>
+              <td class="mono">2024-11-08</td>
+              <td class="mono">2024-11-14<span class="hold-tag">6天</span></td>
+              <td class="mono">1,577.03</td>
+              <td class="mono">783</td>
+              <td class="mono c-gray">1,234,814</td>
+              <td class="mono">1,490.73</td>
+              <td class="mono">783</td>
+              <td class="mono c-gray">1,167,242</td>
+              <td class="mono c-red">-67,573.58</td>
+              <td class="mono c-red">-69,975.64</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-bollinger" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2021-08-18", "y": 898777.72}, {"x": "2023-06-16", "y": 955432.79}, {"x": "2024-01-18", "y": 932832.7}, {"x": "2024-05-07", "y": 992715.58}, {"x": "2024-06-19", "y": 962203.53}, {"x": "2024-09-27", "y": 1200026.53}, {"x": "2025-01-01", "y": 1200026.51}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">布林带策略</span>
+      <span class="badge-blue">良好</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-green">+20.00%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">1.359</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">50.0%</div>
+        <div class="mlbl">胜率 (3胜/3败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-12.51%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">2.42</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">6</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">¥20.00w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥120.00w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-bollinger" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">6 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2021-07-29</td>
+              <td class="mono">2021-08-18<span class="hold-tag">20天</span></td>
+              <td class="mono">1,601.47</td>
+              <td class="mono">606</td>
+              <td class="mono c-gray">970,491</td>
+              <td class="mono">1,437.47</td>
+              <td class="mono">606</td>
+              <td class="mono c-gray">871,107</td>
+              <td class="mono c-red">-99,380.68</td>
+              <td class="mono c-red">-101,222.28</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#2</td>
+              <td class="mono">2023-06-02</td>
+              <td class="mono">2023-06-16<span class="hold-tag">14天</span></td>
+              <td class="mono">1,489.91</td>
+              <td class="mono">576</td>
+              <td class="mono c-gray">858,188</td>
+              <td class="mono">1,591.35</td>
+              <td class="mono">576</td>
+              <td class="mono c-gray">916,618</td>
+              <td class="mono c-green">+58,429.87</td>
+              <td class="mono c-green">+56,655.07</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#3</td>
+              <td class="mono">2023-10-23</td>
+              <td class="mono">2024-01-18<span class="hold-tag">87天</span></td>
+              <td class="mono">1,498.96</td>
+              <td class="mono">599</td>
+              <td class="mono c-gray">897,877</td>
+              <td class="mono">1,464.19</td>
+              <td class="mono">599</td>
+              <td class="mono c-gray">877,050</td>
+              <td class="mono c-red">-20,825.16</td>
+              <td class="mono c-red">-22,600.09</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#4</td>
+              <td class="mono">2024-04-12</td>
+              <td class="mono">2024-05-07<span class="hold-tag">25天</span></td>
+              <td class="mono">1,535.82</td>
+              <td class="mono">578</td>
+              <td class="mono c-gray">887,704</td>
+              <td class="mono">1,642.60</td>
+              <td class="mono">578</td>
+              <td class="mono c-gray">949,423</td>
+              <td class="mono c-green">+61,720.01</td>
+              <td class="mono c-green">+59,882.88</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#5</td>
+              <td class="mono">2024-06-13</td>
+              <td class="mono">2024-06-19<span class="hold-tag">6天</span></td>
+              <td class="mono">1,466.77</td>
+              <td class="mono">645</td>
+              <td class="mono c-gray">946,067</td>
+              <td class="mono">1,422.35</td>
+              <td class="mono">645</td>
+              <td class="mono c-gray">917,416</td>
+              <td class="mono c-red">-28,648.57</td>
+              <td class="mono c-red">-30,512.05</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#6</td>
+              <td class="mono">2024-09-23</td>
+              <td class="mono">2024-09-27<span class="hold-tag">4天</span></td>
+              <td class="mono">1,203.98</td>
+              <td class="mono">761</td>
+              <td class="mono c-gray">916,229</td>
+              <td class="mono">1,519.21</td>
+              <td class="mono">761</td>
+              <td class="mono c-gray">1,156,119</td>
+              <td class="mono c-green">+239,895.35</td>
+              <td class="mono c-green">+237,823.00</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-momentum" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2020-08-05", "y": 1389997.58}, {"x": "2020-09-22", "y": 1348004.52}, {"x": "2021-03-02", "y": 1638438.32}, {"x": "2021-04-16", "y": 1577610.53}, {"x": "2021-04-29", "y": 1553947.94}, {"x": "2021-06-24", "y": 1438166.04}, {"x": "2021-11-02", "y": 1397719.08}, {"x": "2022-01-07", "y": 1410079.19}, {"x": "2022-04-26", "y": 1334354.2}, {"x": "2022-05-10", "y": 1280331.67}, {"x": "2022-07-25", "y": 1342000.92}, {"x": "2023-02-15", "y": 1501803.88}, {"x": "2023-07-19", "y": 1460392.8}, {"x": "2023-08-23", "y": 1455229.98}, {"x": "2023-11-30", "y": 1447406.29}, {"x": "2024-03-21", "y": 1442262.89}, {"x": "2024-05-27", "y": 1374802.25}, {"x": "2024-11-01", "y": 1304703.06}, {"x": "2024-11-22", "y": 1280333.0}, {"x": "2025-01-01", "y": 1280333.01}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">动量策略</span>
+      <span class="badge-blue">良好</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-green">+28.03%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">0.540</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">26.3%</div>
+        <div class="mlbl">胜率 (5胜/14败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-34.74%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">4.36</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">19</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">¥28.03w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥128.03w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-momentum" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">19 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2020-04-15</td>
+              <td class="mono">2020-08-05<span class="hold-tag">112天</span></td>
+              <td class="mono">1,032.76</td>
+              <td class="mono">925</td>
+              <td class="mono c-gray">955,303</td>
+              <td class="mono">1,456.87</td>
+              <td class="mono">925</td>
+              <td class="mono c-gray">1,347,605</td>
+              <td class="mono c-green">+392,300.50</td>
+              <td class="mono c-green">+389,997.58</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#2</td>
+              <td class="mono">2020-08-24</td>
+              <td class="mono">2020-09-22<span class="hold-tag">29天</span></td>
+              <td class="mono">1,490.10</td>
+              <td class="mono">898</td>
+              <td class="mono c-gray">1,338,110</td>
+              <td class="mono">1,446.27</td>
+              <td class="mono">898</td>
+              <td class="mono c-gray">1,298,750</td>
+              <td class="mono c-red">-39,356.20</td>
+              <td class="mono c-red">-41,993.06</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#3</td>
+              <td class="mono">2020-11-24</td>
+              <td class="mono">2021-03-02<span class="hold-tag">98天</span></td>
+              <td class="mono">1,551.45</td>
+              <td class="mono">816</td>
+              <td class="mono c-gray">1,265,983</td>
+              <td class="mono">1,910.84</td>
+              <td class="mono">816</td>
+              <td class="mono c-gray">1,559,245</td>
+              <td class="mono c-green">+293,259.03</td>
+              <td class="mono c-green">+290,433.80</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#4</td>
+              <td class="mono">2021-04-07</td>
+              <td class="mono">2021-04-16<span class="hold-tag">9天</span></td>
+              <td class="mono">1,844.27</td>
+              <td class="mono">835</td>
+              <td class="mono c-gray">1,539,965</td>
+              <td class="mono">1,775.04</td>
+              <td class="mono">835</td>
+              <td class="mono c-gray">1,482,158</td>
+              <td class="mono c-red">-57,805.66</td>
+              <td class="mono c-red">-60,827.79</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#5</td>
+              <td class="mono">2021-04-21</td>
+              <td class="mono">2021-04-29<span class="hold-tag">8天</span></td>
+              <td class="mono">1,819.68</td>
+              <td class="mono">816</td>
+              <td class="mono c-gray">1,484,859</td>
+              <td class="mono">1,794.29</td>
+              <td class="mono">816</td>
+              <td class="mono c-gray">1,464,141</td>
+              <td class="mono c-red">-20,713.60</td>
+              <td class="mono c-red">-23,662.59</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#6</td>
+              <td class="mono">2021-05-26</td>
+              <td class="mono">2021-06-24<span class="hold-tag">29天</span></td>
+              <td class="mono">1,935.36</td>
+              <td class="mono">767</td>
+              <td class="mono c-gray">1,484,421</td>
+              <td class="mono">1,788.13</td>
+              <td class="mono">767</td>
+              <td class="mono c-gray">1,371,496</td>
+              <td class="mono c-red">-112,925.98</td>
+              <td class="mono c-red">-115,781.90</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#7</td>
+              <td class="mono">2021-09-28</td>
+              <td class="mono">2021-11-02<span class="hold-tag">35天</span></td>
+              <td class="mono">1,635.08</td>
+              <td class="mono">832</td>
+              <td class="mono c-gray">1,360,387</td>
+              <td class="mono">1,589.69</td>
+              <td class="mono">832</td>
+              <td class="mono c-gray">1,322,622</td>
+              <td class="mono c-red">-37,763.95</td>
+              <td class="mono c-red">-40,446.96</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#8</td>
+              <td class="mono">2021-11-25</td>
+              <td class="mono">2022-01-07<span class="hold-tag">43天</span></td>
+              <td class="mono">1,727.98</td>
+              <td class="mono">773</td>
+              <td class="mono c-gray">1,335,729</td>
+              <td class="mono">1,747.45</td>
+              <td class="mono">773</td>
+              <td class="mono c-gray">1,350,779</td>
+              <td class="mono c-green">+15,046.62</td>
+              <td class="mono c-green">+12,360.11</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#9</td>
+              <td class="mono">2022-04-15</td>
+              <td class="mono">2022-04-26<span class="hold-tag">11天</span></td>
+              <td class="mono">1,594.56</td>
+              <td class="mono">836</td>
+              <td class="mono c-gray">1,333,052</td>
+              <td class="mono">1,507.08</td>
+              <td class="mono">836</td>
+              <td class="mono c-gray">1,259,919</td>
+              <td class="mono c-red">-73,132.02</td>
+              <td class="mono c-red">-75,724.99</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#10</td>
+              <td class="mono">2022-04-28</td>
+              <td class="mono">2022-05-10<span class="hold-tag">12天</span></td>
+              <td class="mono">1,586.42</td>
+              <td class="mono">798</td>
+              <td class="mono c-gray">1,265,963</td>
+              <td class="mono">1,521.83</td>
+              <td class="mono">798</td>
+              <td class="mono c-gray">1,214,420</td>
+              <td class="mono c-red">-51,542.15</td>
+              <td class="mono c-red">-54,022.53</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#11</td>
+              <td class="mono">2022-06-09</td>
+              <td class="mono">2022-07-25<span class="hold-tag">46天</span></td>
+              <td class="mono">1,656.31</td>
+              <td class="mono">736</td>
+              <td class="mono c-gray">1,219,044</td>
+              <td class="mono">1,743.50</td>
+              <td class="mono">736</td>
+              <td class="mono c-gray">1,283,216</td>
+              <td class="mono c-green">+64,171.51</td>
+              <td class="mono c-green">+61,669.25</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#12</td>
+              <td class="mono">2022-12-06</td>
+              <td class="mono">2023-02-15<span class="hold-tag">71天</span></td>
+              <td class="mono">1,480.11</td>
+              <td class="mono">856</td>
+              <td class="mono c-gray">1,266,974</td>
+              <td class="mono">1,669.95</td>
+              <td class="mono">856</td>
+              <td class="mono c-gray">1,429,477</td>
+              <td class="mono c-green">+162,499.42</td>
+              <td class="mono c-green">+159,802.96</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#13</td>
+              <td class="mono">2023-06-19</td>
+              <td class="mono">2023-07-19<span class="hold-tag">30天</span></td>
+              <td class="mono">1,621.24</td>
+              <td class="mono">876</td>
+              <td class="mono c-gray">1,420,206</td>
+              <td class="mono">1,577.17</td>
+              <td class="mono">876</td>
+              <td class="mono c-gray">1,381,601</td>
+              <td class="mono c-red">-38,609.28</td>
+              <td class="mono c-red">-41,411.08</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#14</td>
+              <td class="mono">2023-07-25</td>
+              <td class="mono">2023-08-23<span class="hold-tag">29天</span></td>
+              <td class="mono">1,655.33</td>
+              <td class="mono">851</td>
+              <td class="mono c-gray">1,408,686</td>
+              <td class="mono">1,652.57</td>
+              <td class="mono">851</td>
+              <td class="mono c-gray">1,406,337</td>
+              <td class="mono c-red">-2,347.80</td>
+              <td class="mono c-red">-5,162.82</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#15</td>
+              <td class="mono">2023-11-22</td>
+              <td class="mono">2023-11-30<span class="hold-tag">8天</span></td>
+              <td class="mono">1,639.97</td>
+              <td class="mono">839</td>
+              <td class="mono c-gray">1,375,935</td>
+              <td class="mono">1,633.92</td>
+              <td class="mono">839</td>
+              <td class="mono c-gray">1,370,859</td>
+              <td class="mono c-red">-5,076.90</td>
+              <td class="mono c-red">-7,823.69</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#16</td>
+              <td class="mono">2024-02-23</td>
+              <td class="mono">2024-03-21<span class="hold-tag">27天</span></td>
+              <td class="mono">1,591.74</td>
+              <td class="mono">860</td>
+              <td class="mono c-gray">1,368,896</td>
+              <td class="mono">1,588.94</td>
+              <td class="mono">860</td>
+              <td class="mono c-gray">1,366,488</td>
+              <td class="mono c-red">-2,408.01</td>
+              <td class="mono c-red">-5,143.40</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#17</td>
+              <td class="mono">2024-05-10</td>
+              <td class="mono">2024-05-27<span class="hold-tag">17天</span></td>
+              <td class="mono">1,638.24</td>
+              <td class="mono">838</td>
+              <td class="mono c-gray">1,372,845</td>
+              <td class="mono">1,560.94</td>
+              <td class="mono">838</td>
+              <td class="mono c-gray">1,308,068</td>
+              <td class="mono c-red">-64,779.73</td>
+              <td class="mono c-red">-67,460.64</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#18</td>
+              <td class="mono">2024-09-27</td>
+              <td class="mono">2024-11-01<span class="hold-tag">35天</span></td>
+              <td class="mono">1,519.21</td>
+              <td class="mono">899</td>
+              <td class="mono c-gray">1,365,770</td>
+              <td class="mono">1,444.20</td>
+              <td class="mono">899</td>
+              <td class="mono c-gray">1,298,336</td>
+              <td class="mono c-red">-67,435.08</td>
+              <td class="mono c-red">-70,099.19</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#19</td>
+              <td class="mono">2024-11-15</td>
+              <td class="mono">2024-11-22<span class="hold-tag">7天</span></td>
+              <td class="mono">1,489.78</td>
+              <td class="mono">829</td>
+              <td class="mono c-gray">1,235,028</td>
+              <td class="mono">1,463.34</td>
+              <td class="mono">829</td>
+              <td class="mono c-gray">1,213,109</td>
+              <td class="mono c-red">-21,921.93</td>
+              <td class="mono c-red">-24,370.06</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-boll_rsi" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2020-04-15", "y": 1184425.06}, {"x": "2021-05-26", "y": 1363946.94}, {"x": "2021-07-28", "y": 1289675.28}, {"x": "2021-08-18", "y": 1159055.11}, {"x": "2021-09-28", "y": 1376983.8}, {"x": "2022-03-16", "y": 1269912.01}, {"x": "2022-10-11", "y": 1222027.76}, {"x": "2022-10-20", "y": 1154269.21}, {"x": "2022-10-28", "y": 1087480.3}, {"x": "2023-06-01", "y": 1041576.29}, {"x": "2023-06-16", "y": 1107182.07}, {"x": "2023-10-20", "y": 1038876.09}, {"x": "2024-01-18", "y": 1014276.32}, {"x": "2024-05-07", "y": 1089282.37}, {"x": "2024-06-19", "y": 1060212.31}, {"x": "2024-09-10", "y": 1022783.42}, {"x": "2024-09-19", "y": 970712.12}, {"x": "2024-09-27", "y": 1216104.79}, {"x": "2025-01-01", "y": 1216104.79}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">布林+RSI策略</span>
+      <span class="badge-blue">良好</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-green">+21.61%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">0.577</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">33.3%</div>
+        <div class="mlbl">胜率 (6胜/12败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-32.54%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">2.70</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">18</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">¥21.61w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥121.61w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-boll_rsi" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">18 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2020-03-19</td>
+              <td class="mono">2020-04-15<span class="hold-tag">27天</span></td>
+              <td class="mono">861.20</td>
+              <td class="mono">1,087</td>
+              <td class="mono c-gray">936,124</td>
+              <td class="mono">1,032.76</td>
+              <td class="mono">1,087</td>
+              <td class="mono c-gray">1,122,610</td>
+              <td class="mono c-green">+186,483.81</td>
+              <td class="mono c-green">+184,425.06</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#2</td>
+              <td class="mono">2021-05-10</td>
+              <td class="mono">2021-05-26<span class="hold-tag">16天</span></td>
+              <td class="mono">1,665.41</td>
+              <td class="mono">674</td>
+              <td class="mono c-gray">1,122,486</td>
+              <td class="mono">1,935.36</td>
+              <td class="mono">674</td>
+              <td class="mono c-gray">1,304,433</td>
+              <td class="mono c-green">+181,948.80</td>
+              <td class="mono c-green">+179,521.88</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#3</td>
+              <td class="mono">2021-07-27</td>
+              <td class="mono">2021-07-28<span class="hold-tag">1天</span></td>
+              <td class="mono">1,595.26</td>
+              <td class="mono">811</td>
+              <td class="mono c-gray">1,293,756</td>
+              <td class="mono">1,506.79</td>
+              <td class="mono">811</td>
+              <td class="mono c-gray">1,222,007</td>
+              <td class="mono c-red">-71,755.90</td>
+              <td class="mono c-red">-74,271.66</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#4</td>
+              <td class="mono">2021-07-29</td>
+              <td class="mono">2021-08-18<span class="hold-tag">20天</span></td>
+              <td class="mono">1,601.47</td>
+              <td class="mono">782</td>
+              <td class="mono c-gray">1,252,350</td>
+              <td class="mono">1,437.47</td>
+              <td class="mono">782</td>
+              <td class="mono c-gray">1,124,102</td>
+              <td class="mono c-red">-128,243.72</td>
+              <td class="mono c-red">-130,620.17</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#5</td>
+              <td class="mono">2021-08-23</td>
+              <td class="mono">2021-09-28<span class="hold-tag">36天</span></td>
+              <td class="mono">1,360.69</td>
+              <td class="mono">803</td>
+              <td class="mono c-gray">1,092,634</td>
+              <td class="mono">1,635.08</td>
+              <td class="mono">803</td>
+              <td class="mono c-gray">1,312,969</td>
+              <td class="mono c-green">+220,334.29</td>
+              <td class="mono c-green">+217,928.69</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#6</td>
+              <td class="mono">2022-02-25</td>
+              <td class="mono">2022-03-16<span class="hold-tag">19天</span></td>
+              <td class="mono">1,570.49</td>
+              <td class="mono">838</td>
+              <td class="mono c-gray">1,316,071</td>
+              <td class="mono">1,445.74</td>
+              <td class="mono">838</td>
+              <td class="mono c-gray">1,211,530</td>
+              <td class="mono c-red">-104,544.19</td>
+              <td class="mono c-red">-107,071.79</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#7</td>
+              <td class="mono">2022-08-25</td>
+              <td class="mono">2022-10-11<span class="hold-tag">47天</span></td>
+              <td class="mono">1,662.56</td>
+              <td class="mono">727</td>
+              <td class="mono c-gray">1,208,681</td>
+              <td class="mono">1,599.95</td>
+              <td class="mono">727</td>
+              <td class="mono c-gray">1,163,164</td>
+              <td class="mono c-red">-45,512.40</td>
+              <td class="mono c-red">-47,884.25</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#8</td>
+              <td class="mono">2022-10-13</td>
+              <td class="mono">2022-10-20<span class="hold-tag">7天</span></td>
+              <td class="mono">1,538.66</td>
+              <td class="mono">737</td>
+              <td class="mono c-gray">1,133,992</td>
+              <td class="mono">1,449.71</td>
+              <td class="mono">737</td>
+              <td class="mono c-gray">1,068,436</td>
+              <td class="mono c-red">-65,556.12</td>
+              <td class="mono c-red">-67,758.55</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#9</td>
+              <td class="mono">2022-10-25</td>
+              <td class="mono">2022-10-28<span class="hold-tag">3天</span></td>
+              <td class="mono">1,323.09</td>
+              <td class="mono">816</td>
+              <td class="mono c-gray">1,079,641</td>
+              <td class="mono">1,243.81</td>
+              <td class="mono">816</td>
+              <td class="mono c-gray">1,014,949</td>
+              <td class="mono c-red">-64,694.33</td>
+              <td class="mono c-red">-66,788.91</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#10</td>
+              <td class="mono">2023-04-13</td>
+              <td class="mono">2023-06-01<span class="hold-tag">49天</span></td>
+              <td class="mono">1,530.67</td>
+              <td class="mono">673</td>
+              <td class="mono c-gray">1,030,141</td>
+              <td class="mono">1,465.46</td>
+              <td class="mono">673</td>
+              <td class="mono c-gray">986,255</td>
+              <td class="mono c-red">-43,887.62</td>
+              <td class="mono c-red">-45,904.01</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#11</td>
+              <td class="mono">2023-06-02</td>
+              <td class="mono">2023-06-16<span class="hold-tag">14天</span></td>
+              <td class="mono">1,489.91</td>
+              <td class="mono">667</td>
+              <td class="mono c-gray">993,770</td>
+              <td class="mono">1,591.35</td>
+              <td class="mono">667</td>
+              <td class="mono c-gray">1,061,430</td>
+              <td class="mono c-green">+67,660.98</td>
+              <td class="mono c-green">+65,605.78</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#12</td>
+              <td class="mono">2023-10-17</td>
+              <td class="mono">2023-10-20<span class="hold-tag">3天</span></td>
+              <td class="mono">1,599.23</td>
+              <td class="mono">661</td>
+              <td class="mono c-gray">1,057,091</td>
+              <td class="mono">1,498.99</td>
+              <td class="mono">661</td>
+              <td class="mono c-gray">990,832</td>
+              <td class="mono c-red">-66,258.06</td>
+              <td class="mono c-red">-68,305.98</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#13</td>
+              <td class="mono">2023-10-23</td>
+              <td class="mono">2024-01-18<span class="hold-tag">87天</span></td>
+              <td class="mono">1,498.96</td>
+              <td class="mono">652</td>
+              <td class="mono c-gray">977,322</td>
+              <td class="mono">1,464.19</td>
+              <td class="mono">652</td>
+              <td class="mono c-gray">954,652</td>
+              <td class="mono c-red">-22,667.79</td>
+              <td class="mono c-red">-24,599.77</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#14</td>
+              <td class="mono">2024-04-15</td>
+              <td class="mono">2024-05-07<span class="hold-tag">22天</span></td>
+              <td class="mono">1,520.95</td>
+              <td class="mono">633</td>
+              <td class="mono c-gray">962,761</td>
+              <td class="mono">1,642.60</td>
+              <td class="mono">633</td>
+              <td class="mono c-gray">1,039,766</td>
+              <td class="mono c-green">+77,008.58</td>
+              <td class="mono c-green">+75,006.05</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#15</td>
+              <td class="mono">2024-06-12</td>
+              <td class="mono">2024-06-19<span class="hold-tag">7天</span></td>
+              <td class="mono">1,460.47</td>
+              <td class="mono">709</td>
+              <td class="mono c-gray">1,035,473</td>
+              <td class="mono">1,422.35</td>
+              <td class="mono">709</td>
+              <td class="mono c-gray">1,008,446</td>
+              <td class="mono c-red">-27,026.14</td>
+              <td class="mono c-red">-29,070.06</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#16</td>
+              <td class="mono">2024-07-09</td>
+              <td class="mono">2024-09-10<span class="hold-tag">63天</span></td>
+              <td class="mono">1,348.30</td>
+              <td class="mono">747</td>
+              <td class="mono c-gray">1,007,180</td>
+              <td class="mono">1,300.85</td>
+              <td class="mono">747</td>
+              <td class="mono c-gray">971,735</td>
+              <td class="mono c-red">-35,449.98</td>
+              <td class="mono c-red">-37,428.89</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#17</td>
+              <td class="mono">2024-09-13</td>
+              <td class="mono">2024-09-19<span class="hold-tag">6天</span></td>
+              <td class="mono">1,263.80</td>
+              <td class="mono">766</td>
+              <td class="mono c-gray">968,071</td>
+              <td class="mono">1,198.28</td>
+              <td class="mono">766</td>
+              <td class="mono c-gray">917,882</td>
+              <td class="mono c-red">-50,185.35</td>
+              <td class="mono c-red">-52,071.30</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#18</td>
+              <td class="mono">2024-09-20</td>
+              <td class="mono">2024-09-27<span class="hold-tag">7天</span></td>
+              <td class="mono">1,197.81</td>
+              <td class="mono">770</td>
+              <td class="mono c-gray">922,314</td>
+              <td class="mono">1,519.21</td>
+              <td class="mono">770</td>
+              <td class="mono c-gray">1,169,792</td>
+              <td class="mono c-green">+247,484.77</td>
+              <td class="mono c-green">+245,392.67</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-atr_turtle" data-eq='[{"x": "2020-01-01", "y": 1000000}, {"x": "2020-07-17", "y": 1355905.55}, {"x": "2020-09-18", "y": 1301964.64}, {"x": "2020-12-01", "y": 1269165.8}, {"x": "2021-02-23", "y": 1565532.32}, {"x": "2021-04-13", "y": 1465764.01}, {"x": "2021-06-21", "y": 1385107.15}, {"x": "2021-11-04", "y": 1332885.1}, {"x": "2022-01-07", "y": 1344669.58}, {"x": "2022-07-12", "y": 1471909.6}, {"x": "2023-02-07", "y": 1595960.04}, {"x": "2023-08-15", "y": 1661712.16}, {"x": "2024-04-09", "y": 1639399.36}, {"x": "2024-05-14", "y": 1583425.58}, {"x": "2024-10-10", "y": 1602152.84}, {"x": "2025-01-01", "y": 1602152.83}]' data-init-cash="1000000">
+    <div class="panel-header">
+      <span class="panel-title">ATR海龟策略</span>
+      <span class="badge-blue">良好</span>
+      <span class="panel-period">2020-01-01 → 2025-01-01 · 贵州茅台 600519</span>
+    </div>
+    
+    <div class="metrics-row">
+      <div class="mcard">
+        <div class="mval c-green">+60.22%</div>
+        <div class="mlbl">总收益率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">1.112</div>
+        <div class="mlbl">夏普比率</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">50.0%</div>
+        <div class="mlbl">胜率 (7胜/7败)</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-red">-28.67%</div>
+        <div class="mlbl">最大回撤</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">2.69</div>
+        <div class="mlbl">盈亏比</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">14</div>
+        <div class="mlbl">交易次数</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-green">¥60.22w</div>
+        <div class="mlbl">累计净盈亏</div>
+      </div>
+      <div class="mcard">
+        <div class="mval c-gray">¥160.22w</div>
+        <div class="mlbl">期末资产</div>
+      </div>
+    </div>
+    <div class="section-title">资产曲线</div>
+    
+    <div class="chart-wrap">
+      <canvas id="chart-atr_turtle" height="200"></canvas>
+    </div>
+    <div class="section-title">交易明细 <span class="trade-count">14 笔</span></div>
+    
+    <div class="table-scroll">
+      <table class="trade-table">
+        <thead>
+          <tr>
+            <th>结果</th><th>#</th>
+            <th>开仓日</th><th>平仓日</th>
+            <th>买入价</th><th>买入量</th><th>买入额</th>
+            <th>卖出价</th><th>卖出量</th><th>卖出额</th>
+            <th>毛盈亏</th><th>佣后盈亏</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#1</td>
+              <td class="mono">2020-04-15</td>
+              <td class="mono">2020-07-17<span class="hold-tag">93天</span></td>
+              <td class="mono">1,032.76</td>
+              <td class="mono">925</td>
+              <td class="mono c-gray">955,303</td>
+              <td class="mono">1,419.98</td>
+              <td class="mono">925</td>
+              <td class="mono c-gray">1,313,482</td>
+              <td class="mono c-green">+358,174.33</td>
+              <td class="mono c-green">+355,905.55</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#2</td>
+              <td class="mono">2020-08-26</td>
+              <td class="mono">2020-09-18<span class="hold-tag">23天</span></td>
+              <td class="mono">1,519.90</td>
+              <td class="mono">850</td>
+              <td class="mono c-gray">1,291,915</td>
+              <td class="mono">1,459.42</td>
+              <td class="mono">850</td>
+              <td class="mono c-gray">1,240,507</td>
+              <td class="mono c-red">-51,408.48</td>
+              <td class="mono c-red">-53,940.91</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#3</td>
+              <td class="mono">2020-11-24</td>
+              <td class="mono">2020-12-01<span class="hold-tag">7天</span></td>
+              <td class="mono">1,551.45</td>
+              <td class="mono">788</td>
+              <td class="mono c-gray">1,222,543</td>
+              <td class="mono">1,512.89</td>
+              <td class="mono">788</td>
+              <td class="mono c-gray">1,192,157</td>
+              <td class="mono c-red">-30,384.14</td>
+              <td class="mono c-red">-32,798.84</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#4</td>
+              <td class="mono">2020-12-08</td>
+              <td class="mono">2021-02-23<span class="hold-tag">77天</span></td>
+              <td class="mono">1,590.90</td>
+              <td class="mono">758</td>
+              <td class="mono c-gray">1,205,902</td>
+              <td class="mono">1,985.46</td>
+              <td class="mono">758</td>
+              <td class="mono c-gray">1,504,979</td>
+              <td class="mono c-green">+299,077.40</td>
+              <td class="mono c-green">+296,366.52</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#5</td>
+              <td class="mono">2021-04-06</td>
+              <td class="mono">2021-04-13<span class="hold-tag">7天</span></td>
+              <td class="mono">1,894.18</td>
+              <td class="mono">784</td>
+              <td class="mono c-gray">1,485,037</td>
+              <td class="mono">1,770.59</td>
+              <td class="mono">784</td>
+              <td class="mono c-gray">1,388,143</td>
+              <td class="mono c-red">-96,895.13</td>
+              <td class="mono c-red">-99,768.31</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#6</td>
+              <td class="mono">2021-05-26</td>
+              <td class="mono">2021-06-21<span class="hold-tag">26天</span></td>
+              <td class="mono">1,935.36</td>
+              <td class="mono">723</td>
+              <td class="mono c-gray">1,399,265</td>
+              <td class="mono">1,827.57</td>
+              <td class="mono">723</td>
+              <td class="mono c-gray">1,321,333</td>
+              <td class="mono c-red">-77,936.26</td>
+              <td class="mono c-red">-80,656.86</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#7</td>
+              <td class="mono">2021-09-28</td>
+              <td class="mono">2021-11-04<span class="hold-tag">37天</span></td>
+              <td class="mono">1,635.08</td>
+              <td class="mono">801</td>
+              <td class="mono c-gray">1,309,699</td>
+              <td class="mono">1,573.09</td>
+              <td class="mono">801</td>
+              <td class="mono c-gray">1,260,045</td>
+              <td class="mono c-red">-49,652.31</td>
+              <td class="mono c-red">-52,222.05</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#8</td>
+              <td class="mono">2021-11-25</td>
+              <td class="mono">2022-01-07<span class="hold-tag">43天</span></td>
+              <td class="mono">1,727.98</td>
+              <td class="mono">737</td>
+              <td class="mono c-gray">1,273,521</td>
+              <td class="mono">1,747.45</td>
+              <td class="mono">737</td>
+              <td class="mono c-gray">1,287,871</td>
+              <td class="mono c-green">+14,345.87</td>
+              <td class="mono c-green">+11,784.48</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#9</td>
+              <td class="mono">2022-04-15</td>
+              <td class="mono">2022-07-12<span class="hold-tag">88天</span></td>
+              <td class="mono">1,594.56</td>
+              <td class="mono">798</td>
+              <td class="mono c-gray">1,272,459</td>
+              <td class="mono">1,757.36</td>
+              <td class="mono">798</td>
+              <td class="mono c-gray">1,402,373</td>
+              <td class="mono c-green">+129,914.85</td>
+              <td class="mono c-green">+127,240.02</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#10</td>
+              <td class="mono">2022-12-07</td>
+              <td class="mono">2023-02-07<span class="hold-tag">62天</span></td>
+              <td class="mono">1,500.51</td>
+              <td class="mono">926</td>
+              <td class="mono c-gray">1,389,472</td>
+              <td class="mono">1,637.62</td>
+              <td class="mono">926</td>
+              <td class="mono c-gray">1,516,436</td>
+              <td class="mono c-green">+126,956.35</td>
+              <td class="mono c-green">+124,050.44</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#11</td>
+              <td class="mono">2023-06-16</td>
+              <td class="mono">2023-08-15<span class="hold-tag">60天</span></td>
+              <td class="mono">1,591.35</td>
+              <td class="mono">953</td>
+              <td class="mono c-gray">1,516,557</td>
+              <td class="mono">1,663.60</td>
+              <td class="mono">953</td>
+              <td class="mono c-gray">1,585,411</td>
+              <td class="mono c-green">+68,854.09</td>
+              <td class="mono c-green">+65,752.12</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#12</td>
+              <td class="mono">2024-02-07</td>
+              <td class="mono">2024-04-09<span class="hold-tag">62天</span></td>
+              <td class="mono">1,563.76</td>
+              <td class="mono">1,012</td>
+              <td class="mono c-gray">1,582,525</td>
+              <td class="mono">1,544.82</td>
+              <td class="mono">1,012</td>
+              <td class="mono c-gray">1,563,358</td>
+              <td class="mono c-red">-19,166.92</td>
+              <td class="mono c-red">-22,312.80</td>
+            </tr>
+            <tr>
+              <td class="loss-mark">亏</td>
+              <td class="mono c-gray">#13</td>
+              <td class="mono">2024-05-07</td>
+              <td class="mono">2024-05-14<span class="hold-tag">7天</span></td>
+              <td class="mono">1,642.60</td>
+              <td class="mono">951</td>
+              <td class="mono c-gray">1,562,113</td>
+              <td class="mono">1,586.98</td>
+              <td class="mono">951</td>
+              <td class="mono c-gray">1,509,218</td>
+              <td class="mono c-red">-52,902.45</td>
+              <td class="mono c-red">-55,973.78</td>
+            </tr>
+            <tr>
+              <td class="win-mark">盈</td>
+              <td class="mono c-gray">#14</td>
+              <td class="mono">2024-09-27</td>
+              <td class="mono">2024-10-10<span class="hold-tag">13天</span></td>
+              <td class="mono">1,519.21</td>
+              <td class="mono">1,036</td>
+              <td class="mono c-gray">1,573,902</td>
+              <td class="mono">1,540.35</td>
+              <td class="mono">1,036</td>
+              <td class="mono c-gray">1,595,803</td>
+              <td class="mono c-green">+21,896.97</td>
+              <td class="mono c-green">+18,727.26</td>
+            </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<script>
+// ── 全局数据 ──
+const EQ_DATA = {"dual_ma": [{"x": "2020-01-01", "y": 1000000}, {"x": "2024-12-16", "y": 980565.75}, {"x": "2025-01-01", "y": 973579.26}], "rsi": [{"x": "2020-01-01", "y": 1000000}, {"x": "2021-05-26", "y": 1151554.82}, {"x": "2021-09-28", "y": 1131583.01}, {"x": "2022-06-09", "y": 1188409.85}, {"x": "2022-12-07", "y": 1076069.4}, {"x": "2023-06-19", "y": 1134291.25}, {"x": "2024-05-07", "y": 1161462.81}, {"x": "2024-09-27", "y": 1147659.45}, {"x": "2025-01-01", "y": 1147659.46}], "macd": [{"x": "2020-01-01", "y": 1000000}, {"x": "2020-06-09", "y": 993387.14}, {"x": "2020-07-21", "y": 1109779.95}, {"x": "2020-09-09", "y": 1086741.66}, {"x": "2020-12-25", "y": 1114723.79}, {"x": "2021-01-20", "y": 1149265.1}, {"x": "2021-02-25", "y": 1092635.81}, {"x": "2021-10-26", "y": 1081873.7}, {"x": "2021-12-22", "y": 1183846.36}, {"x": "2021-12-29", "y": 1172413.09}, {"x": "2022-05-11", "y": 1146643.65}, {"x": "2022-07-08", "y": 1279881.33}, {"x": "2023-01-31", "y": 1318809.0}, {"x": "2023-08-14", "y": 1380493.34}, {"x": "2023-09-11", "y": 1339231.27}, {"x": "2023-12-04", "y": 1316101.37}, {"x": "2024-03-21", "y": 1290803.63}, {"x": "2024-11-14", "y": 1220827.99}, {"x": "2025-01-01", "y": 1220828.01}], "bollinger": [{"x": "2020-01-01", "y": 1000000}, {"x": "2021-08-18", "y": 898777.72}, {"x": "2023-06-16", "y": 955432.79}, {"x": "2024-01-18", "y": 932832.7}, {"x": "2024-05-07", "y": 992715.58}, {"x": "2024-06-19", "y": 962203.53}, {"x": "2024-09-27", "y": 1200026.53}, {"x": "2025-01-01", "y": 1200026.51}], "momentum": [{"x": "2020-01-01", "y": 1000000}, {"x": "2020-08-05", "y": 1389997.58}, {"x": "2020-09-22", "y": 1348004.52}, {"x": "2021-03-02", "y": 1638438.32}, {"x": "2021-04-16", "y": 1577610.53}, {"x": "2021-04-29", "y": 1553947.94}, {"x": "2021-06-24", "y": 1438166.04}, {"x": "2021-11-02", "y": 1397719.08}, {"x": "2022-01-07", "y": 1410079.19}, {"x": "2022-04-26", "y": 1334354.2}, {"x": "2022-05-10", "y": 1280331.67}, {"x": "2022-07-25", "y": 1342000.92}, {"x": "2023-02-15", "y": 1501803.88}, {"x": "2023-07-19", "y": 1460392.8}, {"x": "2023-08-23", "y": 1455229.98}, {"x": "2023-11-30", "y": 1447406.29}, {"x": "2024-03-21", "y": 1442262.89}, {"x": "2024-05-27", "y": 1374802.25}, {"x": "2024-11-01", "y": 1304703.06}, {"x": "2024-11-22", "y": 1280333.0}, {"x": "2025-01-01", "y": 1280333.01}], "boll_rsi": [{"x": "2020-01-01", "y": 1000000}, {"x": "2020-04-15", "y": 1184425.06}, {"x": "2021-05-26", "y": 1363946.94}, {"x": "2021-07-28", "y": 1289675.28}, {"x": "2021-08-18", "y": 1159055.11}, {"x": "2021-09-28", "y": 1376983.8}, {"x": "2022-03-16", "y": 1269912.01}, {"x": "2022-10-11", "y": 1222027.76}, {"x": "2022-10-20", "y": 1154269.21}, {"x": "2022-10-28", "y": 1087480.3}, {"x": "2023-06-01", "y": 1041576.29}, {"x": "2023-06-16", "y": 1107182.07}, {"x": "2023-10-20", "y": 1038876.09}, {"x": "2024-01-18", "y": 1014276.32}, {"x": "2024-05-07", "y": 1089282.37}, {"x": "2024-06-19", "y": 1060212.31}, {"x": "2024-09-10", "y": 1022783.42}, {"x": "2024-09-19", "y": 970712.12}, {"x": "2024-09-27", "y": 1216104.79}, {"x": "2025-01-01", "y": 1216104.79}], "atr_turtle": [{"x": "2020-01-01", "y": 1000000}, {"x": "2020-07-17", "y": 1355905.55}, {"x": "2020-09-18", "y": 1301964.64}, {"x": "2020-12-01", "y": 1269165.8}, {"x": "2021-02-23", "y": 1565532.32}, {"x": "2021-04-13", "y": 1465764.01}, {"x": "2021-06-21", "y": 1385107.15}, {"x": "2021-11-04", "y": 1332885.1}, {"x": "2022-01-07", "y": 1344669.58}, {"x": "2022-07-12", "y": 1471909.6}, {"x": "2023-02-07", "y": 1595960.04}, {"x": "2023-08-15", "y": 1661712.16}, {"x": "2024-04-09", "y": 1639399.36}, {"x": "2024-05-14", "y": 1583425.58}, {"x": "2024-10-10", "y": 1602152.84}, {"x": "2025-01-01", "y": 1602152.83}]};
+const charts  = {};
+
+function switchTab(key) {
+  // 激活 tab 按钮
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('tab-btn-' + key);
+  if (btn) btn.classList.add('active');
+
+  // 激活总览行
+  document.querySelectorAll('.overview-row').forEach(r => r.classList.remove('active'));
+  const row = document.querySelector('.overview-row[data-key="' + key + '"]');
+  if (row) row.classList.add('active');
+
+  // 激活面板
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-' + key);
+  if (panel) panel.classList.add('active');
+
+  // 渲染图表（每个图表只初始化一次）
+  renderChart(key);
+}
+
+function renderChart(key) {
+  if (charts[key]) return;   // 已渲染过
+  const canvas = document.getElementById('chart-' + key);
+  if (!canvas) return;
+  const pts   = EQ_DATA[key] || [];
+  const labels = pts.map(p => p.x);
+  const values = pts.map(p => p.y);
+  const initCash = parseFloat(canvas.closest('.tab-panel').dataset.initCash) || 1000000;
+  const color = values[values.length-1] >= initCash ? '#3fb950' : '#f85149';
+  charts[key] = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        borderColor: color,
+        borderWidth: 2,
+        backgroundColor: color.replace(')', ', 0.08)').replace('rgb', 'rgba'),
+        fill: true,
+        tension: 0.3,
+        pointRadius: pts.length > 20 ? 0 : 4,
+        pointHoverRadius: 5,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => '¥' + ctx.parsed.y.toLocaleString('zh-CN', {maximumFractionDigits:0})
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color:'#7d8590', maxTicksLimit:8 }, grid: { color:'#21262d' } },
+        y: { ticks: { color:'#7d8590', callback: v => '¥'+(v/10000).toFixed(0)+'w' }, grid: { color:'#21262d' } }
+      }
+    }
+  });
+}
+
+// 初始化：激活第一个
+document.addEventListener('DOMContentLoaded', () => {
+  const first = document.querySelector('.tab-btn');
+  if (first) {
+    const key = first.id.replace('tab-btn-', '');
+    switchTab(key);
+  }
+});
+</script>
+</body>
+</html>

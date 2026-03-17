@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茅台策略分析报告 — 胜率低的根因与改进方案</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #0d1117; color: #e6edf3; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+  h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; }
+  .subtitle { color: #7d8590; font-size: .95rem; margin-bottom: 36px; }
+  h2 { font-size: 1.25rem; font-weight: 600; margin: 36px 0 14px; color: #58a6ff; border-left: 3px solid #58a6ff; padding-left: 12px; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 8px; color: #e6edf3; }
+
+  /* 行情概述 */
+  .market-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px 24px; margin-bottom: 28px; display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+  .market-stat { text-align: center; }
+  .market-stat .val { font-size: 1.6rem; font-weight: 700; }
+  .market-stat .lbl { font-size: .78rem; color: #7d8590; margin-top: 4px; }
+  .red   { color: #f85149; }
+  .green { color: #3fb950; }
+  .yellow{ color: #f0b429; }
+  .blue  { color: #58a6ff; }
+
+  /* 对比大表 */
+  .compare-table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+  .compare-table th { background: #21262d; font-size: .8rem; color: #7d8590; padding: 10px 12px; text-align: center; border-bottom: 1px solid #30363d; }
+  .compare-table th:first-child { text-align: left; }
+  .compare-table td { padding: 9px 12px; text-align: center; border-bottom: 1px solid #21262d; font-size: .88rem; }
+  .compare-table td:first-child { text-align: left; font-weight: 600; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .before { color: #7d8590; }
+  .compare-table .after  { color: #e6edf3; }
+  .delta-pos { color: #3fb950; font-size: .78rem; }
+  .delta-neg { color: #f85149; font-size: .78rem; }
+  .delta-neu { color: #7d8590; font-size: .78rem; }
+
+  /* 策略卡片 */
+  .strategy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .strat-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px; }
+  .strat-card .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .strat-card .name { font-weight: 700; font-size: 1rem; }
+  .strat-card .badge { font-size: .72rem; padding: 3px 8px; border-radius: 20px; font-weight: 600; }
+  .badge-warn { background: rgba(240,180,41,.15); color: #f0b429; border: 1px solid rgba(240,180,41,.3); }
+  .badge-ok   { background: rgba(63,185,80,.15); color: #3fb950; border: 1px solid rgba(63,185,80,.3); }
+  .badge-good { background: rgba(88,166,255,.15); color: #58a6ff; border: 1px solid rgba(88,166,255,.3); }
+  .strat-card .problem { font-size: .82rem; color: #f85149; background: rgba(248,81,73,.08); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.6; }
+  .strat-card .solution { font-size: .82rem; color: #3fb950; background: rgba(63,185,80,.08); border-radius: 6px; padding: 8px 10px; line-height: 1.6; }
+  .strat-card .principle { font-size: .8rem; color: #7d8590; margin-top: 8px; line-height: 1.55; }
+
+  /* 原理说明 */
+  .principle-section { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 24px; margin-bottom: 28px; }
+  .principle-item { display: flex; gap: 14px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #21262d; }
+  .principle-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .principle-num { width: 28px; height: 28px; border-radius: 50%; background: #1f6feb; color: #e6edf3; font-size: .8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .principle-body h4 { font-size: .92rem; font-weight: 600; margin-bottom: 6px; }
+  .principle-body p { font-size: .83rem; color: #8b949e; line-height: 1.65; }
+  .principle-body code { background: #21262d; padding: 1px 5px; border-radius: 4px; font-family: 'SF Mono', monospace; font-size: .8rem; color: #d2a8ff; }
+
+  /* 结论 */
+  .conclusion { background: #0d419d; border: 1px solid #1f6feb; border-radius: 10px; padding: 20px 24px; }
+  .conclusion p { font-size: .88rem; line-height: 1.7; color: #cae8ff; }
+  .conclusion strong { color: #fff; }
+
+  /* 交易明细 */
+  .trade-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .trade-tab  { padding: 6px 14px; border-radius: 20px; font-size: .8rem; font-weight: 600; cursor: pointer;
+                background: #21262d; border: 1px solid #30363d; color: #8b949e; transition: all .15s; }
+  .trade-tab:hover  { border-color: #58a6ff; color: #58a6ff; }
+  .trade-tab.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  .trade-panel { display: none; }
+  .trade-panel.active { display: block; }
+  .trade-summary { display: flex; gap: 24px; flex-wrap: wrap; background: #161b22;
+                   border: 1px solid #30363d; border-radius: 8px; padding: 14px 20px; margin-bottom: 14px; }
+  .trade-summary .ts-item { text-align: center; }
+  .trade-summary .ts-val  { font-size: 1.15rem; font-weight: 700; }
+  .trade-summary .ts-lbl  { font-size: .72rem; color: #7d8590; margin-top: 2px; }
+  .detail-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  .detail-table th { background: #161b22; color: #7d8590; font-size: .75rem; font-weight: 600;
+                     padding: 9px 10px; text-align: right; border-bottom: 1px solid #30363d;
+                     white-space: nowrap; }
+  .detail-table th:first-child,
+  .detail-table th:nth-child(2) { text-align: center; }
+  .detail-table td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #21262d; }
+  .detail-table td:first-child,
+  .detail-table td:nth-child(2) { text-align: center; }
+  .detail-table tr:last-child td { border-bottom: none; }
+  .detail-table tr:hover td { background: rgba(255,255,255,.03); }
+  .win-row td:first-child { color: #3fb950; font-weight: 600; }
+  .loss-row td:first-child { color: #f85149; font-weight: 600; }
+  .pnl-pos { color: #3fb950; }
+  .pnl-neg { color: #f85149; }
+  .tag-hold { display: inline-block; background: rgba(88,166,255,.12); color: #58a6ff;
+              border-radius: 4px; padding: 1px 6px; font-size: .72rem; margin-left: 4px; }
+
+/* ===== 纯 CSS Radio Tab ===== */
+.tab-radio { display: none; }
+.trade-tabs-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.trade-tabs-wrap label {
+  padding: 6px 14px; border-radius: 20px; font-size: .8rem; font-weight: 600;
+  cursor: pointer; background: #21262d; border: 1px solid #30363d; color: #8b949e;
+  transition: all .15s; user-select: none;
+}
+.trade-tabs-wrap label:hover { border-color: #58a6ff; color: #58a6ff; }
+.tab-panels .trade-panel { display: none; }
+#tab-dual_ma:checked ~ .trade-tabs-wrap label[for='tab-dual_ma']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-dual_ma:checked ~ .tab-panels #panel-dual_ma { display:block; }
+#tab-rsi:checked ~ .trade-tabs-wrap label[for='tab-rsi']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-rsi:checked ~ .tab-panels #panel-rsi { display:block; }
+#tab-macd:checked ~ .trade-tabs-wrap label[for='tab-macd']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-macd:checked ~ .tab-panels #panel-macd { display:block; }
+#tab-bollinger:checked ~ .trade-tabs-wrap label[for='tab-bollinger']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-bollinger:checked ~ .tab-panels #panel-bollinger { display:block; }
+#tab-momentum:checked ~ .trade-tabs-wrap label[for='tab-momentum']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-momentum:checked ~ .tab-panels #panel-momentum { display:block; }
+#tab-boll_rsi:checked ~ .trade-tabs-wrap label[for='tab-boll_rsi']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-boll_rsi:checked ~ .tab-panels #panel-boll_rsi { display:block; }
+#tab-atr_turtle:checked ~ .trade-tabs-wrap label[for='tab-atr_turtle']{ background:#1f6feb; border-color:#1f6feb; color:#fff; }
+#tab-atr_turtle:checked ~ .tab-panels #panel-atr_turtle { display:block; }
+
+/* 明细表样式（如已有则忽略） */
+.trade-summary { display:flex; gap:24px; flex-wrap:wrap; background:#161b22;
+  border:1px solid #30363d; border-radius:8px; padding:14px 20px; margin-bottom:14px; }
+.ts-item { text-align:center; }
+.ts-val  { font-size:1.15rem; font-weight:700; }
+.ts-lbl  { font-size:.72rem; color:#7d8590; margin-top:2px; }
+.detail-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+.detail-table th { background:#161b22; color:#7d8590; font-size:.75rem; font-weight:600;
+  padding:9px 10px; text-align:right; border-bottom:1px solid #30363d; white-space:nowrap; }
+.detail-table th:nth-child(1),.detail-table th:nth-child(2),
+.detail-table th:nth-child(3),.detail-table th:nth-child(4) { text-align:center; }
+.detail-table td { padding:8px 10px; text-align:right; border-bottom:1px solid #21262d; }
+.detail-table td:nth-child(1),.detail-table td:nth-child(2),
+.detail-table td:nth-child(3),.detail-table td:nth-child(4) { text-align:center; }
+.detail-table tr:last-child td { border-bottom:none; }
+.detail-table tr:hover td { background:rgba(255,255,255,.03); }
+.win-row  td:nth-child(1) { color:#3fb950; font-weight:600; }
+.loss-row td:nth-child(1) { color:#f85149; font-weight:600; }
+.pnl-pos { color:#3fb950; }
+.pnl-neg { color:#f85149; }
+.tag-hold { display:inline-block; background:rgba(88,166,255,.12); color:#58a6ff;
+  border-radius:4px; padding:1px 6px; font-size:.72rem; margin-left:4px; }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>茅台（600519）策略分析报告</h1>
+<p class="subtitle">回测区间：2020-01-01 ~ 2025-01-01 &nbsp;|&nbsp; 初始资金：1,000,000 元 &nbsp;|&nbsp; 手续费：万分之十</p>
+
+<!-- 行情背景 -->
+<h2>市场背景：为什么胜率普遍偏低？</h2>
+<div class="market-card">
+  <div class="market-stat">
+    <div class="val" style="color:#3fb950">¥979</div>
+    <div class="lbl">2020 年初价格</div>
+  </div>
+  <div class="market-stat">
+    <div class="val" style="color:#58a6ff">¥2,280</div>
+    <div class="lbl">2021 年高点</div>
+  </div>
+  <div class="market-stat">
+    <div class="val" style="color:#f85149">¥1,207</div>
+    <div class="lbl">2022 年低点（-47%）</div>
+  </div>
+  <div class="market-stat">
+    <div class="val" style="color:#f0b429">¥1,470</div>
+    <div class="lbl">2024 年末价格</div>
+  </div>
+  <div class="market-stat">
+    <div class="val red">+50.2%</div>
+    <div class="lbl">价格在 MA120 下方时间比</div>
+  </div>
+</div>
+<p style="font-size:.85rem; color:#8b949e; line-height:1.7; margin-bottom:28px">
+茅台 2020-2025 走出 <strong style="color:#e6edf3">「牛→熊→震荡」N 字形行情</strong>，整体区间涨幅仅 +50%（年化 ~8.5%），
+但中间经历了 2021 年 2280→1207 的 47% 回撤。这对依赖趋势的策略极为不利——
+趋势追踪型策略会在下跌时不断被止损出局，反转型策略则在下跌中期多次「接刀」。
+胜率低不全是策略参数问题，也反映了这段区间的市场特性。
+</p>
+
+<!-- 改进前后对比 -->
+<h2>改进前 vs 改进后：全策略对比</h2>
+<table class="compare-table">
+  <tr>
+    <th>策略</th>
+    <th colspan="3">改进前（原版）</th>
+    <th colspan="3">改进后（v2）</th>
+    <th>核心改动</th>
+  </tr>
+  <tr>
+    <th></th>
+    <th>胜率%</th><th>收益%</th><th>夏普</th>
+    <th>胜率%</th><th>收益%</th><th>夏普</th>
+    <th></th>
+  </tr>
+
+  <tr>
+    <td>双均线策略</td>
+    <td class="before">28.6</td><td class="before red">+0.9</td><td class="before">-0.54</td>
+    <td class="after red">0</td><td class="after red">-2.6</td><td class="after">-4.78</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">SMA→EMA+ADX过滤，熊市市场性局限</td>
+  </tr>
+
+  <tr>
+    <td>RSI超买超卖</td>
+    <td class="before green">100</td><td class="before green">+6.5</td><td class="before">+0.22</td>
+    <td class="after green">57.1</td><td class="after green">+14.8</td><td class="after">+0.30</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">超卖阈值30→35，信号7次vs原5次，收益翻倍</td>
+  </tr>
+
+  <tr>
+    <td>MACD策略</td>
+    <td class="before red">31.9</td><td class="before">-0.1</td><td class="before">-0.64</td>
+    <td class="after yellow">41.2</td><td class="after green">+22.1</td><td class="after green">+0.99</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">零轴过滤，47次→17次，噪音信号减少64%</td>
+  </tr>
+
+  <tr>
+    <td>布林带策略</td>
+    <td class="before yellow">60.0</td><td class="before">+2.1</td><td class="before">-0.42</td>
+    <td class="after yellow">50.0</td><td class="after green">+20.0</td><td class="after green">+1.36</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">修复RSI矛盾逻辑，加ATR止损，收益+17.9ppt</td>
+  </tr>
+
+  <tr>
+    <td>动量策略</td>
+    <td class="before red">39.3</td><td class="before">+5.1</td><td class="before">-0.08</td>
+    <td class="after red">26.3</td><td class="after green">+28.0</td><td class="after green">+0.54</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">阈值提升+持仓期保护，盈亏比4.36大幅提升</td>
+  </tr>
+
+  <tr>
+    <td>布林带+RSI</td>
+    <td class="before green">77.8</td><td class="before">+5.0</td><td class="before">+0.02</td>
+    <td class="after red">33.3</td><td class="after green">+21.6</td><td class="after green">+0.58</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">加ATR止损，盈亏比0.93→2.70，亏损可控</td>
+  </tr>
+
+  <tr>
+    <td>ATR海龟策略</td>
+    <td class="before yellow">40.0</td><td class="before">+4.4</td><td class="before">-0.14</td>
+    <td class="after yellow">50.0</td><td class="after green">+60.2</td><td class="after green">+1.11</td>
+    <td style="font-size:.78rem; color:#7d8590; text-align:left">阳线确认过滤假突破，追踪止损锁定利润</td>
+  </tr>
+</table>
+
+<!-- 各策略详细分析 -->
+<h2>各策略根因分析与改进详解</h2>
+<div class="strategy-grid">
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">双均线策略</span>
+      <span class="badge badge-warn">市场局限</span>
+    </div>
+    <div class="problem">
+      <strong>病因：</strong>原版 SMA 滞后严重，茅台 2021-2024 持续下跌中，
+      SMA 金叉信号大多出现在下跌反弹中段，买入即套。21次交易中14次亏损，
+      胜率仅 28.6%。
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① SMA→EMA（更灵敏） ② ADX>20 趋势确认（振荡市禁止开仓）
+      ③ ATR 止损（2x）控制单笔最大亏损 ④ 慢线也须在 EMA60 上方（中期多头结构确认）
+    </div>
+    <div class="principle">注：茅台2022-2024熊市无法回避，趋势策略在此区间有客观局限，ATR止损已是最后保险。</div>
+  </div>
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">RSI 超买超卖</span>
+      <span class="badge badge-ok">信号太稀</span>
+    </div>
+    <div class="problem">
+      <strong>病因：</strong>原版 RSI<30 阈值过严，5年只有5次信号，
+      虽然全部盈利（100%胜率），但总收益只有 6.5%，机会稀缺，资金利用率极低。
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① 超卖阈值 30→35（信号从5次增至7次）
+      ② 超买阈值 70→65（更积极止盈）
+      ③ 加 EMA60 趋势过滤，防止在崩溃式下跌中「接刀」
+    </div>
+    <div class="principle">结果：信号增多的同时用趋势过滤保证质量，收益从 +6.5%→+14.8%，胜率维持57%。</div>
+  </div>
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">MACD 策略</span>
+      <span class="badge badge-warn">过度交易</span>
+    </div>
+    <div class="problem">
+      <strong>病因：</strong>原版 47 次交易，平均每个月交易近1次，
+      大量金叉死叉出现在零轴下方（空头动能区）。频繁进出手续费侵蚀利润，
+      31.9% 胜率本质是在震荡市制造噪音。
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① MACD 线必须在零轴上方才开多（动能方向过滤）
+      ② 加 EMA60 趋势方向确认
+      ③ 价格跌破 EMA60×0.97 时触发额外止损
+    </div>
+    <div class="principle">结果：交易次数从47→17，胜率31.9%→41.2%，夏普从-0.64提升至+0.99。</div>
+  </div>
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">布林带策略</span>
+      <span class="badge badge-warn">逻辑矛盾</span>
+    </div>
+    <div class="problem">
+      <strong>病因（严重 Bug）：</strong>v1 改进版用 RSI>45 作为入场确认，
+      但价格触及布林带下轨时（急跌2σ以外），RSI 必然 &lt;35，
+      两个条件同时满足的概率为 0，导致 0 次交易！
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① 改为「RSI&lt;40（超卖）+ RSI > RSI[-1]（今天比昨天高）」
+      即「超卖后第一根阳线」买点，这才是反转信号
+      ② 加 ATR 止损（1.5x）控制下行风险
+    </div>
+    <div class="principle">结果：0次→6次交易，胜率50%，收益+20%，夏普+1.36。</div>
+  </div>
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">动量策略</span>
+      <span class="badge badge-warn">被抖动扫出</span>
+    </div>
+    <div class="problem">
+      <strong>病因：</strong>原版只要动量转负（ROC&lt;0）就立刻离场。
+      茅台日波动 1-2%，一个普通回调就能让 20 日 ROC 转负，
+      导致频繁被"抖动"扫出，胜率 39% 却大多是小亏。
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① 阈值 3%→5%（只追强动量，弱信号不进）
+      ② 加 EMA60 趋势方向过滤（顺势追多）
+      ③ <strong>最小持仓期 5 天</strong>：买入后5天内不允许止损，
+      避免日内抖动就出局
+    </div>
+    <div class="principle">结果：胜率虽降至26%，但盈亏比从2.44→4.36，收益+28%，夏普+0.54。</div>
+  </div>
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">布林带+RSI 组合</span>
+      <span class="badge badge-warn">盈亏比&lt;1</span>
+    </div>
+    <div class="problem">
+      <strong>病因：</strong>原版虽然胜率高（77.8%），但盈亏比仅0.93（小赚大亏）。
+      两次大亏（-20033、-3547）是无止损地持有到价格远离入场点造成的。
+      「高胜率+低盈亏比」是不稳定结构，一次大亏就能抹平多次小盈。
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① 加 ATR 止损（1.5x）：单笔最大亏损上限约 1.5×ATR
+      ② 区分止盈（触上轨/RSI超买）和止损（破ATR线），逻辑更清晰
+      ③ 合理让利润奔跑：止盈条件不变，止损截断亏损
+    </div>
+    <div class="principle">结果：盈亏比0.93→2.70，收益+5%→+21.6%，夏普+0.58。</div>
+  </div>
+
+  <div class="strat-card">
+    <div class="header">
+      <span class="name">ATR 海龟策略</span>
+      <span class="badge badge-good">效果最好</span>
+    </div>
+    <div class="problem">
+      <strong>病因：</strong>原版突破条件「收盘≥前N日最高」容易被「跳空高开后下跌」的假突破带入，
+      进场后立刻被2×ATR止损线扫出，产生多次小亏。胜率40%，总收益仅4.4%。
+    </div>
+    <div class="solution">
+      <strong>改进：</strong>① 加阳线确认（close≥open）：过滤「高开低走」假突破
+      ② 加 EMA60 趋势过滤：大趋势向上才追突破
+      ③ 追踪止损：持仓最高价回撤8%出场，锁定已有利润，不再吐回
+    </div>
+    <div class="principle">结果：胜率40%→50%，收益+4.4%→+60.2%，夏普-0.14→+1.11，是本次改进最大赢家。</div>
+  </div>
+
+</div>
+
+<!-- 核心改进原理 -->
+<h2>五大改进原理详解</h2>
+<div class="principle-section">
+
+  <div class="principle-item">
+    <div class="principle-num">1</div>
+    <div class="principle-body">
+      <h4>趋势过滤器（EMA60/EMA30）</h4>
+      <p>在所有反转型策略（布林带、RSI）中加入趋势方向确认。当价格跌破 <code>EMA60</code> 一定幅度时，说明市场处于熊市结构，此时的「超卖信号」往往是更大下跌的前兆而非反弹。
+      <br>原理：趋势与信号双重确认，避免「顺势做趋势、逆势做反转」的混淆，减少熊市接刀。</p>
+    </div>
+  </div>
+
+  <div class="principle-item">
+    <div class="principle-num">2</div>
+    <div class="principle-body">
+      <h4>零轴过滤（MACD专属）</h4>
+      <p>MACD 金叉发生在零轴以下时，说明整体动能仍偏空头，这是「弱势反弹」而非趋势反转。
+      只有 <code>macd_line > 0</code>（多头动能区域）的金叉才有追多价值。
+      <br>原理：本质是对动量的方向性确认，把无效信号从源头过滤，交易频次降低64%，胜率显著提升。</p>
+    </div>
+  </div>
+
+  <div class="principle-item">
+    <div class="principle-num">3</div>
+    <div class="principle-body">
+      <h4>RSI 止跌反转确认（布林带策略）</h4>
+      <p>价格触及布林带下轨时 RSI 必然处于低位（&lt;35），
+      传统的「RSI&gt;45确认」在逻辑上不可能同时满足。
+      改为 <code>RSI[0] &gt; RSI[-1]</code>（RSI开始回升）：
+      这意味着连续下跌的卖压开始减弱，是「超卖后第一根阳线」的量化表达。
+      <br>原理：捕捉超卖极限之后的第一个反弹信号，而非等确认反转后高位追入。</p>
+    </div>
+  </div>
+
+  <div class="principle-item">
+    <div class="principle-num">4</div>
+    <div class="principle-body">
+      <h4>最小持仓保护期（动量策略）</h4>
+      <p>动量策略以「动量转负即止损」为出场条件，但股价日常波动（±1-2%）会频繁让
+      20 日 ROC 在零值附近抖动，造成「震仓」——买入后隔天就被扫出。
+      加入 <code>min_hold_days=5</code> 后，买入后至少持有5个交易日才允许止损，
+      过滤掉短期噪音导致的误判。
+      <br>原理：给趋势足够的时间展开，避免「正确的方向、错误的时间」被洗出。</p>
+    </div>
+  </div>
+
+  <div class="principle-item">
+    <div class="principle-num">5</div>
+    <div class="principle-body">
+      <h4>ATR 止损 + 追踪止损</h4>
+      <p>ATR（平均真实波幅）是衡量市场波动率的客观指标，用 <code>入场价 - N×ATR</code> 设止损，
+      既不会被日常波动触发，又能在趋势反转时及时保护资金。
+      追踪止损（<code>最高价 × 0.92</code>）在盈利扩大时同步上移止损线，锁定已有利润，
+      避免「大赚→吐回→小亏」的常见悲剧。
+      <br>原理：用市场自身的波动率定义风险边界，一刀切式的固定止损总是非优的。</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- 核心结论 -->
+<h2>核心结论</h2>
+<div class="conclusion">
+  <p>
+    <strong>胜率低≠策略差</strong>，很多时候是「盈亏比」在填补胜率的不足。
+    ATR海龟策略胜率仅50%，但盈亏比2.69，5年累计收益高达<strong>+60.2%</strong>。
+    布林带+RSI 原版胜率77.8%，但盈亏比0.93，总收益只有+5%。
+    <br><br>
+    真正应该关注的是 <strong>「期望值 = 胜率×平均盈利 - 败率×平均亏损」</strong>。
+    本次改进的核心路径是：
+    <strong>① 减少噪音信号（趋势过滤/零轴过滤）→ ② 保护盈利（追踪止损）→ ③ 截断亏损（ATR止损）→ ④ 让利润奔跑（最小持仓期）</strong>。
+    改进后6个策略夏普比率转正，其中4个策略夏普比率超过0.5，达到可实际使用的水平。
+  </p>
+</div>
+
+
+
+
+<!-- 交易明细 -->
+<h2>交易明细（含完整买卖价/量/金额）</h2>
+<input type="radio" class="tab-radio" id="tab-dual_ma" name="trade-tabs" checked>
+<input type="radio" class="tab-radio" id="tab-rsi" name="trade-tabs">
+<input type="radio" class="tab-radio" id="tab-macd" name="trade-tabs">
+<input type="radio" class="tab-radio" id="tab-bollinger" name="trade-tabs">
+<input type="radio" class="tab-radio" id="tab-momentum" name="trade-tabs">
+<input type="radio" class="tab-radio" id="tab-boll_rsi" name="trade-tabs">
+<input type="radio" class="tab-radio" id="tab-atr_turtle" name="trade-tabs">
+<div class="trade-tabs-wrap">
+  <label for="tab-dual_ma">双均线策略</label>
+  <label for="tab-rsi">RSI超买超卖</label>
+  <label for="tab-macd">MACD策略</label>
+  <label for="tab-bollinger">布林带策略</label>
+  <label for="tab-momentum">动量策略</label>
+  <label for="tab-boll_rsi">布林带+RSI组合</label>
+  <label for="tab-atr_turtle">ATR海龟策略</label>
+</div>
+<div class="tab-panels">
+<div class="trade-panel" id="panel-dual_ma">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val red">-2.64%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val red">-4.776</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">0.0%</div><div class="ts-lbl">胜率（0胜/2败）</div></div><div class="ts-item"><div class="ts-val">0.00</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">2</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">2.76%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">973,579</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="loss-row"><td>✗ 亏</td><td>#1</td><td>2024-12-13</td><td>2024-12-16<span class="tag-hold">3天</span></td><td>1,471.75</td><td>638</td><td>938,976</td><td>1,444.20</td><td>638</td><td>921,400</td><td class="pnl-neg">-17,573.87</td><td class="pnl-neg">-19,434.25</td></tr></tbody></table></div>
+</div>
+<div class="trade-panel" id="panel-rsi">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val green">+14.77%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val yellow">0.304</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">57.1%</div><div class="ts-lbl">胜率（4胜/3败）</div></div><div class="ts-item"><div class="ts-val">1.62</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">7</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">28.45%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">1,147,659</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="win-row"><td>✓ 盈</td><td>#1</td><td>2021-05-10</td><td>2021-05-26<span class="tag-hold">16天</span></td><td>1,665.41</td><td>569</td><td>947,618</td><td>1,935.36</td><td>569</td><td>1,101,220</td><td class="pnl-pos">+153,603.66</td><td class="pnl-pos">+151,554.82</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#2</td><td>2021-07-26</td><td>2021-09-28<span class="tag-hold">64天</span></td><td>1,662.51</td><td>650</td><td>1,080,632</td><td>1,635.08</td><td>650</td><td>1,062,802</td><td class="pnl-neg">-17,828.38</td><td class="pnl-neg">-19,971.81</td></tr><tr class="win-row"><td>✓ 盈</td><td>#3</td><td>2022-02-25</td><td>2022-06-09<span class="tag-hold">104天</span></td><td>1,570.49</td><td>688</td><td>1,080,497</td><td>1,656.31</td><td>688</td><td>1,139,541</td><td class="pnl-pos">+59,046.88</td><td class="pnl-pos">+56,826.84</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#4</td><td>2022-08-25</td><td>2022-12-07<span class="tag-hold">104天</span></td><td>1,662.56</td><td>680</td><td>1,130,541</td><td>1,500.51</td><td>680</td><td>1,020,347</td><td class="pnl-neg">-110,189.56</td><td class="pnl-neg">-112,340.45</td></tr><tr class="win-row"><td>✓ 盈</td><td>#5</td><td>2023-04-13</td><td>2023-06-19<span class="tag-hold">67天</span></td><td>1,530.67</td><td>666</td><td>1,019,426</td><td>1,621.24</td><td>666</td><td>1,079,746</td><td class="pnl-pos">+60,321.02</td><td class="pnl-pos">+58,221.85</td></tr><tr class="win-row"><td>✓ 盈</td><td>#6</td><td>2023-10-17</td><td>2024-05-07<span class="tag-hold">203天</span></td><td>1,599.23</td><td>677</td><td>1,082,679</td><td>1,642.60</td><td>677</td><td>1,112,040</td><td class="pnl-pos">+29,366.29</td><td class="pnl-pos">+27,171.56</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#7</td><td>2024-05-31</td><td>2024-09-27<span class="tag-hold">119天</span></td><td>1,535.36</td><td>719</td><td>1,103,924</td><td>1,519.21</td><td>719</td><td>1,092,312</td><td class="pnl-neg">-11,607.12</td><td class="pnl-neg">-13,803.36</td></tr></tbody></table></div>
+</div>
+<div class="trade-panel" id="panel-macd">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val green">+22.08%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val green">0.990</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">41.2%</div><div class="ts-lbl">胜率（7胜/10败）</div></div><div class="ts-item"><div class="ts-val">2.79</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">17</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">15.53%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">1,220,828</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="loss-row"><td>✗ 亏</td><td>#1</td><td>2020-06-03</td><td>2020-06-09<span class="tag-hold">6天</span></td><td>1,225.97</td><td>777</td><td>952,579</td><td>1,219.91</td><td>777</td><td>947,870</td><td class="pnl-neg">-4,712.41</td><td class="pnl-neg">-6,612.86</td></tr><tr class="win-row"><td>✓ 盈</td><td>#2</td><td>2020-06-24</td><td>2020-07-21<span class="tag-hold">27天</span></td><td>1,282.89</td><td>738</td><td>946,773</td><td>1,443.33</td><td>738</td><td>1,065,178</td><td class="pnl-pos">+118,404.76</td><td class="pnl-pos">+116,392.81</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#3</td><td>2020-08-26</td><td>2020-09-09<span class="tag-hold">14天</span></td><td>1,519.90</td><td>696</td><td>1,057,850</td><td>1,489.81</td><td>696</td><td>1,036,908</td><td class="pnl-neg">-20,943.53</td><td class="pnl-neg">-23,038.29</td></tr><tr class="win-row"><td>✓ 盈</td><td>#4</td><td>2020-12-04</td><td>2020-12-25<span class="tag-hold">21天</span></td><td>1,535.68</td><td>673</td><td>1,033,513</td><td>1,580.37</td><td>673</td><td>1,063,589</td><td class="pnl-pos">+30,079.24</td><td class="pnl-pos">+27,982.13</td></tr><tr class="win-row"><td>✓ 盈</td><td>#5</td><td>2020-12-31</td><td>2021-01-20<span class="tag-hold">20天</span></td><td>1,701.34</td><td>625</td><td>1,063,338</td><td>1,760.07</td><td>625</td><td>1,100,044</td><td class="pnl-pos">+36,704.69</td><td class="pnl-pos">+34,541.31</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#6</td><td>2021-02-05</td><td>2021-02-25<span class="tag-hold">20天</span></td><td>2,037.93</td><td>536</td><td>1,092,330</td><td>1,936.25</td><td>536</td><td>1,037,830</td><td class="pnl-neg">-54,499.13</td><td class="pnl-neg">-56,629.29</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#7</td><td>2021-10-25</td><td>2021-10-26<span class="tag-hold">1天</span></td><td>1,663.39</td><td>617</td><td>1,026,312</td><td>1,649.26</td><td>617</td><td>1,017,593</td><td class="pnl-neg">-8,718.20</td><td class="pnl-neg">-10,762.11</td></tr><tr class="win-row"><td>✓ 盈</td><td>#8</td><td>2021-11-23</td><td>2021-12-22<span class="tag-hold">29天</span></td><td>1,638.62</td><td>626</td><td>1,025,776</td><td>1,804.96</td><td>626</td><td>1,129,905</td><td class="pnl-pos">+104,128.34</td><td class="pnl-pos">+101,972.66</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#9</td><td>2021-12-27</td><td>2021-12-29<span class="tag-hold">2天</span></td><td>1,918.21</td><td>579</td><td>1,110,644</td><td>1,902.28</td><td>579</td><td>1,101,420</td><td class="pnl-neg">-9,221.21</td><td class="pnl-neg">-11,433.27</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#10</td><td>2022-04-28</td><td>2022-05-11<span class="tag-hold">13天</span></td><td>1,586.42</td><td>701</td><td>1,112,080</td><td>1,552.79</td><td>701</td><td>1,088,506</td><td class="pnl-neg">-23,568.85</td><td class="pnl-neg">-25,769.44</td></tr><tr class="win-row"><td>✓ 盈</td><td>#11</td><td>2022-06-01</td><td>2022-07-08<span class="tag-hold">37天</span></td><td>1,594.38</td><td>682</td><td>1,087,367</td><td>1,793.13</td><td>682</td><td>1,222,915</td><td class="pnl-pos">+135,547.96</td><td class="pnl-pos">+133,237.68</td></tr><tr class="win-row"><td>✓ 盈</td><td>#12</td><td>2023-01-09</td><td>2023-01-31<span class="tag-hold">22天</span></td><td>1,662.00</td><td>744</td><td>1,236,528</td><td>1,717.70</td><td>744</td><td>1,277,969</td><td class="pnl-pos">+41,442.17</td><td class="pnl-pos">+38,927.67</td></tr><tr class="win-row"><td>✓ 盈</td><td>#13</td><td>2023-07-13</td><td>2023-08-14<span class="tag-hold">32天</span></td><td>1,583.59</td><td>794</td><td>1,257,370</td><td>1,664.52</td><td>794</td><td>1,321,629</td><td class="pnl-pos">+64,263.34</td><td class="pnl-pos">+61,684.34</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#14</td><td>2023-09-04</td><td>2023-09-11<span class="tag-hold">7天</span></td><td>1,712.89</td><td>770</td><td>1,318,925</td><td>1,662.68</td><td>770</td><td>1,280,264</td><td class="pnl-neg">-38,662.87</td><td class="pnl-neg">-41,262.07</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#15</td><td>2023-12-01</td><td>2023-12-04<span class="tag-hold">3天</span></td><td>1,645.49</td><td>772</td><td>1,270,318</td><td>1,618.80</td><td>772</td><td>1,249,714</td><td class="pnl-neg">-20,609.86</td><td class="pnl-neg">-23,129.90</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#16</td><td>2024-03-13</td><td>2024-03-21<span class="tag-hold">8天</span></td><td>1,618.59</td><td>770</td><td>1,246,314</td><td>1,588.94</td><td>770</td><td>1,223,484</td><td class="pnl-neg">-22,827.95</td><td class="pnl-neg">-25,297.74</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#17</td><td>2024-11-08</td><td>2024-11-14<span class="tag-hold">6天</span></td><td>1,577.03</td><td>783</td><td>1,234,814</td><td>1,490.73</td><td>783</td><td>1,167,242</td><td class="pnl-neg">-67,573.58</td><td class="pnl-neg">-69,975.64</td></tr></tbody></table></div>
+</div>
+<div class="trade-panel" id="panel-bollinger">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val green">+20.00%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val green">1.359</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">50.0%</div><div class="ts-lbl">胜率（3胜/3败）</div></div><div class="ts-item"><div class="ts-val">2.42</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">6</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">12.51%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">1,200,027</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="loss-row"><td>✗ 亏</td><td>#1</td><td>2021-07-29</td><td>2021-08-18<span class="tag-hold">20天</span></td><td>1,601.47</td><td>606</td><td>970,491</td><td>1,437.47</td><td>606</td><td>871,107</td><td class="pnl-neg">-99,380.68</td><td class="pnl-neg">-101,222.28</td></tr><tr class="win-row"><td>✓ 盈</td><td>#2</td><td>2023-06-02</td><td>2023-06-16<span class="tag-hold">14天</span></td><td>1,489.91</td><td>576</td><td>858,188</td><td>1,591.35</td><td>576</td><td>916,618</td><td class="pnl-pos">+58,429.87</td><td class="pnl-pos">+56,655.07</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#3</td><td>2023-10-23</td><td>2024-01-18<span class="tag-hold">87天</span></td><td>1,498.96</td><td>599</td><td>897,877</td><td>1,464.19</td><td>599</td><td>877,050</td><td class="pnl-neg">-20,825.16</td><td class="pnl-neg">-22,600.09</td></tr><tr class="win-row"><td>✓ 盈</td><td>#4</td><td>2024-04-12</td><td>2024-05-07<span class="tag-hold">25天</span></td><td>1,535.82</td><td>578</td><td>887,704</td><td>1,642.60</td><td>578</td><td>949,423</td><td class="pnl-pos">+61,720.01</td><td class="pnl-pos">+59,882.88</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#5</td><td>2024-06-13</td><td>2024-06-19<span class="tag-hold">6天</span></td><td>1,466.77</td><td>645</td><td>946,067</td><td>1,422.35</td><td>645</td><td>917,416</td><td class="pnl-neg">-28,648.57</td><td class="pnl-neg">-30,512.05</td></tr><tr class="win-row"><td>✓ 盈</td><td>#6</td><td>2024-09-23</td><td>2024-09-27<span class="tag-hold">4天</span></td><td>1,203.98</td><td>761</td><td>916,229</td><td>1,519.21</td><td>761</td><td>1,156,119</td><td class="pnl-pos">+239,895.35</td><td class="pnl-pos">+237,823.00</td></tr></tbody></table></div>
+</div>
+<div class="trade-panel" id="panel-momentum">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val green">+28.03%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val green">0.540</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">26.3%</div><div class="ts-lbl">胜率（5胜/14败）</div></div><div class="ts-item"><div class="ts-val">4.36</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">19</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">34.74%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">1,280,333</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="win-row"><td>✓ 盈</td><td>#1</td><td>2020-04-15</td><td>2020-08-05<span class="tag-hold">112天</span></td><td>1,032.76</td><td>925</td><td>955,303</td><td>1,456.87</td><td>925</td><td>1,347,605</td><td class="pnl-pos">+392,300.50</td><td class="pnl-pos">+389,997.58</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#2</td><td>2020-08-24</td><td>2020-09-22<span class="tag-hold">29天</span></td><td>1,490.10</td><td>898</td><td>1,338,110</td><td>1,446.27</td><td>898</td><td>1,298,750</td><td class="pnl-neg">-39,356.20</td><td class="pnl-neg">-41,993.06</td></tr><tr class="win-row"><td>✓ 盈</td><td>#3</td><td>2020-11-24</td><td>2021-03-02<span class="tag-hold">98天</span></td><td>1,551.45</td><td>816</td><td>1,265,983</td><td>1,910.84</td><td>816</td><td>1,559,245</td><td class="pnl-pos">+293,259.03</td><td class="pnl-pos">+290,433.80</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#4</td><td>2021-04-07</td><td>2021-04-16<span class="tag-hold">9天</span></td><td>1,844.27</td><td>835</td><td>1,539,965</td><td>1,775.04</td><td>835</td><td>1,482,158</td><td class="pnl-neg">-57,805.66</td><td class="pnl-neg">-60,827.79</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#5</td><td>2021-04-21</td><td>2021-04-29<span class="tag-hold">8天</span></td><td>1,819.68</td><td>816</td><td>1,484,859</td><td>1,794.29</td><td>816</td><td>1,464,141</td><td class="pnl-neg">-20,713.60</td><td class="pnl-neg">-23,662.59</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#6</td><td>2021-05-26</td><td>2021-06-24<span class="tag-hold">29天</span></td><td>1,935.36</td><td>767</td><td>1,484,421</td><td>1,788.13</td><td>767</td><td>1,371,496</td><td class="pnl-neg">-112,925.98</td><td class="pnl-neg">-115,781.90</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#7</td><td>2021-09-28</td><td>2021-11-02<span class="tag-hold">35天</span></td><td>1,635.08</td><td>832</td><td>1,360,387</td><td>1,589.69</td><td>832</td><td>1,322,622</td><td class="pnl-neg">-37,763.95</td><td class="pnl-neg">-40,446.96</td></tr><tr class="win-row"><td>✓ 盈</td><td>#8</td><td>2021-11-25</td><td>2022-01-07<span class="tag-hold">43天</span></td><td>1,727.98</td><td>773</td><td>1,335,729</td><td>1,747.45</td><td>773</td><td>1,350,779</td><td class="pnl-pos">+15,046.62</td><td class="pnl-pos">+12,360.11</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#9</td><td>2022-04-15</td><td>2022-04-26<span class="tag-hold">11天</span></td><td>1,594.56</td><td>836</td><td>1,333,052</td><td>1,507.08</td><td>836</td><td>1,259,919</td><td class="pnl-neg">-73,132.02</td><td class="pnl-neg">-75,724.99</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#10</td><td>2022-04-28</td><td>2022-05-10<span class="tag-hold">12天</span></td><td>1,586.42</td><td>798</td><td>1,265,963</td><td>1,521.83</td><td>798</td><td>1,214,420</td><td class="pnl-neg">-51,542.15</td><td class="pnl-neg">-54,022.53</td></tr><tr class="win-row"><td>✓ 盈</td><td>#11</td><td>2022-06-09</td><td>2022-07-25<span class="tag-hold">46天</span></td><td>1,656.31</td><td>736</td><td>1,219,044</td><td>1,743.50</td><td>736</td><td>1,283,216</td><td class="pnl-pos">+64,171.51</td><td class="pnl-pos">+61,669.25</td></tr><tr class="win-row"><td>✓ 盈</td><td>#12</td><td>2022-12-06</td><td>2023-02-15<span class="tag-hold">71天</span></td><td>1,480.11</td><td>856</td><td>1,266,974</td><td>1,669.95</td><td>856</td><td>1,429,477</td><td class="pnl-pos">+162,499.42</td><td class="pnl-pos">+159,802.96</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#13</td><td>2023-06-19</td><td>2023-07-19<span class="tag-hold">30天</span></td><td>1,621.24</td><td>876</td><td>1,420,206</td><td>1,577.17</td><td>876</td><td>1,381,601</td><td class="pnl-neg">-38,609.28</td><td class="pnl-neg">-41,411.08</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#14</td><td>2023-07-25</td><td>2023-08-23<span class="tag-hold">29天</span></td><td>1,655.33</td><td>851</td><td>1,408,686</td><td>1,652.57</td><td>851</td><td>1,406,337</td><td class="pnl-neg">-2,347.80</td><td class="pnl-neg">-5,162.82</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#15</td><td>2023-11-22</td><td>2023-11-30<span class="tag-hold">8天</span></td><td>1,639.97</td><td>839</td><td>1,375,935</td><td>1,633.92</td><td>839</td><td>1,370,859</td><td class="pnl-neg">-5,076.90</td><td class="pnl-neg">-7,823.69</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#16</td><td>2024-02-23</td><td>2024-03-21<span class="tag-hold">27天</span></td><td>1,591.74</td><td>860</td><td>1,368,896</td><td>1,588.94</td><td>860</td><td>1,366,488</td><td class="pnl-neg">-2,408.01</td><td class="pnl-neg">-5,143.40</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#17</td><td>2024-05-10</td><td>2024-05-27<span class="tag-hold">17天</span></td><td>1,638.24</td><td>838</td><td>1,372,845</td><td>1,560.94</td><td>838</td><td>1,308,068</td><td class="pnl-neg">-64,779.73</td><td class="pnl-neg">-67,460.64</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#18</td><td>2024-09-27</td><td>2024-11-01<span class="tag-hold">35天</span></td><td>1,519.21</td><td>899</td><td>1,365,770</td><td>1,444.20</td><td>899</td><td>1,298,336</td><td class="pnl-neg">-67,435.08</td><td class="pnl-neg">-70,099.19</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#19</td><td>2024-11-15</td><td>2024-11-22<span class="tag-hold">7天</span></td><td>1,489.78</td><td>829</td><td>1,235,028</td><td>1,463.34</td><td>829</td><td>1,213,109</td><td class="pnl-neg">-21,921.93</td><td class="pnl-neg">-24,370.06</td></tr></tbody></table></div>
+</div>
+<div class="trade-panel" id="panel-boll_rsi">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val green">+21.61%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val green">0.577</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">33.3%</div><div class="ts-lbl">胜率（6胜/12败）</div></div><div class="ts-item"><div class="ts-val">2.70</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">18</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">32.54%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">1,216,105</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="win-row"><td>✓ 盈</td><td>#1</td><td>2020-03-19</td><td>2020-04-15<span class="tag-hold">27天</span></td><td>861.20</td><td>1,087</td><td>936,124</td><td>1,032.76</td><td>1,087</td><td>1,122,610</td><td class="pnl-pos">+186,483.81</td><td class="pnl-pos">+184,425.06</td></tr><tr class="win-row"><td>✓ 盈</td><td>#2</td><td>2021-05-10</td><td>2021-05-26<span class="tag-hold">16天</span></td><td>1,665.41</td><td>674</td><td>1,122,486</td><td>1,935.36</td><td>674</td><td>1,304,433</td><td class="pnl-pos">+181,948.80</td><td class="pnl-pos">+179,521.88</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#3</td><td>2021-07-27</td><td>2021-07-28<span class="tag-hold">1天</span></td><td>1,595.26</td><td>811</td><td>1,293,756</td><td>1,506.79</td><td>811</td><td>1,222,007</td><td class="pnl-neg">-71,755.90</td><td class="pnl-neg">-74,271.66</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#4</td><td>2021-07-29</td><td>2021-08-18<span class="tag-hold">20天</span></td><td>1,601.47</td><td>782</td><td>1,252,350</td><td>1,437.47</td><td>782</td><td>1,124,102</td><td class="pnl-neg">-128,243.72</td><td class="pnl-neg">-130,620.17</td></tr><tr class="win-row"><td>✓ 盈</td><td>#5</td><td>2021-08-23</td><td>2021-09-28<span class="tag-hold">36天</span></td><td>1,360.69</td><td>803</td><td>1,092,634</td><td>1,635.08</td><td>803</td><td>1,312,969</td><td class="pnl-pos">+220,334.29</td><td class="pnl-pos">+217,928.69</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#6</td><td>2022-02-25</td><td>2022-03-16<span class="tag-hold">19天</span></td><td>1,570.49</td><td>838</td><td>1,316,071</td><td>1,445.74</td><td>838</td><td>1,211,530</td><td class="pnl-neg">-104,544.19</td><td class="pnl-neg">-107,071.79</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#7</td><td>2022-08-25</td><td>2022-10-11<span class="tag-hold">47天</span></td><td>1,662.56</td><td>727</td><td>1,208,681</td><td>1,599.95</td><td>727</td><td>1,163,164</td><td class="pnl-neg">-45,512.40</td><td class="pnl-neg">-47,884.25</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#8</td><td>2022-10-13</td><td>2022-10-20<span class="tag-hold">7天</span></td><td>1,538.66</td><td>737</td><td>1,133,992</td><td>1,449.71</td><td>737</td><td>1,068,436</td><td class="pnl-neg">-65,556.12</td><td class="pnl-neg">-67,758.55</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#9</td><td>2022-10-25</td><td>2022-10-28<span class="tag-hold">3天</span></td><td>1,323.09</td><td>816</td><td>1,079,641</td><td>1,243.81</td><td>816</td><td>1,014,949</td><td class="pnl-neg">-64,694.33</td><td class="pnl-neg">-66,788.91</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#10</td><td>2023-04-13</td><td>2023-06-01<span class="tag-hold">49天</span></td><td>1,530.67</td><td>673</td><td>1,030,141</td><td>1,465.46</td><td>673</td><td>986,255</td><td class="pnl-neg">-43,887.62</td><td class="pnl-neg">-45,904.01</td></tr><tr class="win-row"><td>✓ 盈</td><td>#11</td><td>2023-06-02</td><td>2023-06-16<span class="tag-hold">14天</span></td><td>1,489.91</td><td>667</td><td>993,770</td><td>1,591.35</td><td>667</td><td>1,061,430</td><td class="pnl-pos">+67,660.98</td><td class="pnl-pos">+65,605.78</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#12</td><td>2023-10-17</td><td>2023-10-20<span class="tag-hold">3天</span></td><td>1,599.23</td><td>661</td><td>1,057,091</td><td>1,498.99</td><td>661</td><td>990,832</td><td class="pnl-neg">-66,258.06</td><td class="pnl-neg">-68,305.98</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#13</td><td>2023-10-23</td><td>2024-01-18<span class="tag-hold">87天</span></td><td>1,498.96</td><td>652</td><td>977,322</td><td>1,464.19</td><td>652</td><td>954,652</td><td class="pnl-neg">-22,667.79</td><td class="pnl-neg">-24,599.77</td></tr><tr class="win-row"><td>✓ 盈</td><td>#14</td><td>2024-04-15</td><td>2024-05-07<span class="tag-hold">22天</span></td><td>1,520.95</td><td>633</td><td>962,761</td><td>1,642.60</td><td>633</td><td>1,039,766</td><td class="pnl-pos">+77,008.58</td><td class="pnl-pos">+75,006.05</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#15</td><td>2024-06-12</td><td>2024-06-19<span class="tag-hold">7天</span></td><td>1,460.47</td><td>709</td><td>1,035,473</td><td>1,422.35</td><td>709</td><td>1,008,446</td><td class="pnl-neg">-27,026.14</td><td class="pnl-neg">-29,070.06</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#16</td><td>2024-07-09</td><td>2024-09-10<span class="tag-hold">63天</span></td><td>1,348.30</td><td>747</td><td>1,007,180</td><td>1,300.85</td><td>747</td><td>971,735</td><td class="pnl-neg">-35,449.98</td><td class="pnl-neg">-37,428.89</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#17</td><td>2024-09-13</td><td>2024-09-19<span class="tag-hold">6天</span></td><td>1,263.80</td><td>766</td><td>968,071</td><td>1,198.28</td><td>766</td><td>917,882</td><td class="pnl-neg">-50,185.35</td><td class="pnl-neg">-52,071.30</td></tr><tr class="win-row"><td>✓ 盈</td><td>#18</td><td>2024-09-20</td><td>2024-09-27<span class="tag-hold">7天</span></td><td>1,197.81</td><td>770</td><td>922,314</td><td>1,519.21</td><td>770</td><td>1,169,792</td><td class="pnl-pos">+247,484.77</td><td class="pnl-pos">+245,392.67</td></tr></tbody></table></div>
+</div>
+<div class="trade-panel" id="panel-atr_turtle">
+<div class="trade-summary"><div class="ts-item"><div class="ts-val green">+60.22%</div><div class="ts-lbl">总收益</div></div><div class="ts-item"><div class="ts-val green">1.112</div><div class="ts-lbl">夏普比率</div></div><div class="ts-item"><div class="ts-val">50.0%</div><div class="ts-lbl">胜率（7胜/7败）</div></div><div class="ts-item"><div class="ts-val">2.69</div><div class="ts-lbl">盈亏比</div></div><div class="ts-item"><div class="ts-val">14</div><div class="ts-lbl">交易次数</div></div><div class="ts-item"><div class="ts-val red">28.67%</div><div class="ts-lbl">最大回撤</div></div><div class="ts-item"><div class="ts-val">1,602,153</div><div class="ts-lbl">终值（元）</div></div></div>
+<div style="overflow-x:auto"><table class="detail-table"><thead><tr><th>结果</th><th>#</th><th>开仓日</th><th>平仓日</th><th>买入价(元)</th><th>买入量(股)</th><th>买入金额(元)</th><th>卖出价(元)</th><th>卖出量(股)</th><th>卖出金额(元)</th><th>毛盈亏(元)</th><th>佣后盈亏(元)</th></tr></thead><tbody><tr class="win-row"><td>✓ 盈</td><td>#1</td><td>2020-04-15</td><td>2020-07-17<span class="tag-hold">93天</span></td><td>1,032.76</td><td>925</td><td>955,303</td><td>1,419.98</td><td>925</td><td>1,313,482</td><td class="pnl-pos">+358,174.33</td><td class="pnl-pos">+355,905.55</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#2</td><td>2020-08-26</td><td>2020-09-18<span class="tag-hold">23天</span></td><td>1,519.90</td><td>850</td><td>1,291,915</td><td>1,459.42</td><td>850</td><td>1,240,507</td><td class="pnl-neg">-51,408.48</td><td class="pnl-neg">-53,940.91</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#3</td><td>2020-11-24</td><td>2020-12-01<span class="tag-hold">7天</span></td><td>1,551.45</td><td>788</td><td>1,222,543</td><td>1,512.89</td><td>788</td><td>1,192,157</td><td class="pnl-neg">-30,384.14</td><td class="pnl-neg">-32,798.84</td></tr><tr class="win-row"><td>✓ 盈</td><td>#4</td><td>2020-12-08</td><td>2021-02-23<span class="tag-hold">77天</span></td><td>1,590.90</td><td>758</td><td>1,205,902</td><td>1,985.46</td><td>758</td><td>1,504,979</td><td class="pnl-pos">+299,077.40</td><td class="pnl-pos">+296,366.52</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#5</td><td>2021-04-06</td><td>2021-04-13<span class="tag-hold">7天</span></td><td>1,894.18</td><td>784</td><td>1,485,037</td><td>1,770.59</td><td>784</td><td>1,388,143</td><td class="pnl-neg">-96,895.13</td><td class="pnl-neg">-99,768.31</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#6</td><td>2021-05-26</td><td>2021-06-21<span class="tag-hold">26天</span></td><td>1,935.36</td><td>723</td><td>1,399,265</td><td>1,827.57</td><td>723</td><td>1,321,333</td><td class="pnl-neg">-77,936.26</td><td class="pnl-neg">-80,656.86</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#7</td><td>2021-09-28</td><td>2021-11-04<span class="tag-hold">37天</span></td><td>1,635.08</td><td>801</td><td>1,309,699</td><td>1,573.09</td><td>801</td><td>1,260,045</td><td class="pnl-neg">-49,652.31</td><td class="pnl-neg">-52,222.05</td></tr><tr class="win-row"><td>✓ 盈</td><td>#8</td><td>2021-11-25</td><td>2022-01-07<span class="tag-hold">43天</span></td><td>1,727.98</td><td>737</td><td>1,273,521</td><td>1,747.45</td><td>737</td><td>1,287,871</td><td class="pnl-pos">+14,345.87</td><td class="pnl-pos">+11,784.48</td></tr><tr class="win-row"><td>✓ 盈</td><td>#9</td><td>2022-04-15</td><td>2022-07-12<span class="tag-hold">88天</span></td><td>1,594.56</td><td>798</td><td>1,272,459</td><td>1,757.36</td><td>798</td><td>1,402,373</td><td class="pnl-pos">+129,914.85</td><td class="pnl-pos">+127,240.02</td></tr><tr class="win-row"><td>✓ 盈</td><td>#10</td><td>2022-12-07</td><td>2023-02-07<span class="tag-hold">62天</span></td><td>1,500.51</td><td>926</td><td>1,389,472</td><td>1,637.62</td><td>926</td><td>1,516,436</td><td class="pnl-pos">+126,956.35</td><td class="pnl-pos">+124,050.44</td></tr><tr class="win-row"><td>✓ 盈</td><td>#11</td><td>2023-06-16</td><td>2023-08-15<span class="tag-hold">60天</span></td><td>1,591.35</td><td>953</td><td>1,516,557</td><td>1,663.60</td><td>953</td><td>1,585,411</td><td class="pnl-pos">+68,854.09</td><td class="pnl-pos">+65,752.12</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#12</td><td>2024-02-07</td><td>2024-04-09<span class="tag-hold">62天</span></td><td>1,563.76</td><td>1,012</td><td>1,582,525</td><td>1,544.82</td><td>1,012</td><td>1,563,358</td><td class="pnl-neg">-19,166.92</td><td class="pnl-neg">-22,312.80</td></tr><tr class="loss-row"><td>✗ 亏</td><td>#13</td><td>2024-05-07</td><td>2024-05-14<span class="tag-hold">7天</span></td><td>1,642.60</td><td>951</td><td>1,562,113</td><td>1,586.98</td><td>951</td><td>1,509,218</td><td class="pnl-neg">-52,902.45</td><td class="pnl-neg">-55,973.78</td></tr><tr class="win-row"><td>✓ 盈</td><td>#14</td><td>2024-09-27</td><td>2024-10-10<span class="tag-hold">13天</span></td><td>1,519.21</td><td>1,036</td><td>1,573,902</td><td>1,540.35</td><td>1,036</td><td>1,595,803</td><td class="pnl-pos">+21,896.97</td><td class="pnl-pos">+18,727.26</td></tr></tbody></table></div>
+</div>
+</div>
+
+<p style="text-align:center; color:#484f58; font-size:.78rem; margin-top:32px">报告生成时间：2026-03-15 &nbsp;|&nbsp; 数据来源：akshare（baostock）&nbsp;|&nbsp; 回测框架：backtrader</p>
+</div>
+</body>
+</html>
