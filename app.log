@@ -1,0 +1,226 @@
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-26 01:52:33.397 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-26 01:52:33.987 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+127.0.0.1 - - [26/Mar/2026 01:52:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:52:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:52:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:52:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:52:50] "GET / HTTP/1.1" 200 -
+2026-03-26 01:53:07.812 | INFO     | backtest_engine:run_backtest:88 - 开始回测 market=cn symbol=600036 strategy=rsi 2025-03-25~2026-03-25
+2026-03-26 01:53:07.812 | INFO     | data_fetcher:get_cn_stock:44 - 获取A股数据: 600036 2025-03-25~2026-03-25
+2026-03-26 01:53:10.317 | INFO     | data_fetcher:get_cn_stock:86 - A股 600036 获取 243 条记录
+2026-03-26 01:53:10.364 | INFO     | backtest_engine:run_backtest:193 - 回测完成: 收益率=2.88% 夏普=0.3366 胜率=25.0%
+127.0.0.1 - - [26/Mar/2026 01:53:10] "POST /api/backtest HTTP/1.1" 200 -
+2026-03-26 01:53:37.180 | INFO     | backtest_engine:run_backtest:88 - 开始回测 market=cn symbol=600036 strategy=boll_rsi 2025-03-25~2026-03-25
+2026-03-26 01:53:37.180 | INFO     | data_fetcher:get_cn_stock:44 - 获取A股数据: 600036 2025-03-25~2026-03-25
+2026-03-26 01:53:42.303 | INFO     | data_fetcher:get_cn_stock:86 - A股 600036 获取 243 条记录
+2026-03-26 01:53:42.336 | INFO     | backtest_engine:run_backtest:193 - 回测完成: 收益率=-6.88% 夏普=-3.9306 胜率=0.0%
+127.0.0.1 - - [26/Mar/2026 01:53:42] "POST /api/backtest HTTP/1.1" 200 -
+2026-03-26 01:53:48.056 | INFO     | backtest_engine:run_backtest:88 - 开始回测 market=cn symbol=600036 strategy=momentum 2025-03-25~2026-03-25
+2026-03-26 01:53:48.056 | INFO     | data_fetcher:get_cn_stock:44 - 获取A股数据: 600036 2025-03-25~2026-03-25
+2026-03-26 01:53:49.589 | INFO     | data_fetcher:get_cn_stock:86 - A股 600036 获取 243 条记录
+2026-03-26 01:53:49.635 | INFO     | backtest_engine:run_backtest:193 - 回测完成: 收益率=0.0% 夏普=0.0 胜率=0%
+127.0.0.1 - - [26/Mar/2026 01:53:49] "POST /api/backtest HTTP/1.1" 200 -
+2026-03-26 01:54:02.869 | WARNING  | stock_search:_load_cn_all:150 - baostock 全量列表获取失败，使用静态列表: query_stock_basic() got an unexpected keyword argument 'fields'
+127.0.0.1 - - [26/Mar/2026 01:54:02] "GET /api/search?q=z&market=cn HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:54:02] "GET /api/search?q=z&market=cn HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:54:15] "GET /api/search?q=6&market=cn HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:54:22] "GET /api/search?q=s&market=cn HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:54:24] "GET /api/search?q=zhao&market=cn HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:54:25] "GET /api/search?q=z&market=cn HTTP/1.1" 200 -
+ * Detected change in '/Users/fengwei/quant-trader/market_regime.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:05:11.928 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/market_regime.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:05:28.555 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/strategies.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:05:46.856 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/strategies.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:06:32.659 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/strategies.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:06:44.016 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/backtest_engine.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:06:54.457 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/backtest_engine.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:06:59.352 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/signal_engine.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:08.729 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/signal_engine.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:25.976 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/signal_engine.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:29.952 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/signal_engine.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:33.396 | INFO     | __main__:<module>:218 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/app.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:42.940 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:07:42.960 | INFO     | __main__:<module>:224 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/app.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:46.023 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:07:46.024 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/config.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:52.056 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:07:52.057 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/config.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:07:55.960 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:07:55.961 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/batch_analyze.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:10.092 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:10.093 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/batch_analyze.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:15.084 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:15.085 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/batch_analyze.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:19.989 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:19.990 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/batch_analyze.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:23.345 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:23.346 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/batch_analyze.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:27.564 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:27.566 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/market_regime.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:44.929 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:44.929 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/market_regime.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:08:53.600 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:08:53.600 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/strategies.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:09:04.088 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:09:04.089 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+ * Detected change in '/Users/fengwei/quant-trader/strategies.py', reloading
+ * Restarting with stat
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-28 12:09:10.089 | INFO     | backtest_engine:set_regime_csv:21 - 市场状态 CSV 已设置: /Users/fengwei/quant-trader/data/market_regime.csv
+2026-03-28 12:09:10.090 | INFO     | __main__:<module>:238 - 量化交易服务启动中... http://127.0.0.1:5001
+ * Debugger is active!
+ * Debugger PIN: 100-151-693
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/resource_tracker.py:216: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/resource_tracker.py:216: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

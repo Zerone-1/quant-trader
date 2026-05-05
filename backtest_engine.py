@@ -1,5 +1,7 @@
 """
 回测引擎 — 封装 Backtrader 回测流程
+v6: 支持组合策略（预加载市场状态 CSV）
+v6.1: 支持 shsz/gem/star 细分市场 → 自动映射到 cn/hk/us
 """
 import backtrader as bt
 import pandas as pd
@@ -8,6 +10,29 @@ from loguru import logger
 from config import INITIAL_CASH, BACKTEST_START, BACKTEST_END
 from data_fetcher import DataFetcher
 from strategies import STRATEGIES
+
+# v6: 市场状态 CSV 默认路径
+_REGIME_CSV = None
+
+
+def normalize_market(market: str) -> str:
+    """
+    细分市场值映射到标准市场代码。
+    shsz/gem/star → cn（A股子市场统一用 get_cn_stock 获取数据）
+    hk/us 直接透传。
+    """
+    _MAPPING = {
+        'shsz': 'cn', 'gem': 'cn', 'star': 'cn', 'cn': 'cn',
+        'hk': 'hk', 'us': 'us',
+    }
+    return _MAPPING.get(market, 'cn')
+
+
+def set_regime_csv(path: str):
+    """设置市场状态 CSV 路径（供组合策略使用）"""
+    global _REGIME_CSV
+    _REGIME_CSV = path
+    logger.info(f"市场状态 CSV 已设置: {path}")
 
 
 class QuantAnalyzer(bt.Analyzer):
@@ -87,6 +112,9 @@ def run_backtest(
     """
     logger.info(f"开始回测 market={market} symbol={symbol} strategy={strategy_key} {start}~{end}")
 
+    # 标准化市场参数（shsz/gem/star → cn/hk/us）
+    market = normalize_market(market)
+
     # 1. 获取数据
     fetcher = DataFetcher()
     if market == "cn":
@@ -115,12 +143,51 @@ def run_backtest(
     cerebro = bt.Cerebro()
     cerebro.adddata(data_feed)
     cerebro.broker.setcash(cash)
-    cerebro.broker.setcommission(commission=0.001)  # 万分之十手续费
+    # v13: 真实A股交易成本模型
+    # 券商佣金万三（双向）+ 印花税千一（仅卖出）+ 过户费万0.5（双向，沪市）
+    # 使用backtrader的CommInfoBase实现非对称费率
+    class CNStockCommInfo(bt.CommInfoBase):
+        """A股真实费率：买入=万三佣金+过户费，卖出=万三佣金+印花税千一+过户费"""
+        params = (
+            ("commission", 0.0003),     # 券商佣金万三（双向）
+            ("stamp_tax",   0.001),     # 印花税千一（仅卖出）
+            ("transfer_fee", 0.00005),  # 过户费万0.5（双向）
+            ("stocklike", True),
+            ("commtype", bt.CommInfoBase.COMM_PERC),
+        )
+
+        def _getcommission(self, size, price, pseudoexec):
+            # 佣金（双向）
+            comm = abs(size) * price * self.p.commission
+            # 过户费（双向）
+            comm += abs(size) * price * self.p.transfer_fee
+            return comm
+
+        def getcommissionvalues(self, size, price):
+            # 佣金（双向）
+            comm = abs(size) * price * self.p.commission
+            # 过户费（双向）
+            comm += abs(size) * price * self.p.transfer_fee
+            # 印花税（仅卖出，size<0）
+            if size < 0:
+                comm += abs(size) * price * self.p.stamp_tax
+            return comm, 0.0  # (commission, margin)
+
+    comm_info = CNStockCommInfo()
+    cerebro.broker.addcommissioninfo(comm_info)
+    # v13: 真实滑点（A股买一卖一价差约0.1%~0.2%）
+    cerebro.broker.set_slippage_perc(perc=0.002)
 
     # 4. 加载策略
     strategy_info = STRATEGIES[strategy_key]
     strategy_class = strategy_info["class"]
     strategy_params = {**strategy_info["params"], **(params or {}), "printlog": False}
+    
+    # v6: 组合策略需要预加载市场状态 CSV
+    if strategy_info.get("needs_regime") and _REGIME_CSV:
+        strategy_params["regime_file"] = _REGIME_CSV
+        logger.info(f"组合策略加载市场状态: {_REGIME_CSV}")
+    
     cerebro.addstrategy(strategy_class, **strategy_params)
 
     # 5. 添加分析器

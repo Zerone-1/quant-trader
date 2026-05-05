@@ -44,19 +44,18 @@ class DataFetcher:
             logger.info(f"获取A股数据: {symbol} {start}~{end}")
             _bs_login()
 
-            # 自动判断交易所前缀
+            # A 股代码校验：必须是 6 位纯数字（沪深主板/创业板/科创板）
+            if not (symbol.isdigit() and len(symbol) == 6):
+                logger.warning(f"A 股代码格式无效: {symbol}，需要6位纯数字")
+                return pd.DataFrame()
+
+            # 自动判断交易所前缀：6开头(含688科创板)→sh，0/3开头→sz
             if symbol.startswith("6"):
                 bs_code = f"sh.{symbol}"
             elif symbol.startswith("0") or symbol.startswith("3"):
                 bs_code = f"sz.{symbol}"
             else:
                 bs_code = f"sh.{symbol}"
-            
-            # 特殊处理：科创板（688开头）和创业板（300开头）使用正确的交易所代码
-            if symbol.startswith("688"):
-                bs_code = f"sh.{symbol}"  # 科创板在上海交易所
-            elif symbol.startswith("300"):
-                bs_code = f"sz.{symbol}"  # 创业板在深圳交易所
 
             rs = bs.query_history_k_data_plus(
                 bs_code,
@@ -64,7 +63,7 @@ class DataFetcher:
                 start_date=start,
                 end_date=end,
                 frequency="d",
-                adjustflag="2"   # 前复权
+                adjustflag="3"   # v13: 后复权（回测需要，当前价格=实际价格）
             )
 
             data_list = []
@@ -207,7 +206,11 @@ class DataFetcher:
             lookback = (datetime.now() - timedelta(days=10)).strftime("%Y-%m-%d")
             results  = []
             for sym in symbols:
-                prefix  = "sh" if sym.startswith("6") else "sz"
+                # A股代码前缀判断：6开头(含688科创板)→上海，0/3开头→深圳
+                if sym.startswith("6"):
+                    prefix = "sh"
+                else:
+                    prefix = "sz"
                 bs_code = f"{prefix}.{sym}"
                 # baostock 不支持 code_name 在 k_data 查询中，名称由 names 参数提供
                 rs = bs.query_history_k_data_plus(

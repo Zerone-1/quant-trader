@@ -1,0 +1,1339 @@
+/Users/fengwei/quant-trader/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-03-22 13:19:47.508 | INFO     | __main__:main:273 - ====== 批量回测分析开始 ======
+2026-03-22 13:19:47.508 | INFO     | __main__:main:274 - 回测区间：2016-03-20 ~ 2026-03-20
+2026-03-22 13:20:05.241 | INFO     | __main__:get_cn_stock_list:115 - 获取沪深主板股票列表：原始 3726 只 → 过滤后 3726 只（排除 ST/次新股 0 只）
+2026-03-22 13:20:05.276 | INFO     | __main__:main:294 - 总计 26082 个回测任务，已完成 0，待执行 26082
+2026-03-22 13:20:07.861 | INFO     | __main__:main:303 - baostock 连接已建立
+2026-03-22 13:20:07.862 | INFO     | __main__:main:319 - 进度：1/26082 (0.0%) | 速度：144631.2 个/秒 | 预计剩余：0.0 分钟
+2026-03-22 13:20:21.422 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10 条）
+2026-03-22 13:20:39.541 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20 条）
+2026-03-22 13:20:42.642 | INFO     | __main__:main:319 - 进度：50/26082 (0.2%) | 速度：1.4 个/秒 | 预计剩余：301.8 分钟
+2026-03-22 13:20:48.957 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（80 条）
+2026-03-22 13:20:51.318 | INFO     | __main__:main:319 - 进度：100/26082 (0.4%) | 速度：2.3 个/秒 | 预计剩余：188.2 分钟
+2026-03-22 13:20:58.386 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（100 条）
+2026-03-22 13:21:00.334 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（110 条）
+2026-03-22 13:21:03.088 | INFO     | __main__:main:319 - 进度：150/26082 (0.6%) | 速度：2.7 个/秒 | 预计剩余：159.1 分钟
+2026-03-22 13:21:03.113 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（160 条）
+2026-03-22 13:21:03.519 | INFO     | __main__:main:319 - 进度：200/26082 (0.8%) | 速度：3.6 个/秒 | 预计剩余：120.0 分钟
+2026-03-22 13:21:04.364 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（230 条）
+2026-03-22 13:21:04.516 | INFO     | __main__:main:319 - 进度：250/26082 (1.0%) | 速度：4.4 个/秒 | 预计剩余：97.6 分钟
+2026-03-22 13:21:06.082 | INFO     | __main__:main:319 - 进度：300/26082 (1.2%) | 速度：5.2 个/秒 | 预计剩余：83.4 分钟
+2026-03-22 13:21:06.420 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（300 条）
+2026-03-22 13:21:07.360 | INFO     | __main__:main:319 - 进度：350/26082 (1.3%) | 速度：5.9 个/秒 | 预计剩余：72.9 分钟
+2026-03-22 13:21:08.009 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（370 条）
+2026-03-22 13:21:08.700 | INFO     | __main__:main:319 - 进度：400/26082 (1.5%) | 速度：6.6 个/秒 | 预计剩余：65.1 分钟
+2026-03-22 13:21:16.685 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（440 条）
+2026-03-22 13:21:17.267 | INFO     | __main__:main:319 - 进度：450/26082 (1.7%) | 速度：6.5 个/秒 | 预计剩余：65.9 分钟
+2026-03-22 13:21:30.938 | INFO     | __main__:main:319 - 进度：500/26082 (1.9%) | 速度：6.0 个/秒 | 预计剩余：70.8 分钟
+2026-03-22 13:21:33.044 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（510 条）
+2026-03-22 13:21:34.056 | INFO     | __main__:main:319 - 进度：550/26082 (2.1%) | 速度：6.4 个/秒 | 预计剩余：66.7 分钟
+2026-03-22 13:21:34.286 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（580 条）
+2026-03-22 13:21:34.533 | INFO     | __main__:main:319 - 进度：600/26082 (2.3%) | 速度：6.9 个/秒 | 预计剩余：61.3 分钟
+2026-03-22 13:21:34.714 | INFO     | __main__:main:319 - 进度：650/26082 (2.5%) | 速度：7.5 个/秒 | 预计剩余：56.6 分钟
+2026-03-22 13:21:34.733 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（650 条）
+2026-03-22 13:21:34.950 | INFO     | __main__:main:319 - 进度：700/26082 (2.7%) | 速度：8.0 个/秒 | 预计剩余：52.6 分钟
+2026-03-22 13:21:35.177 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（720 条）
+2026-03-22 13:21:35.308 | INFO     | __main__:main:319 - 进度：750/26082 (2.9%) | 速度：8.6 个/秒 | 预计剩余：49.2 分钟
+2026-03-22 13:21:36.697 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（790 条）
+2026-03-22 13:21:36.901 | INFO     | __main__:main:319 - 进度：800/26082 (3.1%) | 速度：9.0 个/秒 | 预计剩余：46.9 分钟
+2026-03-22 13:21:38.623 | INFO     | __main__:main:319 - 进度：850/26082 (3.3%) | 速度：9.4 个/秒 | 预计剩余：44.9 分钟
+2026-03-22 13:21:38.719 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（860 条）
+2026-03-22 13:21:38.830 | INFO     | __main__:main:319 - 进度：900/26082 (3.5%) | 速度：9.9 个/秒 | 预计剩余：42.4 分钟
+2026-03-22 13:21:43.040 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（910 条）
+2026-03-22 13:21:45.979 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（930 条）
+2026-03-22 13:21:46.118 | INFO     | __main__:main:319 - 进度：950/26082 (3.6%) | 速度：9.7 个/秒 | 预计剩余：43.3 分钟
+2026-03-22 13:21:46.673 | INFO     | __main__:main:319 - 进度：1000/26082 (3.8%) | 速度：10.1 个/秒 | 预计剩余：41.3 分钟
+2026-03-22 13:21:46.708 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1000 条）
+2026-03-22 13:21:47.899 | INFO     | __main__:main:319 - 进度：1050/26082 (4.0%) | 速度：10.5 个/秒 | 预计剩余：39.7 分钟
+2026-03-22 13:21:48.278 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1070 条）
+2026-03-22 13:21:49.062 | INFO     | __main__:main:319 - 进度：1100/26082 (4.2%) | 速度：10.9 个/秒 | 预计剩余：38.3 分钟
+2026-03-22 13:21:49.408 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1140 条）
+2026-03-22 13:21:49.426 | INFO     | __main__:main:319 - 进度：1150/26082 (4.4%) | 速度：11.3 个/秒 | 预计剩余：36.7 分钟
+2026-03-22 13:21:49.654 | INFO     | __main__:main:319 - 进度：1200/26082 (4.6%) | 速度：11.8 个/秒 | 预计剩余：35.2 分钟
+2026-03-22 13:21:50.134 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1210 条）
+2026-03-22 13:21:50.499 | INFO     | __main__:main:319 - 进度：1250/26082 (4.8%) | 速度：12.2 个/秒 | 预计剩余：34.0 分钟
+2026-03-22 13:21:52.731 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1280 条）
+2026-03-22 13:21:52.975 | INFO     | __main__:main:319 - 进度：1300/26082 (5.0%) | 速度：12.4 个/秒 | 预计剩余：33.4 分钟
+2026-03-22 13:22:04.411 | INFO     | __main__:main:319 - 进度：1350/26082 (5.2%) | 速度：11.6 个/秒 | 预计剩余：35.6 分钟
+2026-03-22 13:22:05.013 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1350 条）
+2026-03-22 13:22:23.430 | INFO     | __main__:main:319 - 进度：1400/26082 (5.4%) | 速度：10.3 个/秒 | 预计剩余：39.8 分钟
+2026-03-22 13:22:30.872 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1420 条）
+2026-03-22 13:22:35.397 | INFO     | __main__:main:319 - 进度：1450/26082 (5.6%) | 速度：9.8 个/秒 | 预计剩余：41.8 分钟
+2026-03-22 13:22:37.675 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1490 条）
+2026-03-22 13:22:37.821 | INFO     | __main__:main:319 - 进度：1500/26082 (5.8%) | 速度：10.0 个/秒 | 预计剩余：41.0 分钟
+2026-03-22 13:22:38.720 | INFO     | __main__:main:319 - 进度：1550/26082 (5.9%) | 速度：10.3 个/秒 | 预计剩余：39.8 分钟
+2026-03-22 13:22:39.127 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1560 条）
+2026-03-22 13:22:39.520 | INFO     | __main__:main:319 - 进度：1600/26082 (6.1%) | 速度：10.6 个/秒 | 预计剩余：38.7 分钟
+2026-03-22 13:22:47.462 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1630 条）
+2026-03-22 13:22:48.882 | INFO     | __main__:main:319 - 进度：1650/26082 (6.3%) | 速度：10.2 个/秒 | 预计剩余：39.7 分钟
+2026-03-22 13:22:51.634 | INFO     | __main__:main:319 - 进度：1700/26082 (6.5%) | 速度：10.4 个/秒 | 预计剩余：39.1 分钟
+2026-03-22 13:22:52.059 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1700 条）
+2026-03-22 13:22:54.849 | INFO     | __main__:main:319 - 进度：1750/26082 (6.7%) | 速度：10.5 个/秒 | 预计剩余：38.7 分钟
+2026-03-22 13:22:56.174 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1770 条）
+2026-03-22 13:22:56.549 | INFO     | __main__:main:319 - 进度：1800/26082 (6.9%) | 速度：10.7 个/秒 | 预计剩余：37.9 分钟
+2026-03-22 13:22:57.518 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1840 条）
+2026-03-22 13:22:57.544 | INFO     | __main__:main:319 - 进度：1850/26082 (7.1%) | 速度：10.9 个/秒 | 预计剩余：37.0 分钟
+2026-03-22 13:22:58.417 | INFO     | __main__:main:319 - 进度：1900/26082 (7.3%) | 速度：11.1 个/秒 | 预计剩余：36.2 分钟
+2026-03-22 13:22:58.793 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1910 条）
+2026-03-22 13:23:00.359 | INFO     | __main__:main:319 - 进度：1950/26082 (7.5%) | 速度：11.3 个/秒 | 预计剩余：35.6 分钟
+2026-03-22 13:23:00.893 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（1980 条）
+2026-03-22 13:23:00.941 | INFO     | __main__:main:319 - 进度：2000/26082 (7.7%) | 速度：11.6 个/秒 | 预计剩余：34.7 分钟
+2026-03-22 13:23:01.589 | INFO     | __main__:main:319 - 进度：2050/26082 (7.9%) | 速度：11.8 个/秒 | 预计剩余：33.9 分钟
+2026-03-22 13:23:01.616 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2050 条）
+2026-03-22 13:23:01.997 | INFO     | __main__:main:319 - 进度：2100/26082 (8.1%) | 速度：12.1 个/秒 | 预计剩余：33.1 分钟
+2026-03-22 13:23:02.495 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2120 条）
+2026-03-22 13:23:03.651 | INFO     | __main__:main:319 - 进度：2150/26082 (8.2%) | 速度：12.2 个/秒 | 预计剩余：32.6 分钟
+2026-03-22 13:23:05.188 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2190 条）
+2026-03-22 13:23:05.218 | INFO     | __main__:main:319 - 进度：2200/26082 (8.4%) | 速度：12.4 个/秒 | 预计剩余：32.1 分钟
+2026-03-22 13:23:05.685 | INFO     | __main__:main:319 - 进度：2250/26082 (8.6%) | 速度：12.7 个/秒 | 预计剩余：31.4 分钟
+2026-03-22 13:23:05.959 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2260 条）
+2026-03-22 13:23:07.540 | INFO     | __main__:main:319 - 进度：2300/26082 (8.8%) | 速度：12.8 个/秒 | 预计剩余：31.0 分钟
+2026-03-22 13:23:08.280 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2330 条）
+2026-03-22 13:23:08.329 | INFO     | __main__:main:319 - 进度：2350/26082 (9.0%) | 速度：13.0 个/秒 | 预计剩余：30.4 分钟
+2026-03-22 13:23:08.983 | INFO     | __main__:main:319 - 进度：2400/26082 (9.2%) | 速度：13.3 个/秒 | 预计剩余：29.8 分钟
+2026-03-22 13:23:09.054 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2400 条）
+2026-03-22 13:23:10.382 | INFO     | __main__:main:319 - 进度：2450/26082 (9.4%) | 速度：13.4 个/秒 | 预计剩余：29.3 分钟
+2026-03-22 13:23:10.664 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2470 条）
+2026-03-22 13:23:10.742 | INFO     | __main__:main:319 - 进度：2500/26082 (9.6%) | 速度：13.7 个/秒 | 预计剩余：28.8 分钟
+2026-03-22 13:23:11.193 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2540 条）
+2026-03-22 13:23:11.209 | INFO     | __main__:main:319 - 进度：2550/26082 (9.8%) | 速度：13.9 个/秒 | 预计剩余：28.2 分钟
+2026-03-22 13:23:11.995 | INFO     | __main__:main:319 - 进度：2600/26082 (10.0%) | 速度：14.1 个/秒 | 预计剩余：27.7 分钟
+2026-03-22 13:23:12.053 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2610 条）
+2026-03-22 13:23:12.670 | INFO     | __main__:main:319 - 进度：2650/26082 (10.2%) | 速度：14.3 个/秒 | 预计剩余：27.2 分钟
+2026-03-22 13:23:13.073 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2680 条）
+2026-03-22 13:23:16.630 | INFO     | __main__:main:319 - 进度：2700/26082 (10.4%) | 速度：14.3 个/秒 | 预计剩余：27.2 分钟
+2026-03-22 13:23:18.187 | INFO     | __main__:main:319 - 进度：2750/26082 (10.5%) | 速度：14.4 个/秒 | 预计剩余：26.9 分钟
+2026-03-22 13:23:18.244 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2750 条）
+2026-03-22 13:23:18.710 | INFO     | __main__:main:319 - 进度：2800/26082 (10.7%) | 速度：14.7 个/秒 | 预计剩余：26.4 分钟
+2026-03-22 13:23:19.964 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2820 条）
+2026-03-22 13:23:20.033 | INFO     | __main__:main:319 - 进度：2850/26082 (10.9%) | 速度：14.8 个/秒 | 预计剩余：26.1 分钟
+2026-03-22 13:23:20.295 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2890 条）
+2026-03-22 13:23:20.320 | INFO     | __main__:main:319 - 进度：2900/26082 (11.1%) | 速度：15.1 个/秒 | 预计剩余：25.6 分钟
+2026-03-22 13:23:21.640 | INFO     | __main__:main:319 - 进度：2950/26082 (11.3%) | 速度：15.2 个/秒 | 预计剩余：25.3 分钟
+2026-03-22 13:23:21.906 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（2960 条）
+2026-03-22 13:23:22.067 | INFO     | __main__:main:319 - 进度：3000/26082 (11.5%) | 速度：15.4 个/秒 | 预计剩余：24.9 分钟
+2026-03-22 13:23:22.177 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3030 条）
+2026-03-22 13:23:22.210 | INFO     | __main__:main:319 - 进度：3050/26082 (11.7%) | 速度：15.7 个/秒 | 预计剩余：24.5 分钟
+2026-03-22 13:23:28.242 | INFO     | __main__:main:319 - 进度：3100/26082 (11.9%) | 速度：15.5 个/秒 | 预计剩余：24.8 分钟
+2026-03-22 13:23:29.064 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3100 条）
+2026-03-22 13:23:39.797 | INFO     | __main__:main:319 - 进度：3150/26082 (12.1%) | 速度：14.9 个/秒 | 预计剩余：25.7 分钟
+2026-03-22 13:23:41.266 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3170 条）
+2026-03-22 13:23:42.159 | INFO     | __main__:main:319 - 进度：3200/26082 (12.3%) | 速度：14.9 个/秒 | 预计剩余：25.5 分钟
+2026-03-22 13:23:53.129 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3240 条）
+2026-03-22 13:23:54.494 | INFO     | __main__:main:319 - 进度：3250/26082 (12.5%) | 速度：14.3 个/秒 | 预计剩余：26.5 分钟
+2026-03-22 13:24:01.347 | INFO     | __main__:main:319 - 进度：3300/26082 (12.7%) | 速度：14.1 个/秒 | 预计剩余：26.9 分钟
+2026-03-22 13:24:01.710 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3310 条）
+2026-03-22 13:24:02.286 | INFO     | __main__:main:319 - 进度：3350/26082 (12.8%) | 速度：14.3 个/秒 | 预计剩余：26.5 分钟
+2026-03-22 13:24:02.758 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3380 条）
+2026-03-22 13:24:02.807 | INFO     | __main__:main:319 - 进度：3400/26082 (13.0%) | 速度：14.5 个/秒 | 预计剩余：26.1 分钟
+2026-03-22 13:24:03.422 | INFO     | __main__:main:319 - 进度：3450/26082 (13.2%) | 速度：14.6 个/秒 | 预计剩余：25.8 分钟
+2026-03-22 13:24:03.688 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3450 条）
+2026-03-22 13:24:03.920 | INFO     | __main__:main:319 - 进度：3500/26082 (13.4%) | 速度：14.8 个/秒 | 预计剩余：25.4 分钟
+2026-03-22 13:24:05.089 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3520 条）
+2026-03-22 13:24:05.410 | INFO     | __main__:main:319 - 进度：3550/26082 (13.6%) | 速度：14.9 个/秒 | 预计剩余：25.1 分钟
+2026-03-22 13:24:06.126 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3590 条）
+2026-03-22 13:24:06.179 | INFO     | __main__:main:319 - 进度：3600/26082 (13.8%) | 速度：15.1 个/秒 | 预计剩余：24.8 分钟
+2026-03-22 13:24:06.510 | INFO     | __main__:main:319 - 进度：3650/26082 (14.0%) | 速度：15.3 个/秒 | 预计剩余：24.4 分钟
+2026-03-22 13:24:06.562 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3660 条）
+2026-03-22 13:24:07.561 | INFO     | __main__:main:319 - 进度：3700/26082 (14.2%) | 速度：15.4 个/秒 | 预计剩余：24.2 分钟
+2026-03-22 13:24:09.000 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3730 条）
+2026-03-22 13:24:09.567 | INFO     | __main__:main:319 - 进度：3750/26082 (14.4%) | 速度：15.5 个/秒 | 预计剩余：24.0 分钟
+2026-03-22 13:24:25.154 | INFO     | __main__:main:319 - 进度：3800/26082 (14.6%) | 速度：14.8 个/秒 | 预计剩余：25.1 分钟
+2026-03-22 13:24:25.898 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3800 条）
+2026-03-22 13:24:29.674 | INFO     | __main__:main:319 - 进度：3850/26082 (14.8%) | 速度：14.7 个/秒 | 预计剩余：25.2 分钟
+2026-03-22 13:24:31.094 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3870 条）
+2026-03-22 13:24:32.108 | INFO     | __main__:main:319 - 进度：3900/26082 (15.0%) | 速度：14.8 个/秒 | 预计剩余：25.0 分钟
+2026-03-22 13:24:35.917 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（3940 条）
+2026-03-22 13:24:35.949 | INFO     | __main__:main:319 - 进度：3950/26082 (15.1%) | 速度：14.7 个/秒 | 预计剩余：25.0 分钟
+2026-03-22 13:24:36.333 | INFO     | __main__:main:319 - 进度：4000/26082 (15.3%) | 速度：14.9 个/秒 | 预计剩余：24.7 分钟
+2026-03-22 13:24:36.431 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4010 条）
+2026-03-22 13:24:36.565 | INFO     | __main__:main:319 - 进度：4050/26082 (15.5%) | 速度：15.1 个/秒 | 预计剩余：24.4 分钟
+2026-03-22 13:24:39.336 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4080 条）
+2026-03-22 13:24:39.563 | INFO     | __main__:main:319 - 进度：4100/26082 (15.7%) | 速度：15.1 个/秒 | 预计剩余：24.3 分钟
+2026-03-22 13:24:39.834 | INFO     | __main__:main:319 - 进度：4150/26082 (15.9%) | 速度：15.3 个/秒 | 预计剩余：24.0 分钟
+2026-03-22 13:24:39.860 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4150 条）
+2026-03-22 13:24:42.594 | INFO     | __main__:main:319 - 进度：4200/26082 (16.1%) | 速度：15.3 个/秒 | 预计剩余：23.9 分钟
+2026-03-22 13:24:48.437 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4220 条）
+2026-03-22 13:24:49.238 | INFO     | __main__:main:319 - 进度：4250/26082 (16.3%) | 速度：15.1 个/秒 | 预计剩余：24.1 分钟
+2026-03-22 13:24:49.949 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4290 条）
+2026-03-22 13:24:49.968 | INFO     | __main__:main:319 - 进度：4300/26082 (16.5%) | 速度：15.2 个/秒 | 预计剩余：23.8 分钟
+2026-03-22 13:24:50.171 | INFO     | __main__:main:319 - 进度：4350/26082 (16.7%) | 速度：15.4 个/秒 | 预计剩余：23.5 分钟
+2026-03-22 13:24:50.482 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4360 条）
+2026-03-22 13:24:51.511 | INFO     | __main__:main:319 - 进度：4400/26082 (16.9%) | 速度：15.5 个/秒 | 预计剩余：23.3 分钟
+2026-03-22 13:24:53.194 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4430 条）
+2026-03-22 13:24:53.463 | INFO     | __main__:main:319 - 进度：4450/26082 (17.1%) | 速度：15.6 个/秒 | 预计剩余：23.1 分钟
+2026-03-22 13:24:58.098 | INFO     | __main__:main:319 - 进度：4500/26082 (17.3%) | 速度：15.5 个/秒 | 预计剩余：23.2 分钟
+2026-03-22 13:24:58.338 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4500 条）
+2026-03-22 13:25:00.517 | INFO     | __main__:main:319 - 进度：4550/26082 (17.4%) | 速度：15.5 个/秒 | 预计剩余：23.1 分钟
+2026-03-22 13:25:01.010 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4570 条）
+2026-03-22 13:25:01.117 | INFO     | __main__:main:319 - 进度：4600/26082 (17.6%) | 速度：15.7 个/秒 | 预计剩余：22.8 分钟
+2026-03-22 13:25:01.652 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4640 条）
+2026-03-22 13:25:01.679 | INFO     | __main__:main:319 - 进度：4650/26082 (17.8%) | 速度：15.8 个/秒 | 预计剩余：22.6 分钟
+2026-03-22 13:25:03.160 | INFO     | __main__:main:319 - 进度：4700/26082 (18.0%) | 速度：15.9 个/秒 | 预计剩余：22.4 分钟
+2026-03-22 13:25:03.862 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4710 条）
+2026-03-22 13:25:09.855 | INFO     | __main__:main:319 - 进度：4750/26082 (18.2%) | 速度：15.7 个/秒 | 预计剩余：22.6 分钟
+2026-03-22 13:25:17.613 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4780 条）
+2026-03-22 13:25:18.915 | INFO     | __main__:main:319 - 进度：4800/26082 (18.4%) | 速度：15.4 个/秒 | 预计剩余：23.0 分钟
+2026-03-22 13:25:20.814 | INFO     | __main__:main:319 - 进度：4850/26082 (18.6%) | 速度：15.5 个/秒 | 预计剩余：22.8 分钟
+2026-03-22 13:25:21.085 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4850 条）
+2026-03-22 13:25:24.327 | INFO     | __main__:main:319 - 进度：4900/26082 (18.8%) | 速度：15.5 个/秒 | 预计剩余：22.8 分钟
+2026-03-22 13:25:24.617 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4920 条）
+2026-03-22 13:25:30.641 | INFO     | __main__:main:319 - 进度：4950/26082 (19.0%) | 速度：15.3 个/秒 | 预计剩余：23.0 分钟
+2026-03-22 13:25:31.710 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（4990 条）
+2026-03-22 13:25:31.969 | INFO     | __main__:main:319 - 进度：5000/26082 (19.2%) | 速度：15.4 个/秒 | 预计剩余：22.8 分钟
+2026-03-22 13:25:34.221 | INFO     | __main__:main:319 - 进度：5050/26082 (19.4%) | 速度：15.5 个/秒 | 预计剩余：22.7 分钟
+2026-03-22 13:25:34.666 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5060 条）
+2026-03-22 13:25:35.559 | INFO     | __main__:main:319 - 进度：5100/26082 (19.6%) | 速度：15.6 个/秒 | 预计剩余：22.5 分钟
+2026-03-22 13:25:36.307 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5130 条）
+2026-03-22 13:25:36.352 | INFO     | __main__:main:319 - 进度：5150/26082 (19.7%) | 速度：15.7 个/秒 | 预计剩余：22.3 分钟
+2026-03-22 13:25:45.150 | INFO     | __main__:main:319 - 进度：5200/26082 (19.9%) | 速度：15.4 个/秒 | 预计剩余：22.6 分钟
+2026-03-22 13:25:45.548 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5200 条）
+2026-03-22 13:25:47.083 | INFO     | __main__:main:319 - 进度：5250/26082 (20.1%) | 速度：15.5 个/秒 | 预计剩余：22.4 分钟
+2026-03-22 13:25:47.170 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5270 条）
+2026-03-22 13:25:47.248 | INFO     | __main__:main:319 - 进度：5300/26082 (20.3%) | 速度：15.6 个/秒 | 预计剩余：22.2 分钟
+2026-03-22 13:25:47.421 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5340 条）
+2026-03-22 13:25:47.521 | INFO     | __main__:main:319 - 进度：5350/26082 (20.5%) | 速度：15.8 个/秒 | 预计剩余：21.9 分钟
+2026-03-22 13:25:48.083 | INFO     | __main__:main:319 - 进度：5400/26082 (20.7%) | 速度：15.9 个/秒 | 预计剩余：21.7 分钟
+2026-03-22 13:25:48.136 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5410 条）
+2026-03-22 13:25:48.258 | INFO     | __main__:main:319 - 进度：5450/26082 (20.9%) | 速度：16.0 个/秒 | 预计剩余：21.5 分钟
+2026-03-22 13:25:48.660 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5480 条）
+2026-03-22 13:25:48.703 | INFO     | __main__:main:319 - 进度：5500/26082 (21.1%) | 速度：16.1 个/秒 | 预计剩余：21.3 分钟
+2026-03-22 13:25:49.243 | INFO     | __main__:main:319 - 进度：5550/26082 (21.3%) | 速度：16.3 个/秒 | 预计剩余：21.0 分钟
+2026-03-22 13:25:49.514 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5550 条）
+2026-03-22 13:25:50.794 | INFO     | __main__:main:319 - 进度：5600/26082 (21.5%) | 速度：16.3 个/秒 | 预计剩余：20.9 分钟
+2026-03-22 13:25:51.803 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5620 条）
+2026-03-22 13:25:52.099 | INFO     | __main__:main:319 - 进度：5650/26082 (21.7%) | 速度：16.4 个/秒 | 预计剩余：20.7 分钟
+2026-03-22 13:25:55.547 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5690 条）
+2026-03-22 13:25:55.579 | INFO     | __main__:main:319 - 进度：5700/26082 (21.9%) | 速度：16.4 个/秒 | 预计剩余：20.7 分钟
+2026-03-22 13:25:57.208 | INFO     | __main__:main:319 - 进度：5750/26082 (22.0%) | 速度：16.5 个/秒 | 预计剩余：20.6 分钟
+2026-03-22 13:25:58.031 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5760 条）
+2026-03-22 13:25:58.642 | INFO     | __main__:main:319 - 进度：5800/26082 (22.2%) | 速度：16.5 个/秒 | 预计剩余：20.4 分钟
+2026-03-22 13:25:59.213 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5830 条）
+2026-03-22 13:25:59.609 | INFO     | __main__:main:319 - 进度：5850/26082 (22.4%) | 速度：16.6 个/秒 | 预计剩余：20.3 分钟
+2026-03-22 13:26:00.011 | INFO     | __main__:main:319 - 进度：5900/26082 (22.6%) | 速度：16.8 个/秒 | 预计剩余：20.1 分钟
+2026-03-22 13:26:00.139 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5900 条）
+2026-03-22 13:26:00.775 | INFO     | __main__:main:319 - 进度：5950/26082 (22.8%) | 速度：16.9 个/秒 | 预计剩余：19.9 分钟
+2026-03-22 13:26:00.883 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（5970 条）
+2026-03-22 13:26:00.944 | INFO     | __main__:main:319 - 进度：6000/26082 (23.0%) | 速度：17.0 个/秒 | 预计剩余：19.7 分钟
+2026-03-22 13:26:01.426 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6040 条）
+2026-03-22 13:26:01.474 | INFO     | __main__:main:319 - 进度：6050/26082 (23.2%) | 速度：17.1 个/秒 | 预计剩余：19.5 分钟
+2026-03-22 13:26:01.783 | INFO     | __main__:main:319 - 进度：6100/26082 (23.4%) | 速度：17.2 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:26:02.086 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6110 条）
+2026-03-22 13:26:02.539 | INFO     | __main__:main:319 - 进度：6150/26082 (23.6%) | 速度：17.3 个/秒 | 预计剩余：19.2 分钟
+2026-03-22 13:26:02.787 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6180 条）
+2026-03-22 13:26:02.830 | INFO     | __main__:main:319 - 进度：6200/26082 (23.8%) | 速度：17.5 个/秒 | 预计剩余：19.0 分钟
+2026-03-22 13:26:03.576 | INFO     | __main__:main:319 - 进度：6250/26082 (24.0%) | 速度：17.6 个/秒 | 预计剩余：18.8 分钟
+2026-03-22 13:26:03.609 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6250 条）
+2026-03-22 13:26:03.957 | INFO     | __main__:main:319 - 进度：6300/26082 (24.2%) | 速度：17.7 个/秒 | 预计剩余：18.6 分钟
+2026-03-22 13:26:04.868 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6320 条）
+2026-03-22 13:26:06.548 | INFO     | __main__:main:319 - 进度：6350/26082 (24.3%) | 速度：17.7 个/秒 | 预计剩余：18.6 分钟
+2026-03-22 13:26:17.177 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6390 条）
+2026-03-22 13:26:17.407 | INFO     | __main__:main:319 - 进度：6400/26082 (24.5%) | 速度：17.3 个/秒 | 预计剩余：18.9 分钟
+2026-03-22 13:26:19.238 | INFO     | __main__:main:319 - 进度：6450/26082 (24.7%) | 速度：17.4 个/秒 | 预计剩余：18.8 分钟
+2026-03-22 13:26:19.575 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6460 条）
+2026-03-22 13:26:20.448 | INFO     | __main__:main:319 - 进度：6500/26082 (24.9%) | 速度：17.4 个/秒 | 预计剩余：18.7 分钟
+2026-03-22 13:26:25.818 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6530 条）
+2026-03-22 13:26:30.387 | INFO     | __main__:main:319 - 进度：6550/26082 (25.1%) | 速度：17.1 个/秒 | 预计剩余：19.0 分钟
+2026-03-22 13:26:51.343 | INFO     | __main__:main:319 - 进度：6600/26082 (25.3%) | 速度：16.4 个/秒 | 预计剩余：19.9 分钟
+2026-03-22 13:26:53.279 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6600 条）
+2026-03-22 13:26:55.980 | INFO     | __main__:main:319 - 进度：6650/26082 (25.5%) | 速度：16.3 个/秒 | 预计剩余：19.9 分钟
+2026-03-22 13:26:56.266 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6670 条）
+2026-03-22 13:26:56.331 | INFO     | __main__:main:319 - 进度：6700/26082 (25.7%) | 速度：16.4 个/秒 | 预计剩余：19.7 分钟
+2026-03-22 13:26:57.030 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6740 条）
+2026-03-22 13:26:57.078 | INFO     | __main__:main:319 - 进度：6750/26082 (25.9%) | 速度：16.5 个/秒 | 预计剩余：19.5 分钟
+2026-03-22 13:26:58.908 | INFO     | __main__:main:319 - 进度：6800/26082 (26.1%) | 速度：16.5 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:26:59.398 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6810 条）
+2026-03-22 13:26:59.642 | INFO     | __main__:main:319 - 进度：6850/26082 (26.3%) | 速度：16.6 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:27:03.324 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6880 条）
+2026-03-22 13:27:05.404 | INFO     | __main__:main:319 - 进度：6900/26082 (26.5%) | 速度：16.5 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:27:07.322 | INFO     | __main__:main:319 - 进度：6950/26082 (26.6%) | 速度：16.6 个/秒 | 预计剩余：19.2 分钟
+2026-03-22 13:27:07.443 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（6950 条）
+2026-03-22 13:27:08.353 | INFO     | __main__:main:319 - 进度：7000/26082 (26.8%) | 速度：16.6 个/秒 | 预计剩余：19.1 分钟
+2026-03-22 13:27:09.637 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7020 条）
+2026-03-22 13:27:10.363 | INFO     | __main__:main:319 - 进度：7050/26082 (27.0%) | 速度：16.7 个/秒 | 预计剩余：19.0 分钟
+2026-03-22 13:27:11.809 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7090 条）
+2026-03-22 13:27:11.826 | INFO     | __main__:main:319 - 进度：7100/26082 (27.2%) | 速度：16.7 个/秒 | 预计剩余：18.9 分钟
+2026-03-22 13:27:14.067 | INFO     | __main__:main:319 - 进度：7150/26082 (27.4%) | 速度：16.8 个/秒 | 预计剩余：18.8 分钟
+2026-03-22 13:27:14.607 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7160 条）
+2026-03-22 13:27:14.689 | INFO     | __main__:main:319 - 进度：7200/26082 (27.6%) | 速度：16.9 个/秒 | 预计剩余：18.7 分钟
+2026-03-22 13:27:24.197 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7230 条）
+2026-03-22 13:27:26.618 | INFO     | __main__:main:319 - 进度：7250/26082 (27.8%) | 速度：16.5 个/秒 | 预计剩余：19.0 分钟
+2026-03-22 13:27:36.054 | INFO     | __main__:main:319 - 进度：7300/26082 (28.0%) | 速度：16.3 个/秒 | 预计剩余：19.2 分钟
+2026-03-22 13:27:36.968 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7300 条）
+2026-03-22 13:27:44.338 | INFO     | __main__:main:319 - 进度：7350/26082 (28.2%) | 速度：16.1 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:27:48.870 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7370 条）
+2026-03-22 13:27:49.953 | INFO     | __main__:main:319 - 进度：7400/26082 (28.4%) | 速度：16.0 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:27:52.165 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7440 条）
+2026-03-22 13:27:52.183 | INFO     | __main__:main:319 - 进度：7450/26082 (28.6%) | 速度：16.0 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:27:54.498 | INFO     | __main__:main:319 - 进度：7500/26082 (28.8%) | 速度：16.1 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:27:57.048 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7510 条）
+2026-03-22 13:28:01.015 | INFO     | __main__:main:319 - 进度：7550/26082 (28.9%) | 速度：16.0 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:28:04.451 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7580 条）
+2026-03-22 13:28:06.629 | INFO     | __main__:main:319 - 进度：7600/26082 (29.1%) | 速度：15.9 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:28:08.396 | INFO     | __main__:main:319 - 进度：7650/26082 (29.3%) | 速度：15.9 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:28:08.487 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7650 条）
+2026-03-22 13:28:10.453 | INFO     | __main__:main:319 - 进度：7700/26082 (29.5%) | 速度：16.0 个/秒 | 预计剩余：19.2 分钟
+2026-03-22 13:28:12.632 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7720 条）
+2026-03-22 13:28:14.159 | INFO     | __main__:main:319 - 进度：7750/26082 (29.7%) | 速度：15.9 个/秒 | 预计剩余：19.2 分钟
+2026-03-22 13:28:20.960 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7790 条）
+2026-03-22 13:28:21.562 | INFO     | __main__:main:319 - 进度：7800/26082 (29.9%) | 速度：15.8 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:28:26.661 | INFO     | __main__:main:319 - 进度：7850/26082 (30.1%) | 速度：15.7 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:28:30.147 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7860 条）
+2026-03-22 13:28:32.833 | INFO     | __main__:main:319 - 进度：7900/26082 (30.3%) | 速度：15.6 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:28:35.674 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（7930 条）
+2026-03-22 13:28:40.799 | INFO     | __main__:main:319 - 进度：7950/26082 (30.5%) | 速度：15.5 个/秒 | 预计剩余：19.5 分钟
+2026-03-22 13:28:51.907 | INFO     | __main__:main:319 - 进度：8000/26082 (30.7%) | 速度：15.3 个/秒 | 预计剩余：19.7 分钟
+2026-03-22 13:28:54.474 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8000 条）
+2026-03-22 13:29:01.827 | INFO     | __main__:main:319 - 进度：8050/26082 (30.9%) | 速度：15.1 个/秒 | 预计剩余：19.9 分钟
+2026-03-22 13:29:02.743 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8070 条）
+2026-03-22 13:29:03.394 | INFO     | __main__:main:319 - 进度：8100/26082 (31.1%) | 速度：15.1 个/秒 | 预计剩余：19.8 分钟
+2026-03-22 13:29:04.445 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8140 条）
+2026-03-22 13:29:04.496 | INFO     | __main__:main:319 - 进度：8150/26082 (31.2%) | 速度：15.2 个/秒 | 预计剩余：19.7 分钟
+2026-03-22 13:29:05.754 | INFO     | __main__:main:319 - 进度：8200/26082 (31.4%) | 速度：15.2 个/秒 | 预计剩余：19.5 分钟
+2026-03-22 13:29:05.814 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8210 条）
+2026-03-22 13:29:05.907 | INFO     | __main__:main:319 - 进度：8250/26082 (31.6%) | 速度：15.3 个/秒 | 预计剩余：19.4 分钟
+2026-03-22 13:29:06.447 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8280 条）
+2026-03-22 13:29:07.687 | INFO     | __main__:main:319 - 进度：8300/26082 (31.8%) | 速度：15.4 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:29:14.434 | INFO     | __main__:main:319 - 进度：8350/26082 (32.0%) | 速度：15.3 个/秒 | 预计剩余：19.3 分钟
+2026-03-22 13:29:14.644 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8350 条）
+2026-03-22 13:29:16.293 | INFO     | __main__:main:319 - 进度：8400/26082 (32.2%) | 速度：15.3 个/秒 | 预计剩余：19.2 分钟
+2026-03-22 13:29:16.488 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8420 条）
+2026-03-22 13:29:16.842 | INFO     | __main__:main:319 - 进度：8450/26082 (32.4%) | 速度：15.4 个/秒 | 预计剩余：19.1 分钟
+2026-03-22 13:29:18.313 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8490 条）
+2026-03-22 13:29:18.937 | INFO     | __main__:main:319 - 进度：8500/26082 (32.6%) | 速度：15.4 个/秒 | 预计剩余：19.0 分钟
+2026-03-22 13:29:22.488 | INFO     | __main__:main:319 - 进度：8550/26082 (32.8%) | 速度：15.4 个/秒 | 预计剩余：19.0 分钟
+2026-03-22 13:29:24.909 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8560 条）
+2026-03-22 13:29:25.831 | INFO     | __main__:main:319 - 进度：8600/26082 (33.0%) | 速度：15.4 个/秒 | 预计剩余：18.9 分钟
+2026-03-22 13:29:27.227 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8630 条）
+2026-03-22 13:29:28.512 | INFO     | __main__:main:319 - 进度：8650/26082 (33.2%) | 速度：15.4 个/秒 | 预计剩余：18.8 分钟
+2026-03-22 13:29:30.680 | INFO     | __main__:main:319 - 进度：8700/26082 (33.4%) | 速度：15.5 个/秒 | 预计剩余：18.7 分钟
+2026-03-22 13:29:30.900 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8700 条）
+2026-03-22 13:29:31.978 | INFO     | __main__:main:319 - 进度：8750/26082 (33.5%) | 速度：15.5 个/秒 | 预计剩余：18.6 分钟
+2026-03-22 13:29:33.021 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8770 条）
+2026-03-22 13:29:33.545 | INFO     | __main__:main:319 - 进度：8800/26082 (33.7%) | 速度：15.6 个/秒 | 预计剩余：18.5 分钟
+2026-03-22 13:29:34.111 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8840 条）
+2026-03-22 13:29:35.069 | INFO     | __main__:main:319 - 进度：8850/26082 (33.9%) | 速度：15.6 个/秒 | 预计剩余：18.4 分钟
+2026-03-22 13:29:36.699 | INFO     | __main__:main:319 - 进度：8900/26082 (34.1%) | 速度：15.6 个/秒 | 预计剩余：18.3 分钟
+2026-03-22 13:29:36.762 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8910 条）
+2026-03-22 13:29:37.248 | INFO     | __main__:main:319 - 进度：8950/26082 (34.3%) | 速度：15.7 个/秒 | 预计剩余：18.2 分钟
+2026-03-22 13:29:38.761 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（8980 条）
+2026-03-22 13:29:38.936 | INFO     | __main__:main:319 - 进度：9000/26082 (34.5%) | 速度：15.8 个/秒 | 预计剩余：18.1 分钟
+2026-03-22 13:29:39.469 | INFO     | __main__:main:319 - 进度：9050/26082 (34.7%) | 速度：15.8 个/秒 | 预计剩余：17.9 分钟
+2026-03-22 13:29:39.531 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9050 条）
+2026-03-22 13:29:41.668 | INFO     | __main__:main:319 - 进度：9100/26082 (34.9%) | 速度：15.9 个/秒 | 预计剩余：17.8 分钟
+2026-03-22 13:29:44.530 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9120 条）
+2026-03-22 13:29:46.350 | INFO     | __main__:main:319 - 进度：9150/26082 (35.1%) | 速度：15.8 个/秒 | 预计剩余：17.8 分钟
+2026-03-22 13:29:47.728 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9190 条）
+2026-03-22 13:29:47.980 | INFO     | __main__:main:319 - 进度：9200/26082 (35.3%) | 速度：15.9 个/秒 | 预计剩余：17.7 分钟
+2026-03-22 13:29:48.721 | INFO     | __main__:main:319 - 进度：9250/26082 (35.5%) | 速度：15.9 个/秒 | 预计剩余：17.6 分钟
+2026-03-22 13:29:48.791 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9260 条）
+2026-03-22 13:29:49.450 | INFO     | __main__:main:319 - 进度：9300/26082 (35.7%) | 速度：16.0 个/秒 | 预计剩余：17.5 分钟
+2026-03-22 13:29:49.579 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9330 条）
+2026-03-22 13:29:49.620 | INFO     | __main__:main:319 - 进度：9350/26082 (35.8%) | 速度：16.1 个/秒 | 预计剩余：17.4 分钟
+2026-03-22 13:29:50.378 | INFO     | __main__:main:319 - 进度：9400/26082 (36.0%) | 速度：16.1 个/秒 | 预计剩余：17.2 分钟
+2026-03-22 13:29:50.606 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9400 条）
+2026-03-22 13:29:50.835 | INFO     | __main__:main:319 - 进度：9450/26082 (36.2%) | 速度：16.2 个/秒 | 预计剩余：17.1 分钟
+2026-03-22 13:29:50.921 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9470 条）
+2026-03-22 13:29:50.979 | INFO     | __main__:main:319 - 进度：9500/26082 (36.4%) | 速度：16.3 个/秒 | 预计剩余：17.0 分钟
+2026-03-22 13:29:52.169 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9540 条）
+2026-03-22 13:29:52.448 | INFO     | __main__:main:319 - 进度：9550/26082 (36.6%) | 速度：16.3 个/秒 | 预计剩余：16.9 分钟
+2026-03-22 13:29:52.636 | INFO     | __main__:main:319 - 进度：9600/26082 (36.8%) | 速度：16.4 个/秒 | 预计剩余：16.7 分钟
+2026-03-22 13:29:53.968 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9610 条）
+2026-03-22 13:29:55.159 | INFO     | __main__:main:319 - 进度：9650/26082 (37.0%) | 速度：16.4 个/秒 | 预计剩余：16.7 分钟
+2026-03-22 13:29:55.856 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9680 条）
+2026-03-22 13:29:56.143 | INFO     | __main__:main:319 - 进度：9700/26082 (37.2%) | 速度：16.5 个/秒 | 预计剩余：16.6 分钟
+2026-03-22 13:29:56.948 | INFO     | __main__:main:319 - 进度：9750/26082 (37.4%) | 速度：16.6 个/秒 | 预计剩余：16.4 分钟
+2026-03-22 13:29:56.989 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9750 条）
+2026-03-22 13:29:57.849 | INFO     | __main__:main:319 - 进度：9800/26082 (37.6%) | 速度：16.6 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:30:00.802 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9820 条）
+2026-03-22 13:30:01.654 | INFO     | __main__:main:319 - 进度：9850/26082 (37.8%) | 速度：16.6 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:30:02.897 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9890 条）
+2026-03-22 13:30:02.948 | INFO     | __main__:main:319 - 进度：9900/26082 (38.0%) | 速度：16.6 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:30:06.878 | INFO     | __main__:main:319 - 进度：9950/26082 (38.1%) | 速度：16.6 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:30:08.125 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（9960 条）
+2026-03-22 13:30:08.793 | INFO     | __main__:main:319 - 进度：10000/26082 (38.3%) | 速度：16.6 个/秒 | 预计剩余：16.1 分钟
+2026-03-22 13:30:08.958 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10030 条）
+2026-03-22 13:30:09.005 | INFO     | __main__:main:319 - 进度：10050/26082 (38.5%) | 速度：16.7 个/秒 | 预计剩余：16.0 分钟
+2026-03-22 13:30:10.022 | INFO     | __main__:main:319 - 进度：10100/26082 (38.7%) | 速度：16.8 个/秒 | 预计剩余：15.9 分钟
+2026-03-22 13:30:10.071 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10100 条）
+2026-03-22 13:30:11.291 | INFO     | __main__:main:319 - 进度：10150/26082 (38.9%) | 速度：16.8 个/秒 | 预计剩余：15.8 分钟
+2026-03-22 13:30:12.081 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10170 条）
+2026-03-22 13:30:12.602 | INFO     | __main__:main:319 - 进度：10200/26082 (39.1%) | 速度：16.9 个/秒 | 预计剩余：15.7 分钟
+2026-03-22 13:30:31.430 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10240 条）
+2026-03-22 13:30:32.217 | INFO     | __main__:main:319 - 进度：10250/26082 (39.3%) | 速度：16.4 个/秒 | 预计剩余：16.1 分钟
+2026-03-22 13:30:42.034 | INFO     | __main__:main:319 - 进度：10300/26082 (39.5%) | 速度：16.2 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:30:44.515 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10310 条）
+2026-03-22 13:30:56.952 | INFO     | __main__:main:319 - 进度：10350/26082 (39.7%) | 速度：15.9 个/秒 | 预计剩余：16.4 分钟
+2026-03-22 13:31:07.650 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10380 条）
+2026-03-22 13:31:09.505 | INFO     | __main__:main:319 - 进度：10400/26082 (39.9%) | 速度：15.7 个/秒 | 预计剩余：16.6 分钟
+2026-03-22 13:31:10.914 | INFO     | __main__:main:319 - 进度：10450/26082 (40.1%) | 速度：15.8 个/秒 | 预计剩余：16.5 分钟
+2026-03-22 13:31:11.565 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10450 条）
+2026-03-22 13:31:14.160 | INFO     | __main__:main:319 - 进度：10500/26082 (40.3%) | 速度：15.8 个/秒 | 预计剩余：16.5 分钟
+2026-03-22 13:31:15.033 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10520 条）
+2026-03-22 13:31:15.459 | INFO     | __main__:main:319 - 进度：10550/26082 (40.4%) | 速度：15.8 个/秒 | 预计剩余：16.4 分钟
+2026-03-22 13:31:16.087 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10590 条）
+2026-03-22 13:31:16.106 | INFO     | __main__:main:319 - 进度：10600/26082 (40.6%) | 速度：15.9 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:31:18.932 | INFO     | __main__:main:319 - 进度：10650/26082 (40.8%) | 速度：15.9 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:31:22.719 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10660 条）
+2026-03-22 13:31:26.111 | INFO     | __main__:main:319 - 进度：10700/26082 (41.0%) | 速度：15.8 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:31:33.143 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10730 条）
+2026-03-22 13:31:37.769 | INFO     | __main__:main:319 - 进度：10750/26082 (41.2%) | 速度：15.6 个/秒 | 预计剩余：16.4 分钟
+2026-03-22 13:31:41.433 | INFO     | __main__:main:319 - 进度：10800/26082 (41.4%) | 速度：15.6 个/秒 | 预计剩余：16.4 分钟
+2026-03-22 13:31:41.791 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10800 条）
+2026-03-22 13:31:43.251 | INFO     | __main__:main:319 - 进度：10850/26082 (41.6%) | 速度：15.6 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:31:46.347 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10870 条）
+2026-03-22 13:31:48.986 | INFO     | __main__:main:319 - 进度：10900/26082 (41.8%) | 速度：15.5 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:31:54.828 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（10940 条）
+2026-03-22 13:31:57.403 | INFO     | __main__:main:319 - 进度：10950/26082 (42.0%) | 速度：15.4 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:31:59.841 | INFO     | __main__:main:319 - 进度：11000/26082 (42.2%) | 速度：15.4 个/秒 | 预计剩余：16.3 分钟
+2026-03-22 13:32:00.160 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11010 条）
+2026-03-22 13:32:02.587 | INFO     | __main__:main:319 - 进度：11050/26082 (42.4%) | 速度：15.5 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:32:05.982 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11080 条）
+2026-03-22 13:32:07.516 | INFO     | __main__:main:319 - 进度：11100/26082 (42.6%) | 速度：15.4 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:32:14.170 | INFO     | __main__:main:319 - 进度：11150/26082 (42.7%) | 速度：15.4 个/秒 | 预计剩余：16.2 分钟
+2026-03-22 13:32:14.556 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11150 条）
+2026-03-22 13:32:15.529 | INFO     | __main__:main:319 - 进度：11200/26082 (42.9%) | 速度：15.4 个/秒 | 预计剩余：16.1 分钟
+2026-03-22 13:32:16.405 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11220 条）
+2026-03-22 13:32:16.570 | INFO     | __main__:main:319 - 进度：11250/26082 (43.1%) | 速度：15.4 个/秒 | 预计剩余：16.0 分钟
+2026-03-22 13:32:16.741 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11290 条）
+2026-03-22 13:32:16.785 | INFO     | __main__:main:319 - 进度：11300/26082 (43.3%) | 速度：15.5 个/秒 | 预计剩余：15.9 分钟
+2026-03-22 13:32:17.158 | INFO     | __main__:main:319 - 进度：11350/26082 (43.5%) | 速度：15.6 个/秒 | 预计剩余：15.8 分钟
+2026-03-22 13:32:17.692 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11360 条）
+2026-03-22 13:32:18.735 | INFO     | __main__:main:319 - 进度：11400/26082 (43.7%) | 速度：15.6 个/秒 | 预计剩余：15.7 分钟
+2026-03-22 13:32:19.351 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11430 条）
+2026-03-22 13:32:19.840 | INFO     | __main__:main:319 - 进度：11450/26082 (43.9%) | 速度：15.6 个/秒 | 预计剩余：15.6 分钟
+2026-03-22 13:32:20.747 | INFO     | __main__:main:319 - 进度：11500/26082 (44.1%) | 速度：15.7 个/秒 | 预计剩余：15.5 分钟
+2026-03-22 13:32:20.819 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11500 条）
+2026-03-22 13:32:22.134 | INFO     | __main__:main:319 - 进度：11550/26082 (44.3%) | 速度：15.7 个/秒 | 预计剩余：15.4 分钟
+2026-03-22 13:32:22.338 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11570 条）
+2026-03-22 13:32:22.645 | INFO     | __main__:main:319 - 进度：11600/26082 (44.5%) | 速度：15.8 个/秒 | 预计剩余：15.3 分钟
+2026-03-22 13:32:23.405 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11640 条）
+2026-03-22 13:32:23.712 | INFO     | __main__:main:319 - 进度：11650/26082 (44.7%) | 速度：15.8 个/秒 | 预计剩余：15.2 分钟
+2026-03-22 13:32:24.675 | INFO     | __main__:main:319 - 进度：11700/26082 (44.9%) | 速度：15.9 个/秒 | 预计剩余：15.1 分钟
+2026-03-22 13:32:24.741 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11710 条）
+2026-03-22 13:32:25.341 | INFO     | __main__:main:319 - 进度：11750/26082 (45.1%) | 速度：15.9 个/秒 | 预计剩余：15.0 分钟
+2026-03-22 13:32:26.656 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11780 条）
+2026-03-22 13:32:26.708 | INFO     | __main__:main:319 - 进度：11800/26082 (45.2%) | 速度：16.0 个/秒 | 预计剩余：14.9 分钟
+2026-03-22 13:32:26.832 | INFO     | __main__:main:319 - 进度：11850/26082 (45.4%) | 速度：16.0 个/秒 | 预计剩余：14.8 分钟
+2026-03-22 13:32:26.868 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11850 条）
+2026-03-22 13:32:27.314 | INFO     | __main__:main:319 - 进度：11900/26082 (45.6%) | 速度：16.1 个/秒 | 预计剩余：14.7 分钟
+2026-03-22 13:32:28.114 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11920 条）
+2026-03-22 13:32:29.470 | INFO     | __main__:main:319 - 进度：11950/26082 (45.8%) | 速度：16.1 个/秒 | 预计剩余：14.6 分钟
+2026-03-22 13:32:31.982 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（11990 条）
+2026-03-22 13:32:32.286 | INFO     | __main__:main:319 - 进度：12000/26082 (46.0%) | 速度：16.1 个/秒 | 预计剩余：14.6 分钟
+2026-03-22 13:32:43.127 | INFO     | __main__:main:319 - 进度：12050/26082 (46.2%) | 速度：16.0 个/秒 | 预计剩余：14.7 分钟
+2026-03-22 13:32:47.595 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12060 条）
+2026-03-22 13:32:55.015 | INFO     | __main__:main:319 - 进度：12100/26082 (46.4%) | 速度：15.8 个/秒 | 预计剩余：14.8 分钟
+2026-03-22 13:33:00.708 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12130 条）
+2026-03-22 13:33:01.849 | INFO     | __main__:main:319 - 进度：12150/26082 (46.6%) | 速度：15.7 个/秒 | 预计剩余：14.8 分钟
+2026-03-22 13:33:02.933 | INFO     | __main__:main:319 - 进度：12200/26082 (46.8%) | 速度：15.7 个/秒 | 预计剩余：14.7 分钟
+2026-03-22 13:33:03.036 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12200 条）
+2026-03-22 13:33:03.516 | INFO     | __main__:main:319 - 进度：12250/26082 (47.0%) | 速度：15.8 个/秒 | 预计剩余：14.6 分钟
+2026-03-22 13:33:03.617 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12270 条）
+2026-03-22 13:33:04.265 | INFO     | __main__:main:319 - 进度：12300/26082 (47.2%) | 速度：15.8 个/秒 | 预计剩余：14.5 分钟
+2026-03-22 13:33:08.221 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12340 条）
+2026-03-22 13:33:09.098 | INFO     | __main__:main:319 - 进度：12350/26082 (47.4%) | 速度：15.8 个/秒 | 预计剩余：14.5 分钟
+2026-03-22 13:33:09.790 | INFO     | __main__:main:319 - 进度：12400/26082 (47.5%) | 速度：15.9 个/秒 | 预计剩余：14.4 分钟
+2026-03-22 13:33:09.887 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12410 条）
+2026-03-22 13:33:10.117 | INFO     | __main__:main:319 - 进度：12450/26082 (47.7%) | 速度：15.9 个/秒 | 预计剩余：14.3 分钟
+2026-03-22 13:33:10.943 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12480 条）
+2026-03-22 13:33:10.979 | INFO     | __main__:main:319 - 进度：12500/26082 (47.9%) | 速度：16.0 个/秒 | 预计剩余：14.2 分钟
+2026-03-22 13:33:11.905 | INFO     | __main__:main:319 - 进度：12550/26082 (48.1%) | 速度：16.0 个/秒 | 预计剩余：14.1 分钟
+2026-03-22 13:33:11.951 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12550 条）
+2026-03-22 13:33:12.768 | INFO     | __main__:main:319 - 进度：12600/26082 (48.3%) | 速度：16.1 个/秒 | 预计剩余：14.0 分钟
+2026-03-22 13:33:13.201 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12620 条）
+2026-03-22 13:33:13.269 | INFO     | __main__:main:319 - 进度：12650/26082 (48.5%) | 速度：16.1 个/秒 | 预计剩余：13.9 分钟
+2026-03-22 13:33:16.709 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12690 条）
+2026-03-22 13:33:16.968 | INFO     | __main__:main:319 - 进度：12700/26082 (48.7%) | 速度：16.1 个/秒 | 预计剩余：13.9 分钟
+2026-03-22 13:33:20.926 | INFO     | __main__:main:319 - 进度：12750/26082 (48.9%) | 速度：16.1 个/秒 | 预计剩余：13.8 分钟
+2026-03-22 13:33:21.427 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12760 条）
+2026-03-22 13:33:22.168 | INFO     | __main__:main:319 - 进度：12800/26082 (49.1%) | 速度：16.1 个/秒 | 预计剩余：13.7 分钟
+2026-03-22 13:33:22.326 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12830 条）
+2026-03-22 13:33:22.361 | INFO     | __main__:main:319 - 进度：12850/26082 (49.3%) | 速度：16.2 个/秒 | 预计剩余：13.6 分钟
+2026-03-22 13:33:28.935 | INFO     | __main__:main:319 - 进度：12900/26082 (49.5%) | 速度：16.1 个/秒 | 预计剩余：13.6 分钟
+2026-03-22 13:33:29.182 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12900 条）
+2026-03-22 13:33:30.091 | INFO     | __main__:main:319 - 进度：12950/26082 (49.7%) | 速度：16.1 个/秒 | 预计剩余：13.6 分钟
+2026-03-22 13:33:30.227 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（12970 条）
+2026-03-22 13:33:31.556 | INFO     | __main__:main:319 - 进度：13000/26082 (49.8%) | 速度：16.2 个/秒 | 预计剩余：13.5 分钟
+2026-03-22 13:33:32.604 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13040 条）
+2026-03-22 13:33:32.662 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13040 条）
+2026-03-22 13:33:32.663 | INFO     | __main__:main:319 - 进度：13050/26082 (50.0%) | 速度：16.2 个/秒 | 预计剩余：13.4 分钟
+2026-03-22 13:33:33.170 | INFO     | __main__:main:319 - 进度：13100/26082 (50.2%) | 速度：16.3 个/秒 | 预计剩余：13.3 分钟
+2026-03-22 13:33:33.386 | INFO     | __main__:main:319 - 进度：13150/26082 (50.4%) | 速度：16.3 个/秒 | 预计剩余：13.2 分钟
+2026-03-22 13:33:42.652 | INFO     | __main__:main:319 - 进度：13200/26082 (50.6%) | 速度：16.2 个/秒 | 预计剩余：13.3 分钟
+2026-03-22 13:33:44.432 | INFO     | __main__:main:319 - 进度：13250/26082 (50.8%) | 速度：16.2 个/秒 | 预计剩余：13.2 分钟
+2026-03-22 13:33:45.270 | INFO     | __main__:main:319 - 进度：13300/26082 (51.0%) | 速度：16.3 个/秒 | 预计剩余：13.1 分钟
+2026-03-22 13:33:50.621 | INFO     | __main__:main:319 - 进度：13350/26082 (51.2%) | 速度：16.2 个/秒 | 预计剩余：13.1 分钟
+2026-03-22 13:33:51.634 | INFO     | __main__:main:319 - 进度：13400/26082 (51.4%) | 速度：16.3 个/秒 | 预计剩余：13.0 分钟
+2026-03-22 13:33:53.078 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13090 条）
+2026-03-22 13:33:53.078 | INFO     | __main__:main:319 - 进度：13450/26082 (51.6%) | 速度：16.3 个/秒 | 预计剩余：12.9 分钟
+2026-03-22 13:33:53.173 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13090 条）
+2026-03-22 13:33:53.209 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13090 条）
+2026-03-22 13:33:53.637 | INFO     | __main__:main:319 - 进度：13500/26082 (51.8%) | 速度：16.3 个/秒 | 预计剩余：12.8 分钟
+2026-03-22 13:33:54.352 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13160 条）
+2026-03-22 13:33:54.401 | INFO     | __main__:main:319 - 进度：13550/26082 (52.0%) | 速度：16.4 个/秒 | 预计剩余：12.7 分钟
+2026-03-22 13:33:54.633 | INFO     | __main__:main:319 - 进度：13600/26082 (52.1%) | 速度：16.4 个/秒 | 预计剩余：12.6 分钟
+2026-03-22 13:33:54.676 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13230 条）
+2026-03-22 13:33:54.792 | INFO     | __main__:main:319 - 进度：13650/26082 (52.3%) | 速度：16.5 个/秒 | 预计剩余：12.6 分钟
+2026-03-22 13:33:54.883 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13300 条）
+2026-03-22 13:33:55.371 | INFO     | __main__:main:319 - 进度：13700/26082 (52.5%) | 速度：16.6 个/秒 | 预计剩余：12.5 分钟
+2026-03-22 13:33:56.238 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13370 条）
+2026-03-22 13:33:56.479 | INFO     | __main__:main:319 - 进度：13750/26082 (52.7%) | 速度：16.6 个/秒 | 预计剩余：12.4 分钟
+2026-03-22 13:33:57.089 | INFO     | __main__:main:319 - 进度：13800/26082 (52.9%) | 速度：16.6 个/秒 | 预计剩余：12.3 分钟
+2026-03-22 13:33:57.294 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13440 条）
+2026-03-22 13:33:58.307 | INFO     | __main__:main:319 - 进度：13850/26082 (53.1%) | 速度：16.7 个/秒 | 预计剩余：12.2 分钟
+2026-03-22 13:33:59.160 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13510 条）
+2026-03-22 13:33:59.316 | INFO     | __main__:main:319 - 进度：13900/26082 (53.3%) | 速度：16.7 个/秒 | 预计剩余：12.1 分钟
+2026-03-22 13:33:59.522 | INFO     | __main__:main:319 - 进度：13950/26082 (53.5%) | 速度：16.8 个/秒 | 预计剩余：12.1 分钟
+2026-03-22 13:33:59.571 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13580 条）
+2026-03-22 13:33:59.991 | INFO     | __main__:main:319 - 进度：14000/26082 (53.7%) | 速度：16.8 个/秒 | 预计剩余：12.0 分钟
+2026-03-22 13:34:00.393 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13650 条）
+2026-03-22 13:34:01.719 | INFO     | __main__:main:319 - 进度：14050/26082 (53.9%) | 速度：16.8 个/秒 | 预计剩余：11.9 分钟
+2026-03-22 13:34:04.983 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13720 条）
+2026-03-22 13:34:05.082 | INFO     | __main__:main:319 - 进度：14100/26082 (54.1%) | 速度：16.8 个/秒 | 预计剩余：11.9 分钟
+2026-03-22 13:34:05.222 | INFO     | __main__:main:319 - 进度：14150/26082 (54.3%) | 速度：16.9 个/秒 | 预计剩余：11.8 分钟
+2026-03-22 13:34:05.283 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13790 条）
+2026-03-22 13:34:05.369 | INFO     | __main__:main:319 - 进度：14200/26082 (54.4%) | 速度：17.0 个/秒 | 预计剩余：11.7 分钟
+2026-03-22 13:34:06.185 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13860 条）
+2026-03-22 13:34:06.230 | INFO     | __main__:main:319 - 进度：14250/26082 (54.6%) | 速度：17.0 个/秒 | 预计剩余：11.6 分钟
+2026-03-22 13:34:06.725 | INFO     | __main__:main:319 - 进度：14300/26082 (54.8%) | 速度：17.0 个/秒 | 预计剩余：11.5 分钟
+2026-03-22 13:34:06.768 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（13930 条）
+2026-03-22 13:34:07.458 | INFO     | __main__:main:319 - 进度：14350/26082 (55.0%) | 速度：17.1 个/秒 | 预计剩余：11.4 分钟
+2026-03-22 13:34:08.780 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14000 条）
+2026-03-22 13:34:09.524 | INFO     | __main__:main:319 - 进度：14400/26082 (55.2%) | 速度：17.1 个/秒 | 预计剩余：11.4 分钟
+2026-03-22 13:34:16.466 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14070 条）
+2026-03-22 13:34:16.611 | INFO     | __main__:main:319 - 进度：14450/26082 (55.4%) | 速度：17.0 个/秒 | 预计剩余：11.4 分钟
+2026-03-22 13:34:17.044 | INFO     | __main__:main:319 - 进度：14500/26082 (55.6%) | 速度：17.1 个/秒 | 预计剩余：11.3 分钟
+2026-03-22 13:34:17.938 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14140 条）
+2026-03-22 13:34:18.979 | INFO     | __main__:main:319 - 进度：14550/26082 (55.8%) | 速度：17.1 个/秒 | 预计剩余：11.2 分钟
+2026-03-22 13:34:19.447 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14210 条）
+2026-03-22 13:34:19.905 | INFO     | __main__:main:319 - 进度：14600/26082 (56.0%) | 速度：17.1 个/秒 | 预计剩余：11.2 分钟
+2026-03-22 13:34:20.311 | INFO     | __main__:main:319 - 进度：14650/26082 (56.2%) | 速度：17.2 个/秒 | 预计剩余：11.1 分钟
+2026-03-22 13:34:20.364 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14280 条）
+2026-03-22 13:34:21.661 | INFO     | __main__:main:319 - 进度：14700/26082 (56.4%) | 速度：17.2 个/秒 | 预计剩余：11.0 分钟
+2026-03-22 13:34:22.058 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14350 条）
+2026-03-22 13:34:22.111 | INFO     | __main__:main:319 - 进度：14750/26082 (56.6%) | 速度：17.3 个/秒 | 预计剩余：10.9 分钟
+2026-03-22 13:34:22.664 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14420 条）
+2026-03-22 13:34:22.681 | INFO     | __main__:main:319 - 进度：14800/26082 (56.7%) | 速度：17.3 个/秒 | 预计剩余：10.9 分钟
+2026-03-22 13:34:25.134 | INFO     | __main__:main:319 - 进度：14850/26082 (56.9%) | 速度：17.3 个/秒 | 预计剩余：10.8 分钟
+2026-03-22 13:34:26.164 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14490 条）
+2026-03-22 13:34:26.333 | INFO     | __main__:main:319 - 进度：14900/26082 (57.1%) | 速度：17.4 个/秒 | 预计剩余：10.7 分钟
+2026-03-22 13:34:26.712 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14560 条）
+2026-03-22 13:34:26.712 | INFO     | __main__:main:319 - 进度：14950/26082 (57.3%) | 速度：17.4 个/秒 | 预计剩余：10.7 分钟
+2026-03-22 13:34:27.290 | INFO     | __main__:main:319 - 进度：15000/26082 (57.5%) | 速度：17.5 个/秒 | 预计剩余：10.6 分钟
+2026-03-22 13:34:27.677 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14630 条）
+2026-03-22 13:34:27.677 | INFO     | __main__:main:319 - 进度：15050/26082 (57.7%) | 速度：17.5 个/秒 | 预计剩余：10.5 分钟
+2026-03-22 13:34:28.929 | INFO     | __main__:main:319 - 进度：15100/26082 (57.9%) | 速度：17.5 个/秒 | 预计剩余：10.4 分钟
+2026-03-22 13:34:31.715 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14700 条）
+2026-03-22 13:34:31.852 | INFO     | __main__:main:319 - 进度：15150/26082 (58.1%) | 速度：17.5 个/秒 | 预计剩余：10.4 分钟
+2026-03-22 13:34:32.967 | INFO     | __main__:main:319 - 进度：15200/26082 (58.3%) | 速度：17.6 个/秒 | 预计剩余：10.3 分钟
+2026-03-22 13:34:33.033 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14770 条）
+2026-03-22 13:34:33.129 | INFO     | __main__:main:319 - 进度：15250/26082 (58.5%) | 速度：17.6 个/秒 | 预计剩余：10.2 分钟
+2026-03-22 13:34:33.276 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14840 条）
+2026-03-22 13:34:33.408 | INFO     | __main__:main:319 - 进度：15300/26082 (58.7%) | 速度：17.7 个/秒 | 预计剩余：10.2 分钟
+2026-03-22 13:34:34.098 | INFO     | __main__:main:319 - 进度：15350/26082 (58.9%) | 速度：17.7 个/秒 | 预计剩余：10.1 分钟
+2026-03-22 13:34:34.529 | INFO     | __main__:main:319 - 进度：15400/26082 (59.0%) | 速度：17.8 个/秒 | 预计剩余：10.0 分钟
+2026-03-22 13:34:35.070 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14910 条）
+2026-03-22 13:34:36.591 | INFO     | __main__:main:319 - 进度：15450/26082 (59.2%) | 速度：17.8 个/秒 | 预计剩余：10.0 分钟
+2026-03-22 13:34:40.275 | INFO     | __main__:main:319 - 进度：15500/26082 (59.4%) | 速度：17.8 个/秒 | 预计剩余：9.9 分钟
+2026-03-22 13:34:41.054 | INFO     | __main__:main:319 - 进度：15550/26082 (59.6%) | 速度：17.8 个/秒 | 预计剩余：9.9 分钟
+2026-03-22 13:34:41.166 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（14980 条）
+2026-03-22 13:34:42.307 | INFO     | __main__:main:319 - 进度：15600/26082 (59.8%) | 速度：17.8 个/秒 | 预计剩余：9.8 分钟
+2026-03-22 13:34:44.576 | INFO     | __main__:main:319 - 进度：15650/26082 (60.0%) | 速度：17.9 个/秒 | 预计剩余：9.7 分钟
+2026-03-22 13:34:46.049 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15050 条）
+2026-03-22 13:34:46.398 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15050 条）
+2026-03-22 13:34:46.398 | INFO     | __main__:main:319 - 进度：15700/26082 (60.2%) | 速度：17.9 个/秒 | 预计剩余：9.7 分钟
+2026-03-22 13:34:56.602 | INFO     | __main__:main:319 - 进度：15750/26082 (60.4%) | 速度：17.7 个/秒 | 预计剩余：9.7 分钟
+2026-03-22 13:35:00.516 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15120 条）
+2026-03-22 13:35:00.516 | INFO     | __main__:main:319 - 进度：15800/26082 (60.6%) | 速度：17.7 个/秒 | 预计剩余：9.7 分钟
+2026-03-22 13:35:02.018 | INFO     | __main__:main:319 - 进度：15850/26082 (60.8%) | 速度：17.7 个/秒 | 预计剩余：9.6 分钟
+2026-03-22 13:35:02.081 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15190 条）
+2026-03-22 13:35:02.281 | INFO     | __main__:main:319 - 进度：15900/26082 (61.0%) | 速度：17.8 个/秒 | 预计剩余：9.5 分钟
+2026-03-22 13:35:02.791 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15260 条）
+2026-03-22 13:35:03.495 | INFO     | __main__:main:319 - 进度：15950/26082 (61.2%) | 速度：17.8 个/秒 | 预计剩余：9.5 分钟
+2026-03-22 13:35:05.134 | INFO     | __main__:main:319 - 进度：16000/26082 (61.3%) | 速度：17.8 个/秒 | 预计剩余：9.4 分钟
+2026-03-22 13:35:05.180 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15330 条）
+2026-03-22 13:35:05.551 | INFO     | __main__:main:319 - 进度：16050/26082 (61.5%) | 速度：17.9 个/秒 | 预计剩余：9.4 分钟
+2026-03-22 13:35:06.341 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15400 条）
+2026-03-22 13:35:06.708 | INFO     | __main__:main:319 - 进度：16100/26082 (61.7%) | 速度：17.9 个/秒 | 预计剩余：9.3 分钟
+2026-03-22 13:35:07.224 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15470 条）
+2026-03-22 13:35:07.224 | INFO     | __main__:main:319 - 进度：16150/26082 (61.9%) | 速度：18.0 个/秒 | 预计剩余：9.2 分钟
+2026-03-22 13:35:07.498 | INFO     | __main__:main:319 - 进度：16200/26082 (62.1%) | 速度：18.0 个/秒 | 预计剩余：9.1 分钟
+2026-03-22 13:35:09.076 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15540 条）
+2026-03-22 13:35:10.691 | INFO     | __main__:main:319 - 进度：16250/26082 (62.3%) | 速度：18.0 个/秒 | 预计剩余：9.1 分钟
+2026-03-22 13:35:13.290 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15610 条）
+2026-03-22 13:35:13.329 | INFO     | __main__:main:319 - 进度：16300/26082 (62.5%) | 速度：18.0 个/秒 | 预计剩余：9.1 分钟
+2026-03-22 13:35:13.822 | INFO     | __main__:main:319 - 进度：16350/26082 (62.7%) | 速度：18.0 个/秒 | 预计剩余：9.0 分钟
+2026-03-22 13:35:13.868 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15680 条）
+2026-03-22 13:35:15.240 | INFO     | __main__:main:319 - 进度：16400/26082 (62.9%) | 速度：18.1 个/秒 | 预计剩余：8.9 分钟
+2026-03-22 13:35:15.588 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15750 条）
+2026-03-22 13:35:15.643 | INFO     | __main__:main:319 - 进度：16450/26082 (63.1%) | 速度：18.1 个/秒 | 预计剩余：8.9 分钟
+2026-03-22 13:35:16.612 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15820 条）
+2026-03-22 13:35:16.613 | INFO     | __main__:main:319 - 进度：16500/26082 (63.3%) | 速度：18.2 个/秒 | 预计剩余：8.8 分钟
+2026-03-22 13:35:19.644 | INFO     | __main__:main:319 - 进度：16550/26082 (63.5%) | 速度：18.2 个/秒 | 预计剩余：8.8 分钟
+2026-03-22 13:35:19.946 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15890 条）
+2026-03-22 13:35:20.156 | INFO     | __main__:main:319 - 进度：16600/26082 (63.6%) | 速度：18.2 个/秒 | 预计剩余：8.7 分钟
+2026-03-22 13:35:20.477 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（15960 条）
+2026-03-22 13:35:20.670 | INFO     | __main__:main:319 - 进度：16650/26082 (63.8%) | 速度：18.2 个/秒 | 预计剩余：8.6 分钟
+2026-03-22 13:35:21.147 | INFO     | __main__:main:319 - 进度：16700/26082 (64.0%) | 速度：18.3 个/秒 | 预计剩余：8.6 分钟
+2026-03-22 13:35:21.192 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16030 条）
+2026-03-22 13:35:21.634 | INFO     | __main__:main:319 - 进度：16750/26082 (64.2%) | 速度：18.3 个/秒 | 预计剩余：8.5 分钟
+2026-03-22 13:35:22.004 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16100 条）
+2026-03-22 13:35:22.317 | INFO     | __main__:main:319 - 进度：16800/26082 (64.4%) | 速度：18.4 个/秒 | 预计剩余：8.4 分钟
+2026-03-22 13:35:22.490 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16170 条）
+2026-03-22 13:35:22.490 | INFO     | __main__:main:319 - 进度：16850/26082 (64.6%) | 速度：18.4 个/秒 | 预计剩余：8.4 分钟
+2026-03-22 13:35:23.034 | INFO     | __main__:main:319 - 进度：16900/26082 (64.8%) | 速度：18.5 个/秒 | 预计剩余：8.3 分钟
+2026-03-22 13:35:23.333 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16240 条）
+2026-03-22 13:35:23.456 | INFO     | __main__:main:319 - 进度：16950/26082 (65.0%) | 速度：18.5 个/秒 | 预计剩余：8.2 分钟
+2026-03-22 13:35:24.076 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16310 条）
+2026-03-22 13:35:24.116 | INFO     | __main__:main:319 - 进度：17000/26082 (65.2%) | 速度：18.6 个/秒 | 预计剩余：8.2 分钟
+2026-03-22 13:35:30.194 | INFO     | __main__:main:319 - 进度：17050/26082 (65.4%) | 速度：18.5 个/秒 | 预计剩余：8.1 分钟
+2026-03-22 13:35:30.319 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16380 条）
+2026-03-22 13:35:34.605 | INFO     | __main__:main:319 - 进度：17100/26082 (65.6%) | 速度：18.5 个/秒 | 预计剩余：8.1 分钟
+2026-03-22 13:35:36.434 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16450 条）
+2026-03-22 13:35:42.602 | INFO     | __main__:main:319 - 进度：17150/26082 (65.8%) | 速度：18.3 个/秒 | 预计剩余：8.1 分钟
+2026-03-22 13:35:49.451 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16520 条）
+2026-03-22 13:35:49.451 | INFO     | __main__:main:319 - 进度：17200/26082 (65.9%) | 速度：18.3 个/秒 | 预计剩余：8.1 分钟
+2026-03-22 13:35:58.145 | INFO     | __main__:main:319 - 进度：17250/26082 (66.1%) | 速度：18.2 个/秒 | 预计剩余：8.1 分钟
+2026-03-22 13:36:01.506 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16590 条）
+2026-03-22 13:36:03.967 | INFO     | __main__:main:319 - 进度：17300/26082 (66.3%) | 速度：18.1 个/秒 | 预计剩余：8.1 分钟
+2026-03-22 13:36:05.171 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16660 条）
+2026-03-22 13:36:05.690 | INFO     | __main__:main:319 - 进度：17350/26082 (66.5%) | 速度：18.1 个/秒 | 预计剩余：8.0 分钟
+2026-03-22 13:36:06.528 | INFO     | __main__:main:319 - 进度：17400/26082 (66.7%) | 速度：18.2 个/秒 | 预计剩余：8.0 分钟
+2026-03-22 13:36:06.753 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16730 条）
+2026-03-22 13:36:06.883 | INFO     | __main__:main:319 - 进度：17450/26082 (66.9%) | 速度：18.2 个/秒 | 预计剩余：7.9 分钟
+2026-03-22 13:36:09.175 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16800 条）
+2026-03-22 13:36:09.461 | INFO     | __main__:main:319 - 进度：17500/26082 (67.1%) | 速度：18.2 个/秒 | 预计剩余：7.9 分钟
+2026-03-22 13:36:09.640 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16870 条）
+2026-03-22 13:36:09.641 | INFO     | __main__:main:319 - 进度：17550/26082 (67.3%) | 速度：18.2 个/秒 | 预计剩余：7.8 分钟
+2026-03-22 13:36:10.709 | INFO     | __main__:main:319 - 进度：17600/26082 (67.5%) | 速度：18.3 个/秒 | 预计剩余：7.7 分钟
+2026-03-22 13:36:10.783 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（16940 条）
+2026-03-22 13:36:11.140 | INFO     | __main__:main:319 - 进度：17650/26082 (67.7%) | 速度：18.3 个/秒 | 预计剩余：7.7 分钟
+2026-03-22 13:36:11.291 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17010 条）
+2026-03-22 13:36:11.324 | INFO     | __main__:main:319 - 进度：17700/26082 (67.9%) | 速度：18.4 个/秒 | 预计剩余：7.6 分钟
+2026-03-22 13:36:12.061 | INFO     | __main__:main:319 - 进度：17750/26082 (68.1%) | 速度：18.4 个/秒 | 预计剩余：7.5 分钟
+2026-03-22 13:36:12.109 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17080 条）
+2026-03-22 13:36:12.554 | INFO     | __main__:main:319 - 进度：17800/26082 (68.2%) | 速度：18.5 个/秒 | 预计剩余：7.5 分钟
+2026-03-22 13:36:12.942 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17150 条）
+2026-03-22 13:36:13.871 | INFO     | __main__:main:319 - 进度：17850/26082 (68.4%) | 速度：18.5 个/秒 | 预计剩余：7.4 分钟
+2026-03-22 13:36:15.831 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17220 条）
+2026-03-22 13:36:15.831 | INFO     | __main__:main:319 - 进度：17900/26082 (68.6%) | 速度：18.5 个/秒 | 预计剩余：7.4 分钟
+2026-03-22 13:36:16.742 | INFO     | __main__:main:319 - 进度：17950/26082 (68.8%) | 速度：18.5 个/秒 | 预计剩余：7.3 分钟
+2026-03-22 13:36:16.816 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17290 条）
+2026-03-22 13:36:17.203 | INFO     | __main__:main:319 - 进度：18000/26082 (69.0%) | 速度：18.6 个/秒 | 预计剩余：7.3 分钟
+2026-03-22 13:36:17.787 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17360 条）
+2026-03-22 13:36:18.148 | INFO     | __main__:main:319 - 进度：18050/26082 (69.2%) | 速度：18.6 个/秒 | 预计剩余：7.2 分钟
+2026-03-22 13:36:18.487 | INFO     | __main__:main:319 - 进度：18100/26082 (69.4%) | 速度：18.6 个/秒 | 预计剩余：7.1 分钟
+2026-03-22 13:36:18.532 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17430 条）
+2026-03-22 13:36:19.342 | INFO     | __main__:main:319 - 进度：18150/26082 (69.6%) | 速度：18.7 个/秒 | 预计剩余：7.1 分钟
+2026-03-22 13:36:19.459 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17500 条）
+2026-03-22 13:36:19.520 | INFO     | __main__:main:319 - 进度：18200/26082 (69.8%) | 速度：18.7 个/秒 | 预计剩余：7.0 分钟
+2026-03-22 13:36:20.292 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17570 条）
+2026-03-22 13:36:20.293 | INFO     | __main__:main:319 - 进度：18250/26082 (70.0%) | 速度：18.8 个/秒 | 预计剩余：7.0 分钟
+2026-03-22 13:36:21.484 | INFO     | __main__:main:319 - 进度：18300/26082 (70.2%) | 速度：18.8 个/秒 | 预计剩余：6.9 分钟
+2026-03-22 13:36:22.298 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17640 条）
+2026-03-22 13:36:29.651 | INFO     | __main__:main:319 - 进度：18350/26082 (70.4%) | 速度：18.7 个/秒 | 预计剩余：6.9 分钟
+2026-03-22 13:36:32.591 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17710 条）
+2026-03-22 13:36:32.661 | INFO     | __main__:main:319 - 进度：18400/26082 (70.5%) | 速度：18.7 个/秒 | 预计剩余：6.9 分钟
+2026-03-22 13:36:34.592 | INFO     | __main__:main:319 - 进度：18450/26082 (70.7%) | 速度：18.7 个/秒 | 预计剩余：6.8 分钟
+2026-03-22 13:36:35.190 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17780 条）
+2026-03-22 13:36:36.124 | INFO     | __main__:main:319 - 进度：18500/26082 (70.9%) | 速度：18.7 个/秒 | 预计剩余：6.8 分钟
+2026-03-22 13:36:36.232 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17850 条）
+2026-03-22 13:36:36.292 | INFO     | __main__:main:319 - 进度：18550/26082 (71.1%) | 速度：18.8 个/秒 | 预计剩余：6.7 分钟
+2026-03-22 13:36:37.359 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17920 条）
+2026-03-22 13:36:37.359 | INFO     | __main__:main:319 - 进度：18600/26082 (71.3%) | 速度：18.8 个/秒 | 预计剩余：6.6 分钟
+2026-03-22 13:36:37.753 | INFO     | __main__:main:319 - 进度：18650/26082 (71.5%) | 速度：18.8 个/秒 | 预计剩余：6.6 分钟
+2026-03-22 13:36:38.065 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（17990 条）
+2026-03-22 13:36:39.345 | INFO     | __main__:main:319 - 进度：18700/26082 (71.7%) | 速度：18.9 个/秒 | 预计剩余：6.5 分钟
+2026-03-22 13:36:39.480 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18060 条）
+2026-03-22 13:36:39.947 | INFO     | __main__:main:319 - 进度：18750/26082 (71.9%) | 速度：18.9 个/秒 | 预计剩余：6.5 分钟
+2026-03-22 13:36:40.512 | INFO     | __main__:main:319 - 进度：18800/26082 (72.1%) | 速度：18.9 个/秒 | 预计剩余：6.4 分钟
+2026-03-22 13:36:40.564 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18130 条）
+2026-03-22 13:36:41.137 | INFO     | __main__:main:319 - 进度：18850/26082 (72.3%) | 速度：19.0 个/秒 | 预计剩余：6.4 分钟
+2026-03-22 13:36:42.182 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18200 条）
+2026-03-22 13:36:43.415 | INFO     | __main__:main:319 - 进度：18900/26082 (72.5%) | 速度：19.0 个/秒 | 预计剩余：6.3 分钟
+2026-03-22 13:36:48.488 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18270 条）
+2026-03-22 13:36:48.488 | INFO     | __main__:main:319 - 进度：18950/26082 (72.7%) | 速度：18.9 个/秒 | 预计剩余：6.3 分钟
+2026-03-22 13:36:50.808 | INFO     | __main__:main:319 - 进度：19000/26082 (72.8%) | 速度：18.9 个/秒 | 预计剩余：6.2 分钟
+2026-03-22 13:36:51.119 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18340 条）
+2026-03-22 13:36:51.695 | INFO     | __main__:main:319 - 进度：19050/26082 (73.0%) | 速度：19.0 个/秒 | 预计剩余：6.2 分钟
+2026-03-22 13:36:52.561 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18410 条）
+2026-03-22 13:36:52.884 | INFO     | __main__:main:319 - 进度：19100/26082 (73.2%) | 速度：19.0 个/秒 | 预计剩余：6.1 分钟
+2026-03-22 13:36:53.379 | INFO     | __main__:main:319 - 进度：19150/26082 (73.4%) | 速度：19.0 个/秒 | 预计剩余：6.1 分钟
+2026-03-22 13:36:53.441 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18480 条）
+2026-03-22 13:36:54.429 | INFO     | __main__:main:319 - 进度：19200/26082 (73.6%) | 速度：19.1 个/秒 | 预计剩余：6.0 分钟
+2026-03-22 13:36:54.746 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18550 条）
+2026-03-22 13:36:54.804 | INFO     | __main__:main:319 - 进度：19250/26082 (73.8%) | 速度：19.1 个/秒 | 预计剩余：6.0 分钟
+2026-03-22 13:36:55.080 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18620 条）
+2026-03-22 13:36:55.080 | INFO     | __main__:main:319 - 进度：19300/26082 (74.0%) | 速度：19.2 个/秒 | 预计剩余：5.9 分钟
+2026-03-22 13:37:00.561 | INFO     | __main__:main:319 - 进度：19350/26082 (74.2%) | 速度：19.1 个/秒 | 预计剩余：5.9 分钟
+2026-03-22 13:37:00.644 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18690 条）
+2026-03-22 13:37:01.934 | INFO     | __main__:main:319 - 进度：19400/26082 (74.4%) | 速度：19.1 个/秒 | 预计剩余：5.8 分钟
+2026-03-22 13:37:04.221 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18760 条）
+2026-03-22 13:37:04.458 | INFO     | __main__:main:319 - 进度：19450/26082 (74.6%) | 速度：19.1 个/秒 | 预计剩余：5.8 分钟
+2026-03-22 13:37:05.259 | INFO     | __main__:main:319 - 进度：19500/26082 (74.8%) | 速度：19.2 个/秒 | 预计剩余：5.7 分钟
+2026-03-22 13:37:05.340 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18830 条）
+2026-03-22 13:37:05.768 | INFO     | __main__:main:319 - 进度：19550/26082 (75.0%) | 速度：19.2 个/秒 | 预计剩余：5.7 分钟
+2026-03-22 13:37:05.999 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18900 条）
+2026-03-22 13:37:06.742 | INFO     | __main__:main:319 - 进度：19600/26082 (75.1%) | 速度：19.2 个/秒 | 预计剩余：5.6 分钟
+2026-03-22 13:37:08.866 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（18970 条）
+2026-03-22 13:37:08.866 | INFO     | __main__:main:319 - 进度：19650/26082 (75.3%) | 速度：19.2 个/秒 | 预计剩余：5.6 分钟
+2026-03-22 13:37:09.367 | INFO     | __main__:main:319 - 进度：19700/26082 (75.5%) | 速度：19.3 个/秒 | 预计剩余：5.5 分钟
+2026-03-22 13:37:09.440 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19040 条）
+2026-03-22 13:37:09.633 | INFO     | __main__:main:319 - 进度：19750/26082 (75.7%) | 速度：19.3 个/秒 | 预计剩余：5.5 分钟
+2026-03-22 13:37:14.447 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19110 条）
+2026-03-22 13:37:14.519 | INFO     | __main__:main:319 - 进度：19800/26082 (75.9%) | 速度：19.3 个/秒 | 预计剩余：5.4 分钟
+2026-03-22 13:37:15.494 | INFO     | __main__:main:319 - 进度：19850/26082 (76.1%) | 速度：19.3 个/秒 | 预计剩余：5.4 分钟
+2026-03-22 13:37:15.658 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19180 条）
+2026-03-22 13:37:16.287 | INFO     | __main__:main:319 - 进度：19900/26082 (76.3%) | 速度：19.3 个/秒 | 预计剩余：5.3 分钟
+2026-03-22 13:37:16.502 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19250 条）
+2026-03-22 13:37:17.003 | INFO     | __main__:main:319 - 进度：19950/26082 (76.5%) | 速度：19.4 个/秒 | 预计剩余：5.3 分钟
+2026-03-22 13:37:17.537 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19320 条）
+2026-03-22 13:37:17.538 | INFO     | __main__:main:319 - 进度：20000/26082 (76.7%) | 速度：19.4 个/秒 | 预计剩余：5.2 分钟
+2026-03-22 13:37:18.584 | INFO     | __main__:main:319 - 进度：20050/26082 (76.9%) | 速度：19.5 个/秒 | 预计剩余：5.2 分钟
+2026-03-22 13:37:19.437 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19390 条）
+2026-03-22 13:37:20.320 | INFO     | __main__:main:319 - 进度：20100/26082 (77.1%) | 速度：19.5 个/秒 | 预计剩余：5.1 分钟
+2026-03-22 13:37:21.063 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19460 条）
+2026-03-22 13:37:21.479 | INFO     | __main__:main:319 - 进度：20150/26082 (77.3%) | 速度：19.5 个/秒 | 预计剩余：5.1 分钟
+2026-03-22 13:37:23.625 | INFO     | __main__:main:319 - 进度：20200/26082 (77.4%) | 速度：19.5 个/秒 | 预计剩余：5.0 分钟
+2026-03-22 13:37:23.679 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19530 条）
+2026-03-22 13:37:25.965 | INFO     | __main__:main:319 - 进度：20250/26082 (77.6%) | 速度：19.5 个/秒 | 预计剩余：5.0 分钟
+2026-03-22 13:37:26.247 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19600 条）
+2026-03-22 13:37:32.824 | INFO     | __main__:main:319 - 进度：20300/26082 (77.8%) | 速度：19.4 个/秒 | 预计剩余：5.0 分钟
+2026-03-22 13:37:33.494 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19670 条）
+2026-03-22 13:37:33.494 | INFO     | __main__:main:319 - 进度：20350/26082 (78.0%) | 速度：19.5 个/秒 | 预计剩余：4.9 分钟
+2026-03-22 13:37:34.395 | INFO     | __main__:main:319 - 进度：20400/26082 (78.2%) | 速度：19.5 个/秒 | 预计剩余：4.9 分钟
+2026-03-22 13:37:34.473 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19740 条）
+2026-03-22 13:37:35.043 | INFO     | __main__:main:319 - 进度：20450/26082 (78.4%) | 速度：19.5 个/秒 | 预计剩余：4.8 分钟
+2026-03-22 13:37:36.360 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19810 条）
+2026-03-22 13:37:37.631 | INFO     | __main__:main:319 - 进度：20500/26082 (78.6%) | 速度：19.5 个/秒 | 预计剩余：4.8 分钟
+2026-03-22 13:37:39.644 | INFO     | __main__:main:319 - 进度：20550/26082 (78.8%) | 速度：19.5 个/秒 | 预计剩余：4.7 分钟
+2026-03-22 13:37:39.954 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19880 条）
+2026-03-22 13:37:40.407 | INFO     | __main__:main:319 - 进度：20600/26082 (79.0%) | 速度：19.6 个/秒 | 预计剩余：4.7 分钟
+2026-03-22 13:37:41.012 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（19950 条）
+2026-03-22 13:37:41.384 | INFO     | __main__:main:319 - 进度：20650/26082 (79.2%) | 速度：19.6 个/秒 | 预计剩余：4.6 分钟
+2026-03-22 13:37:43.884 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20020 条）
+2026-03-22 13:37:43.884 | INFO     | __main__:main:319 - 进度：20700/26082 (79.4%) | 速度：19.6 个/秒 | 预计剩余：4.6 分钟
+2026-03-22 13:37:44.237 | INFO     | __main__:main:319 - 进度：20750/26082 (79.6%) | 速度：19.6 个/秒 | 预计剩余：4.5 分钟
+2026-03-22 13:37:44.312 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20090 条）
+2026-03-22 13:37:44.884 | INFO     | __main__:main:319 - 进度：20800/26082 (79.7%) | 速度：19.7 个/秒 | 预计剩余：4.5 分钟
+2026-03-22 13:37:46.055 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20160 条）
+2026-03-22 13:37:46.096 | INFO     | __main__:main:319 - 进度：20850/26082 (79.9%) | 速度：19.7 个/秒 | 预计剩余：4.4 分钟
+2026-03-22 13:37:47.796 | INFO     | __main__:main:319 - 进度：20900/26082 (80.1%) | 速度：19.7 个/秒 | 预计剩余：4.4 分钟
+2026-03-22 13:37:48.469 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20230 条）
+2026-03-22 13:37:52.751 | INFO     | __main__:main:319 - 进度：20950/26082 (80.3%) | 速度：19.7 个/秒 | 预计剩余：4.3 分钟
+2026-03-22 13:37:55.335 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20300 条）
+2026-03-22 13:37:59.030 | INFO     | __main__:main:319 - 进度：21000/26082 (80.5%) | 速度：19.6 个/秒 | 预计剩余：4.3 分钟
+2026-03-22 13:38:04.192 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20370 条）
+2026-03-22 13:38:04.193 | INFO     | __main__:main:319 - 进度：21050/26082 (80.7%) | 速度：19.6 个/秒 | 预计剩余：4.3 分钟
+2026-03-22 13:38:04.370 | INFO     | __main__:main:319 - 进度：21100/26082 (80.9%) | 速度：19.6 个/秒 | 预计剩余：4.2 分钟
+2026-03-22 13:38:04.449 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20440 条）
+2026-03-22 13:38:04.955 | INFO     | __main__:main:319 - 进度：21150/26082 (81.1%) | 速度：19.6 个/秒 | 预计剩余：4.2 分钟
+2026-03-22 13:38:12.397 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20510 条）
+2026-03-22 13:38:14.937 | INFO     | __main__:main:319 - 进度：21200/26082 (81.3%) | 速度：19.5 个/秒 | 预计剩余：4.2 分钟
+2026-03-22 13:38:17.667 | INFO     | __main__:main:319 - 进度：21250/26082 (81.5%) | 速度：19.5 个/秒 | 预计剩余：4.1 分钟
+2026-03-22 13:38:18.010 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20580 条）
+2026-03-22 13:38:26.297 | INFO     | __main__:main:319 - 进度：21300/26082 (81.7%) | 速度：19.4 个/秒 | 预计剩余：4.1 分钟
+2026-03-22 13:38:32.003 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20650 条）
+2026-03-22 13:38:34.201 | INFO     | __main__:main:319 - 进度：21350/26082 (81.9%) | 速度：19.3 个/秒 | 预计剩余：4.1 分钟
+2026-03-22 13:38:35.696 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20720 条）
+2026-03-22 13:38:35.696 | INFO     | __main__:main:319 - 进度：21400/26082 (82.0%) | 速度：19.3 个/秒 | 预计剩余：4.0 分钟
+2026-03-22 13:38:36.434 | INFO     | __main__:main:319 - 进度：21450/26082 (82.2%) | 速度：19.3 个/秒 | 预计剩余：4.0 分钟
+2026-03-22 13:38:37.393 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20790 条）
+2026-03-22 13:38:37.863 | INFO     | __main__:main:319 - 进度：21500/26082 (82.4%) | 速度：19.4 个/秒 | 预计剩余：3.9 分钟
+2026-03-22 13:38:39.557 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20860 条）
+2026-03-22 13:38:39.598 | INFO     | __main__:main:319 - 进度：21550/26082 (82.6%) | 速度：19.4 个/秒 | 预计剩余：3.9 分钟
+2026-03-22 13:38:41.418 | INFO     | __main__:main:319 - 进度：21600/26082 (82.8%) | 速度：19.4 个/秒 | 预计剩余：3.9 分钟
+2026-03-22 13:38:41.478 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（20930 条）
+2026-03-22 13:38:45.110 | INFO     | __main__:main:319 - 进度：21650/26082 (83.0%) | 速度：19.4 个/秒 | 预计剩余：3.8 分钟
+2026-03-22 13:38:46.544 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21000 条）
+2026-03-22 13:38:47.182 | INFO     | __main__:main:319 - 进度：21700/26082 (83.2%) | 速度：19.4 个/秒 | 预计剩余：3.8 分钟
+2026-03-22 13:38:47.718 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21070 条）
+2026-03-22 13:38:47.718 | INFO     | __main__:main:319 - 进度：21750/26082 (83.4%) | 速度：19.4 个/秒 | 预计剩余：3.7 分钟
+2026-03-22 13:38:48.849 | INFO     | __main__:main:319 - 进度：21800/26082 (83.6%) | 速度：19.4 个/秒 | 预计剩余：3.7 分钟
+2026-03-22 13:38:49.162 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21140 条）
+2026-03-22 13:38:49.551 | INFO     | __main__:main:319 - 进度：21850/26082 (83.8%) | 速度：19.5 个/秒 | 预计剩余：3.6 分钟
+2026-03-22 13:38:49.695 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21210 条）
+2026-03-22 13:38:50.306 | INFO     | __main__:main:319 - 进度：21900/26082 (84.0%) | 速度：19.5 个/秒 | 预计剩余：3.6 分钟
+2026-03-22 13:38:50.716 | INFO     | __main__:main:319 - 进度：21950/26082 (84.2%) | 速度：19.5 个/秒 | 预计剩余：3.5 分钟
+2026-03-22 13:38:50.869 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21280 条）
+2026-03-22 13:38:51.033 | INFO     | __main__:main:319 - 进度：22000/26082 (84.3%) | 速度：19.6 个/秒 | 预计剩余：3.5 分钟
+2026-03-22 13:38:51.389 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21350 条）
+2026-03-22 13:38:52.120 | INFO     | __main__:main:319 - 进度：22050/26082 (84.5%) | 速度：19.6 个/秒 | 预计剩余：3.4 分钟
+2026-03-22 13:38:52.754 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21420 条）
+2026-03-22 13:38:52.754 | INFO     | __main__:main:319 - 进度：22100/26082 (84.7%) | 速度：19.6 个/秒 | 预计剩余：3.4 分钟
+2026-03-22 13:38:56.909 | INFO     | __main__:main:319 - 进度：22150/26082 (84.9%) | 速度：19.6 个/秒 | 预计剩余：3.3 分钟
+2026-03-22 13:38:59.037 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21490 条）
+2026-03-22 13:38:59.816 | INFO     | __main__:main:319 - 进度：22200/26082 (85.1%) | 速度：19.6 个/秒 | 预计剩余：3.3 分钟
+2026-03-22 13:39:00.023 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21560 条）
+2026-03-22 13:39:00.280 | INFO     | __main__:main:319 - 进度：22250/26082 (85.3%) | 速度：19.6 个/秒 | 预计剩余：3.3 分钟
+2026-03-22 13:39:01.306 | INFO     | __main__:main:319 - 进度：22300/26082 (85.5%) | 速度：19.7 个/秒 | 预计剩余：3.2 分钟
+2026-03-22 13:39:01.442 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21630 条）
+2026-03-22 13:39:01.665 | INFO     | __main__:main:319 - 进度：22350/26082 (85.7%) | 速度：19.7 个/秒 | 预计剩余：3.2 分钟
+2026-03-22 13:39:01.929 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21700 条）
+2026-03-22 13:39:02.010 | INFO     | __main__:main:319 - 进度：22400/26082 (85.9%) | 速度：19.8 个/秒 | 预计剩余：3.1 分钟
+2026-03-22 13:39:02.225 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21770 条）
+2026-03-22 13:39:02.225 | INFO     | __main__:main:319 - 进度：22450/26082 (86.1%) | 速度：19.8 个/秒 | 预计剩余：3.1 分钟
+2026-03-22 13:39:02.753 | INFO     | __main__:main:319 - 进度：22500/26082 (86.3%) | 速度：19.8 个/秒 | 预计剩余：3.0 分钟
+2026-03-22 13:39:02.915 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21840 条）
+2026-03-22 13:39:07.969 | INFO     | __main__:main:319 - 进度：22550/26082 (86.5%) | 速度：19.8 个/秒 | 预计剩余：3.0 分钟
+2026-03-22 13:39:09.216 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21910 条）
+2026-03-22 13:39:10.252 | INFO     | __main__:main:319 - 进度：22600/26082 (86.6%) | 速度：19.8 个/秒 | 预计剩余：2.9 分钟
+2026-03-22 13:39:11.129 | INFO     | __main__:main:319 - 进度：22650/26082 (86.8%) | 速度：19.8 个/秒 | 预计剩余：2.9 分钟
+2026-03-22 13:39:11.182 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（21980 条）
+2026-03-22 13:39:12.415 | INFO     | __main__:main:319 - 进度：22700/26082 (87.0%) | 速度：19.8 个/秒 | 预计剩余：2.8 分钟
+2026-03-22 13:39:12.546 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22050 条）
+2026-03-22 13:39:12.610 | INFO     | __main__:main:319 - 进度：22750/26082 (87.2%) | 速度：19.9 个/秒 | 预计剩余：2.8 分钟
+2026-03-22 13:39:13.126 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22120 条）
+2026-03-22 13:39:13.126 | INFO     | __main__:main:319 - 进度：22800/26082 (87.4%) | 速度：19.9 个/秒 | 预计剩余：2.7 分钟
+2026-03-22 13:39:14.474 | INFO     | __main__:main:319 - 进度：22850/26082 (87.6%) | 速度：19.9 个/秒 | 预计剩余：2.7 分钟
+2026-03-22 13:39:14.551 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22190 条）
+2026-03-22 13:39:14.684 | INFO     | __main__:main:319 - 进度：22900/26082 (87.8%) | 速度：20.0 个/秒 | 预计剩余：2.7 分钟
+2026-03-22 13:39:14.837 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22260 条）
+2026-03-22 13:39:15.196 | INFO     | __main__:main:319 - 进度：22950/26082 (88.0%) | 速度：20.0 个/秒 | 预计剩余：2.6 分钟
+2026-03-22 13:39:16.292 | INFO     | __main__:main:319 - 进度：23000/26082 (88.2%) | 速度：20.0 个/秒 | 预计剩余：2.6 分钟
+2026-03-22 13:39:16.343 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22330 条）
+2026-03-22 13:39:16.843 | INFO     | __main__:main:319 - 进度：23050/26082 (88.4%) | 速度：20.1 个/秒 | 预计剩余：2.5 分钟
+2026-03-22 13:39:17.678 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22400 条）
+2026-03-22 13:39:18.609 | INFO     | __main__:main:319 - 进度：23100/26082 (88.6%) | 速度：20.1 个/秒 | 预计剩余：2.5 分钟
+2026-03-22 13:39:19.014 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22470 条）
+2026-03-22 13:39:19.014 | INFO     | __main__:main:319 - 进度：23150/26082 (88.8%) | 速度：20.1 个/秒 | 预计剩余：2.4 分钟
+2026-03-22 13:39:20.269 | INFO     | __main__:main:319 - 进度：23200/26082 (89.0%) | 速度：20.1 个/秒 | 预计剩余：2.4 分钟
+2026-03-22 13:39:20.600 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22540 条）
+2026-03-22 13:39:22.521 | INFO     | __main__:main:319 - 进度：23250/26082 (89.1%) | 速度：20.1 个/秒 | 预计剩余：2.3 分钟
+2026-03-22 13:39:23.085 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22610 条）
+2026-03-22 13:39:24.122 | INFO     | __main__:main:319 - 进度：23300/26082 (89.3%) | 速度：20.2 个/秒 | 预计剩余：2.3 分钟
+2026-03-22 13:39:25.501 | INFO     | __main__:main:319 - 进度：23350/26082 (89.5%) | 速度：20.2 个/秒 | 预计剩余：2.3 分钟
+2026-03-22 13:39:25.583 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22680 条）
+2026-03-22 13:39:25.779 | INFO     | __main__:main:319 - 进度：23400/26082 (89.7%) | 速度：20.2 个/秒 | 预计剩余：2.2 分钟
+2026-03-22 13:39:26.098 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22750 条）
+2026-03-22 13:39:26.265 | INFO     | __main__:main:319 - 进度：23450/26082 (89.9%) | 速度：20.2 个/秒 | 预计剩余：2.2 分钟
+2026-03-22 13:39:27.758 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22820 条）
+2026-03-22 13:39:27.758 | INFO     | __main__:main:319 - 进度：23500/26082 (90.1%) | 速度：20.3 个/秒 | 预计剩余：2.1 分钟
+2026-03-22 13:39:29.101 | INFO     | __main__:main:319 - 进度：23550/26082 (90.3%) | 速度：20.3 个/秒 | 预计剩余：2.1 分钟
+2026-03-22 13:39:29.436 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22890 条）
+2026-03-22 13:39:30.221 | INFO     | __main__:main:319 - 进度：23600/26082 (90.5%) | 速度：20.3 个/秒 | 预计剩余：2.0 分钟
+2026-03-22 13:39:30.379 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（22960 条）
+2026-03-22 13:39:30.418 | INFO     | __main__:main:319 - 进度：23650/26082 (90.7%) | 速度：20.3 个/秒 | 预计剩余：2.0 分钟
+2026-03-22 13:39:30.795 | INFO     | __main__:main:319 - 进度：23700/26082 (90.9%) | 速度：20.4 个/秒 | 预计剩余：1.9 分钟
+2026-03-22 13:39:30.857 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23030 条）
+2026-03-22 13:39:31.293 | INFO     | __main__:main:319 - 进度：23750/26082 (91.1%) | 速度：20.4 个/秒 | 预计剩余：1.9 分钟
+2026-03-22 13:39:32.105 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23100 条）
+2026-03-22 13:39:32.342 | INFO     | __main__:main:319 - 进度：23800/26082 (91.3%) | 速度：20.4 个/秒 | 预计剩余：1.9 分钟
+2026-03-22 13:39:34.502 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23170 条）
+2026-03-22 13:39:34.502 | INFO     | __main__:main:319 - 进度：23850/26082 (91.4%) | 速度：20.4 个/秒 | 预计剩余：1.8 分钟
+2026-03-22 13:39:36.104 | INFO     | __main__:main:319 - 进度：23900/26082 (91.6%) | 速度：20.5 个/秒 | 预计剩余：1.8 分钟
+2026-03-22 13:39:36.203 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23240 条）
+2026-03-22 13:39:36.755 | INFO     | __main__:main:319 - 进度：23950/26082 (91.8%) | 速度：20.5 个/秒 | 预计剩余：1.7 分钟
+2026-03-22 13:39:45.212 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23310 条）
+2026-03-22 13:39:45.350 | INFO     | __main__:main:319 - 进度：24000/26082 (92.0%) | 速度：20.4 个/秒 | 预计剩余：1.7 分钟
+2026-03-22 13:39:46.411 | INFO     | __main__:main:319 - 进度：24050/26082 (92.2%) | 速度：20.4 个/秒 | 预计剩余：1.7 分钟
+2026-03-22 13:39:46.485 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23380 条）
+2026-03-22 13:39:46.971 | INFO     | __main__:main:319 - 进度：24100/26082 (92.4%) | 速度：20.4 个/秒 | 预计剩余：1.6 分钟
+2026-03-22 13:39:47.146 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23450 条）
+2026-03-22 13:39:47.696 | INFO     | __main__:main:319 - 进度：24150/26082 (92.6%) | 速度：20.5 个/秒 | 预计剩余：1.6 分钟
+2026-03-22 13:39:49.123 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23520 条）
+2026-03-22 13:39:49.123 | INFO     | __main__:main:319 - 进度：24200/26082 (92.8%) | 速度：20.5 个/秒 | 预计剩余：1.5 分钟
+2026-03-22 13:39:50.318 | INFO     | __main__:main:319 - 进度：24250/26082 (93.0%) | 速度：20.5 个/秒 | 预计剩余：1.5 分钟
+2026-03-22 13:39:50.642 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23590 条）
+2026-03-22 13:39:51.889 | INFO     | __main__:main:319 - 进度：24300/26082 (93.2%) | 速度：20.5 个/秒 | 预计剩余：1.4 分钟
+2026-03-22 13:39:52.516 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23660 条）
+2026-03-22 13:39:52.685 | INFO     | __main__:main:319 - 进度：24350/26082 (93.4%) | 速度：20.6 个/秒 | 预计剩余：1.4 分钟
+2026-03-22 13:39:56.552 | INFO     | __main__:main:319 - 进度：24400/26082 (93.6%) | 速度：20.5 个/秒 | 预计剩余：1.4 分钟
+2026-03-22 13:39:56.930 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23730 条）
+2026-03-22 13:39:57.800 | INFO     | __main__:main:319 - 进度：24450/26082 (93.7%) | 速度：20.5 个/秒 | 预计剩余：1.3 分钟
+2026-03-22 13:39:59.790 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23800 条）
+2026-03-22 13:40:01.183 | INFO     | __main__:main:319 - 进度：24500/26082 (93.9%) | 速度：20.5 个/秒 | 预计剩余：1.3 分钟
+2026-03-22 13:40:03.331 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23870 条）
+2026-03-22 13:40:03.331 | INFO     | __main__:main:319 - 进度：24550/26082 (94.1%) | 速度：20.5 个/秒 | 预计剩余：1.2 分钟
+2026-03-22 13:40:05.458 | INFO     | __main__:main:319 - 进度：24600/26082 (94.3%) | 速度：20.5 个/秒 | 预计剩余：1.2 分钟
+2026-03-22 13:40:05.983 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（23940 条）
+2026-03-22 13:40:07.533 | INFO     | __main__:main:319 - 进度：24650/26082 (94.5%) | 速度：20.5 个/秒 | 预计剩余：1.2 分钟
+2026-03-22 13:40:08.031 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24010 条）
+2026-03-22 13:40:08.423 | INFO     | __main__:main:319 - 进度：24700/26082 (94.7%) | 速度：20.6 个/秒 | 预计剩余：1.1 分钟
+2026-03-22 13:40:13.142 | INFO     | __main__:main:319 - 进度：24750/26082 (94.9%) | 速度：20.5 个/秒 | 预计剩余：1.1 分钟
+2026-03-22 13:40:13.317 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24080 条）
+2026-03-22 13:40:13.968 | INFO     | __main__:main:319 - 进度：24800/26082 (95.1%) | 速度：20.6 个/秒 | 预计剩余：1.0 分钟
+2026-03-22 13:40:14.317 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24150 条）
+2026-03-22 13:40:16.079 | INFO     | __main__:main:319 - 进度：24850/26082 (95.3%) | 速度：20.6 个/秒 | 预计剩余：1.0 分钟
+2026-03-22 13:40:23.312 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24220 条）
+2026-03-22 13:40:23.313 | INFO     | __main__:main:319 - 进度：24900/26082 (95.5%) | 速度：20.5 个/秒 | 预计剩余：1.0 分钟
+2026-03-22 13:40:25.211 | INFO     | __main__:main:319 - 进度：24950/26082 (95.7%) | 速度：20.5 个/秒 | 预计剩余：0.9 分钟
+2026-03-22 13:40:25.326 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24290 条）
+2026-03-22 13:40:25.505 | INFO     | __main__:main:319 - 进度：25000/26082 (95.9%) | 速度：20.5 个/秒 | 预计剩余：0.9 分钟
+2026-03-22 13:40:25.921 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24360 条）
+2026-03-22 13:40:25.967 | INFO     | __main__:main:319 - 进度：25050/26082 (96.0%) | 速度：20.6 个/秒 | 预计剩余：0.8 分钟
+2026-03-22 13:40:26.127 | INFO     | __main__:main:319 - 进度：25100/26082 (96.2%) | 速度：20.6 个/秒 | 预计剩余：0.8 分钟
+2026-03-22 13:40:26.273 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24430 条）
+2026-03-22 13:40:27.550 | INFO     | __main__:main:319 - 进度：25150/26082 (96.4%) | 速度：20.6 个/秒 | 预计剩余：0.8 分钟
+2026-03-22 13:40:28.028 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24500 条）
+2026-03-22 13:40:29.056 | INFO     | __main__:main:319 - 进度：25200/26082 (96.6%) | 速度：20.6 个/秒 | 预计剩余：0.7 分钟
+2026-03-22 13:40:37.902 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24570 条）
+2026-03-22 13:40:37.903 | INFO     | __main__:main:319 - 进度：25250/26082 (96.8%) | 速度：20.5 个/秒 | 预计剩余：0.7 分钟
+2026-03-22 13:40:41.041 | INFO     | __main__:main:319 - 进度：25300/26082 (97.0%) | 速度：20.5 个/秒 | 预计剩余：0.6 分钟
+2026-03-22 13:40:41.369 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24640 条）
+2026-03-22 13:40:42.745 | INFO     | __main__:main:319 - 进度：25350/26082 (97.2%) | 速度：20.5 个/秒 | 预计剩余：0.6 分钟
+2026-03-22 13:40:44.644 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24710 条）
+2026-03-22 13:40:45.360 | INFO     | __main__:main:319 - 进度：25400/26082 (97.4%) | 速度：20.5 个/秒 | 预计剩余：0.6 分钟
+2026-03-22 13:40:47.550 | INFO     | __main__:main:319 - 进度：25450/26082 (97.6%) | 速度：20.5 个/秒 | 预计剩余：0.5 分钟
+2026-03-22 13:40:47.605 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24780 条）
+2026-03-22 13:40:48.492 | INFO     | __main__:main:319 - 进度：25500/26082 (97.8%) | 速度：20.6 个/秒 | 预计剩余：0.5 分钟
+2026-03-22 13:40:48.636 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24850 条）
+2026-03-22 13:40:48.791 | INFO     | __main__:main:319 - 进度：25550/26082 (98.0%) | 速度：20.6 个/秒 | 预计剩余：0.4 分钟
+2026-03-22 13:40:49.237 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24920 条）
+2026-03-22 13:40:49.238 | INFO     | __main__:main:319 - 进度：25600/26082 (98.2%) | 速度：20.6 个/秒 | 预计剩余：0.4 分钟
+2026-03-22 13:40:49.528 | INFO     | __main__:main:319 - 进度：25650/26082 (98.3%) | 速度：20.7 个/秒 | 预计剩余：0.3 分钟
+2026-03-22 13:40:50.074 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（24990 条）
+2026-03-22 13:40:51.091 | INFO     | __main__:main:319 - 进度：25700/26082 (98.5%) | 速度：20.7 个/秒 | 预计剩余：0.3 分钟
+2026-03-22 13:40:51.528 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（25060 条）
+2026-03-22 13:40:51.821 | INFO     | __main__:main:319 - 进度：25750/26082 (98.7%) | 速度：20.7 个/秒 | 预计剩余：0.3 分钟
+2026-03-22 13:40:52.787 | INFO     | __main__:main:319 - 进度：25800/26082 (98.9%) | 速度：20.7 个/秒 | 预计剩余：0.2 分钟
+2026-03-22 13:40:52.846 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（25130 条）
+2026-03-22 13:40:53.596 | INFO     | __main__:main:319 - 进度：25850/26082 (99.1%) | 速度：20.8 个/秒 | 预计剩余：0.2 分钟
+2026-03-22 13:40:55.463 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（25200 条）
+2026-03-22 13:40:55.641 | INFO     | __main__:main:319 - 进度：25900/26082 (99.3%) | 速度：20.8 个/秒 | 预计剩余：0.1 分钟
+2026-03-22 13:40:56.694 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（25270 条）
+2026-03-22 13:40:56.695 | INFO     | __main__:main:319 - 进度：25950/26082 (99.5%) | 速度：20.8 个/秒 | 预计剩余：0.1 分钟
+2026-03-22 13:41:05.926 | INFO     | __main__:main:319 - 进度：26000/26082 (99.7%) | 速度：20.7 个/秒 | 预计剩余：0.1 分钟
+2026-03-22 13:41:06.202 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（25340 条）
+2026-03-22 13:41:07.492 | INFO     | __main__:main:319 - 进度：26050/26082 (99.9%) | 速度：20.7 个/秒 | 预计剩余：0.0 分钟
+2026-03-22 13:41:07.979 | INFO     | __main__:main:380 - baostock 连接已关闭
+2026-03-22 13:41:08.040 | INFO     | __main__:save_results:258 - 结果已保存：/Users/fengwei/quant-trader/batch_results/raw_results.csv（25403 条）
+2026-03-22 13:41:08.040 | INFO     | __main__:main:386 - 回测完成！总计 26082 个任务，耗时 21.0 分钟，错误 0 个
+================================================================================
+沪深主板 7 策略批量回测分析报告 (v4 优化版)
+回测区间：2016-03-20 ~ 2026-03-20
+v4 优化：EMA200环境识别 + 动态仓位管理 + ATR动态止损 + ST/次新/低流动性过滤 + 参数自适应
+初始资金：1,000,000 元  |  手续费：万分之十（双边）
+生成时间：2026-03-22 13:41:08
+总样本量：25403 条回测记录
+================================================================================
+
+涵盖股票数量：3629 只
+
+================================================================================
+一、各策略全局统计
+================================================================================
+
+────────────────────────────────────────────────────────────
+  策略：双均线策略 (dual_ma)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3622 只 (99.8%)
+  平均收益率：    0.01%
+  中位数收益率：  0.0%
+  正收益占比：    0.1%
+  平均夏普比率：  -0.0021
+  平均最大回撤：  0.05%
+  平均胜率：      0.06%
+  平均交易次数：  0.1
+  最高收益率：    30.04%
+  最低收益率：    -18.27%
+
+────────────────────────────────────────────────────────────
+  策略：RSI超买超卖 (rsi)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3623 只 (99.8%)
+  平均收益率：    0.01%
+  中位数收益率：  0.0%
+  正收益占比：    0.1%
+  平均夏普比率：  0.0004
+  平均最大回撤：  0.01%
+  平均胜率：      0.07%
+  平均交易次数：  0.0
+  最高收益率：    13.62%
+  最低收益率：    -2.33%
+
+────────────────────────────────────────────────────────────
+  策略：MACD策略 (macd)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3621 只 (99.8%)
+  平均收益率：    0.0%
+  中位数收益率：  0.0%
+  正收益占比：    0.1%
+  平均夏普比率：  -0.0002
+  平均最大回撤：  0.04%
+  平均胜率：      0.08%
+  平均交易次数：  0.0
+  最高收益率：    23.02%
+  最低收益率：    -20.34%
+
+────────────────────────────────────────────────────────────
+  策略：布林带策略 (bollinger)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3623 只 (99.8%)
+  平均收益率：    0.01%
+  中位数收益率：  0.0%
+  正收益占比：    0.1%
+  平均夏普比率：  -0.0013
+  平均最大回撤：  0.01%
+  平均胜率：      0.06%
+  平均交易次数：  0.0
+  最高收益率：    12.25%
+  最低收益率：    -2.33%
+
+────────────────────────────────────────────────────────────
+  策略：动量策略 (momentum)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3621 只 (99.8%)
+  平均收益率：    -0.09%
+  中位数收益率：  0.0%
+  正收益占比：    0.0%
+  平均夏普比率：  -0.0016
+  平均最大回撤：  0.12%
+  平均胜率：      0.07%
+  平均交易次数：  0.1
+  最高收益率：    9.86%
+  最低收益率：    -78.55%
+
+────────────────────────────────────────────────────────────
+  策略：布林带+RSI组合 (boll_rsi)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3623 只 (99.8%)
+  平均收益率：    0.01%
+  中位数收益率：  0.0%
+  正收益占比：    0.1%
+  平均夏普比率：  0.0011
+  平均最大回撤：  0.01%
+  平均胜率：      0.08%
+  平均交易次数：  0.0
+  最高收益率：    12.2%
+  最低收益率：    -0.44%
+
+────────────────────────────────────────────────────────────
+  策略：ATR海龟策略 (atr_turtle)
+────────────────────────────────────────────────────────────
+  回测股票数：    3629 只
+  零交易股票数：  3621 只 (99.8%)
+  平均收益率：    -0.04%
+  中位数收益率：  0.0%
+  正收益占比：    0.1%
+  平均夏普比率：  -0.0019
+  平均最大回撤：  0.09%
+  平均胜率：      0.06%
+  平均交易次数：  0.0
+  最高收益率：    31.63%
+  最低收益率：    -43.87%
+
+================================================================================
+二、策略横向对比
+================================================================================
+策略                   平均收益      中位数     正收益%      夏普      回撤      胜率     零交易%     平均交易
+─────────────────────────────────────────────────────────────────────────────────────
+双均线策略             0.01%    0.00%     0.1%  -0.002   0.05%    0.1%    99.8%     0.1
+RSI超买超卖           0.01%    0.00%     0.1%   0.000   0.01%    0.1%    99.8%     0.0
+MACD策略            0.00%    0.00%     0.1%  -0.000   0.04%    0.1%    99.8%     0.0
+布林带策略             0.01%    0.00%     0.1%  -0.001   0.01%    0.1%    99.8%     0.0
+动量策略             -0.09%    0.00%     0.0%  -0.002   0.12%    0.1%    99.8%     0.1
+布林带+RSI组合         0.01%    0.00%     0.1%   0.001   0.01%    0.1%    99.8%     0.0
+ATR海龟策略          -0.04%    0.00%     0.1%  -0.002   0.09%    0.1%    99.8%     0.0
+
+================================================================================
+三、各策略 Top 10 / Bottom 10 股票
+================================================================================
+
+--- 双均线策略 (dual_ma) ---
+  📈 Top 10（收益率最高）：
+    000151 上证国有企业红利指数 收益:   30.04% 夏普:  0.724 胜率: 35.7% 交易: 42次
+    000017 新上证综指      收益:   27.20% 夏普:  0.841 胜率: 30.3% 交易: 33次
+    000004 上证工业类指数    收益:   10.67% 夏普:  0.584 胜率: 32.1% 交易: 28次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000010 上证180指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000019 上证公司治理指数   收益:  -18.27% 夏普: -0.975 胜率: 31.2% 交易: 32次
+    000150 上证380红利指数  收益:  -11.89% 夏普: -1.289 胜率: 36.4% 交易: 22次
+    000018 上证180金融股指数 收益:  -10.02% 夏普: -6.961 胜率: 25.0% 交易:  8次
+    000001 上证综合指数     收益:   -6.29% 夏普: -0.444 胜率: 25.0% 交易: 32次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+--- RSI超买超卖 (rsi) ---
+  📈 Top 10（收益率最高）：
+    000151 上证国有企业红利指数 收益:   13.62% 夏普:  0.955 胜率: 33.3% 交易: 15次
+    000017 新上证综指      收益:    8.38% 夏普:  0.595 胜率: 43.8% 交易: 16次
+    000001 上证综合指数     收益:    7.40% 夏普:  0.373 胜率: 39.1% 交易: 23次
+    000019 上证公司治理指数   收益:    2.27% 夏普: -0.016 胜率: 55.0% 交易: 20次
+    000004 上证工业类指数    收益:    1.15% 夏普:  0.094 胜率: 36.4% 交易: 11次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000150 上证380红利指数  收益:   -2.33% 夏普: -0.657 胜率: 50.0% 交易: 10次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000010 上证180指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000011 上证基金指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000012 上证国债指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+--- MACD策略 (macd) ---
+  📈 Top 10（收益率最高）：
+    000016 上证50指数     收益:   23.02% 夏普:  1.535 胜率: 58.3% 交易: 12次
+    000001 上证综合指数     收益:   17.21% 夏普:  1.013 胜率: 34.6% 交易: 26次
+    000002 上证A股指数     收益:    2.77% 夏普:  0.295 胜率: 41.7% 交易: 12次
+    000150 上证380红利指数  收益:    0.24% 夏普: -0.083 胜率: 25.0% 交易:  4次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000151 上证国有企业红利指数 收益:  -20.34% 夏普: -2.150 胜率: 21.1% 交易: 19次
+    000019 上证公司治理指数   收益:  -13.49% 夏普: -1.254 胜率: 16.7% 交易: 24次
+    000004 上证工业类指数    收益:   -0.57% 夏普:  0.086 胜率: 45.0% 交易: 20次
+    000017 新上证综指      收益:   -0.26% 夏普: -0.056 胜率: 35.0% 交易: 20次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+--- 布林带策略 (bollinger) ---
+  📈 Top 10（收益率最高）：
+    000151 上证国有企业红利指数 收益:   12.25% 夏普:  1.796 胜率: 57.1% 交易:  7次
+    000019 上证公司治理指数   收益:    9.05% 夏普:  3.055 胜率: 66.7% 交易:  3次
+    000001 上证综合指数     收益:    2.48% 夏普:  0.466 胜率: 60.0% 交易:  5次
+    000017 新上证综指      收益:    1.27% 夏普:  0.559 胜率: 50.0% 交易:  4次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000150 上证380红利指数  收益:   -2.33% 夏普: -6.139 胜率:  0.0% 交易:  1次
+    000004 上证工业类指数    收益:   -1.38% 夏普: -4.290 胜率:  0.0% 交易:  1次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000010 上证180指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000011 上证基金指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+--- 动量策略 (momentum) ---
+  📈 Top 10（收益率最高）：
+    000001 上证综合指数     收益:    9.86% 夏普:  0.215 胜率: 35.3% 交易: 34次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000010 上证180指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000011 上证基金指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000012 上证国债指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000151 上证国有企业红利指数 收益:  -78.55% 夏普: -1.427 胜率: 32.7% 交易: 52次
+    000017 新上证综指      收益:  -56.42% 夏普: -0.578 胜率: 26.7% 交易: 60次
+    000004 上证工业类指数    收益:  -52.72% 夏普: -0.515 胜率: 32.7% 交易: 52次
+    000016 上证50指数     收益:  -51.01% 夏普: -0.599 胜率: 28.3% 交易: 53次
+    000019 上证公司治理指数   收益:  -44.85% 夏普: -0.965 胜率: 26.2% 交易: 42次
+    000002 上证A股指数     收益:  -32.84% 夏普: -0.921 胜率: 32.4% 交易: 34次
+    000150 上证380红利指数  收益:  -27.40% 夏普: -0.976 胜率: 31.2% 交易: 16次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+--- 布林带+RSI组合 (boll_rsi) ---
+  📈 Top 10（收益率最高）：
+    000151 上证国有企业红利指数 收益:   12.20% 夏普:  0.978 胜率: 35.7% 交易: 14次
+    000017 新上证综指      收益:   11.83% 夏普:  1.247 胜率: 58.3% 交易: 12次
+    000004 上证工业类指数    收益:    9.47% 夏普:  1.679 胜率: 55.6% 交易:  9次
+    000019 上证公司治理指数   收益:    5.58% 夏普:  0.457 胜率: 53.3% 交易: 15次
+    000001 上证综合指数     收益:    2.20% 夏普:  0.070 胜率: 35.3% 交易: 17次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000150 上证380红利指数  收益:   -0.44% 夏普: -0.330 胜率: 50.0% 交易:  6次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000010 上证180指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000011 上证基金指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000012 上证国债指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+--- ATR海龟策略 (atr_turtle) ---
+  📈 Top 10（收益率最高）：
+    000001 上证综合指数     收益:   31.63% 夏普:  0.666 胜率: 40.0% 交易: 25次
+    000017 新上证综指      收益:    2.53% 夏普:  0.277 胜率: 21.4% 交易: 28次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000008 上证综合业类指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000009 上证380      收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000010 上证180指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000011 上证基金指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+  📉 Bottom 10（收益率最低）：
+    000151 上证国有企业红利指数 收益:  -43.87% 夏普: -1.333 胜率: 34.8% 交易: 23次
+    000004 上证工业类指数    收益:  -41.71% 夏普: -1.595 胜率: 25.0% 交易: 24次
+    000019 上证公司治理指数   收益:  -35.69% 夏普: -1.774 胜率: 15.0% 交易: 20次
+    000150 上证380红利指数  收益:  -25.22% 夏普: -2.279 胜率: 30.0% 交易: 10次
+    000002 上证A股指数     收益:  -18.00% 夏普: -0.737 胜率: 40.0% 交易: 20次
+    000016 上证50指数     收益:  -12.95% 夏普: -0.186 胜率: 23.1% 交易: 26次
+    000003 上证B股指数     收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000005 上证商业类指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000006 上证房地产指数    收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+    000007 上证公用事业指数   收益:    0.00% 夏普:  0.000 胜率:  0.0% 交易:  0次
+
+================================================================================
+四、策略诊断与改进建议
+================================================================================
+
+────────────────────────────────────────────────────────────
+  【双均线策略】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  仅 0.1% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.06%，交易质量差
+  ⚠️  平均交易次数仅 0.1，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+────────────────────────────────────────────────────────────
+  【RSI超买超卖】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  仅 0.1% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.07%，交易质量差
+  ⚠️  平均交易次数仅 0.0，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+────────────────────────────────────────────────────────────
+  【MACD策略】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  仅 0.1% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.08%，交易质量差
+  ⚠️  平均交易次数仅 0.0，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+────────────────────────────────────────────────────────────
+  【布林带策略】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  仅 0.1% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.06%，交易质量差
+  ⚠️  平均交易次数仅 0.0，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+────────────────────────────────────────────────────────────
+  【动量策略】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  平均收益率为负 (-0.09%)，策略整体亏损
+  ⚠️  仅 0.0% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.07%，交易质量差
+  ⚠️  平均交易次数仅 0.1，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 胜率仅 0.07%，入场信号质量差，需优化入场条件
+  💡 → 建议检查策略在熊市/震荡市的表现，考虑增加空仓等待机制
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+────────────────────────────────────────────────────────────
+  【布林带+RSI组合】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  仅 0.1% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.08%，交易质量差
+  ⚠️  平均交易次数仅 0.0，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+────────────────────────────────────────────────────────────
+  【ATR海龟策略】诊断
+  ⚠️  零交易率极高 (99.8%)，超过一半股票未产生任何交易
+  ⚠️  平均收益率为负 (-0.04%)，策略整体亏损
+  ⚠️  仅 0.1% 的股票获得正收益，策略普适性差
+  ⚠️  平均胜率 0.06%，交易质量差
+  ⚠️  平均交易次数仅 0.0，样本不足难以评估策略有效性
+  💡 → 过滤条件过严，建议放宽入场条件（如降低 ADX 阈值、放宽趋势过滤、减少确认条件）
+  💡 → 胜率仅 0.06%，入场信号质量差，需优化入场条件
+  💡 → 建议检查策略在熊市/震荡市的表现，考虑增加空仓等待机制
+  💡 → 策略可能只适合特定类型的股票（如趋势股/大盘股），建议加入股票筛选器
+  💡 → 入场信号可能含过多噪音，考虑增加确认条件或优化参数
+  💡 → 策略过于保守，可考虑缩短均线周期或降低阈值
+
+================================================================================
+五、全局改进方向
+================================================================================
+
+  全市场 7 策略平均收益率：-0.01%
+  全市场正收益占比：0.1%
+
+  核心问题分析：
+  📊 2016-2026 年 A 股市场经历了完整牛熊周期（2017蓝筹牛市、2018熊市、2019-2020结构牛、2021顶部、2022-2024下行），覆盖了多种市场环境，能更全面验证策略的普适性。
+
+  🔑 关键改进方向：
+
+  1. 增加市场环境识别模块
+     → 区分牛市/熊市/震荡市，熊市自动空仓或降低仓位
+     → 可用 MA200 方向 + 成交量趋势 + 市场宽度指标综合判断
+
+  2. 引入动态仓位管理
+     → 当前策略固定 95% 仓位，建议改为根据信号强度/市场状态动态调整
+     → 强趋势时满仓，震荡市半仓，弱势时空仓
+
+  3. 优化止损策略
+     → ATR 止损倍数可考虑动态调整（波动率低时收紧，波动率高时放宽）
+     → 增加时间止损（持仓超过 N 天无盈利则出场）
+
+  4. 增加股票筛选器
+     → 只对流动性好、趋势性强的股票运行策略（如排除 ST/次新/低成交股）
+     → 增加板块轮动过滤，只做多强势板块的龙头股
+
+  5. 参数自适应
+     → 当前参数为固定值，不同股票/行业适用不同参数
+     → 可考虑根据股票特性（波动率/市值/行业）动态选择参数组
+
+================================================================================
+六、各策略收益率分布（收益区间占比）
+================================================================================
+  双均线策略         : <-30%=  0.0% | -30~-10%=  0.1% | -10~0%= 99.8% | 0~10%=  0.0% | 10~30%=  0.1% | 30~100%=  0.0% | >100%=  0.0%
+  RSI超买超卖       : <-30%=  0.0% | -30~-10%=  0.0% | -10~0%= 99.9% | 0~10%=  0.1% | 10~30%=  0.0% | 30~100%=  0.0% | >100%=  0.0%
+  MACD策略        : <-30%=  0.0% | -30~-10%=  0.1% | -10~0%= 99.8% | 0~10%=  0.1% | 10~30%=  0.1% | 30~100%=  0.0% | >100%=  0.0%
+  布林带策略         : <-30%=  0.0% | -30~-10%=  0.0% | -10~0%= 99.9% | 0~10%=  0.1% | 10~30%=  0.0% | 30~100%=  0.0% | >100%=  0.0%
+  动量策略          : <-30%=  0.2% | -30~-10%=  0.0% | -10~0%= 99.8% | 0~10%=  0.0% | 10~30%=  0.0% | 30~100%=  0.0% | >100%=  0.0%
+  布林带+RSI组合     : <-30%=  0.0% | -30~-10%=  0.0% | -10~0%= 99.9% | 0~10%=  0.1% | 10~30%=  0.1% | 30~100%=  0.0% | >100%=  0.0%
+  ATR海龟策略       : <-30%=  0.1% | -30~-10%=  0.1% | -10~0%= 99.8% | 0~10%=  0.0% | 10~30%=  0.0% | 30~100%=  0.0% | >100%=  0.0%2026-03-22 13:41:08.083 | INFO     | __main__:generate_report:667 - 报告已生成：/Users/fengwei/quant-trader/batch_results/strategy_summary.txt
+2026-03-22 13:41:08.084 | INFO     | __main__:generate_report:691 - 策略统计已保存：/Users/fengwei/quant-trader/batch_results/strategy_stats.csv
+

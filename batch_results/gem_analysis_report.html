@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>创业板策略回测分析报告 v13</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+         background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+  h1 { color: #f8fafc; font-size: 24px; margin-bottom: 8px; }
+  h2 { color: #94a3b8; font-size: 18px; margin: 24px 0 12px; border-bottom: 1px solid #334155;
+       padding-bottom: 8px; }
+  h3 { color: #cbd5e1; font-size: 16px; margin: 16px 0 8px; }
+  .meta { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+  .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                   gap: 12px; margin: 16px 0; }
+  .card { background: #1e293b; border-radius: 8px; padding: 16px; text-align: center; }
+  .card .label { font-size: 12px; color: #64748b; }
+  .card .value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .card .value.red { color: #ef4444; }
+  .card .value.green { color: #22c55e; }
+  .card .value.yellow { color: #eab308; }
+  .card .value.blue { color: #3b82f6; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th { background: #1e293b; color: #94a3b8; padding: 10px 8px; text-align: center;
+       position: sticky; top: 0; font-weight: 600; }
+  td { padding: 8px; text-align: center; border-bottom: 1px solid #1e293b; }
+  tr:hover { background: #1e293b40; }
+  .red { color: #ef4444; }
+  .green { color: #22c55e; }
+  .yellow { color: #eab308; }
+  .bold { font-weight: 700; }
+
+  .rank-1 { background: #22c55e20; }
+  .rank-2 { background: #3b82f620; }
+  .rank-3 { background: #8b5cf620; }
+  .rank-worst { background: #ef444420; }
+
+  .diag-box { background: #1e293b; border-radius: 8px; padding: 16px; margin: 12px 0;
+               border-left: 4px solid #3b82f6; }
+  .diag-box.warn { border-left-color: #eab308; }
+  .diag-box.danger { border-left-color: #ef4444; }
+  .diag-box.good { border-left-color: #22c55e; }
+
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px;
+         font-weight: 600; }
+  .tag-trend { background: #3b82f630; color: #60a5fa; }
+  .tag-reversal { background: #a855f730; color: #c084fc; }
+
+  .improve-list { list-style: none; padding: 0; }
+  .improve-list li { padding: 10px 16px; margin: 6px 0; background: #1e293b;
+                     border-radius: 6px; border-left: 3px solid #eab308; }
+  .improve-list li strong { color: #eab308; }
+
+  .footer { color: #475569; font-size: 12px; margin-top: 40px; text-align: center;
+             padding-top: 20px; border-top: 1px solid #1e293b; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>创业板(ChiNext) 策略回测分析报告</h1>
+<p class="meta">
+  回测版本: v13 (后复权 + 真实A股费率) | 回测区间: 2016-01-01 ~ 2026-04-06<br>
+  样本: 10只创业板股票 × 8个独立策略 = 80个回测 | 有效: 80 | 失败: 0<br>
+  生成时间: 2026-04-07 06:27:30
+</p>
+
+<!-- 概览卡片 -->
+<div class="summary-cards">
+
+  <div class="card">
+    <div class="label">平均收益率</div>
+    <div class="value green">+19.39%</div>
+  </div>
+  <div class="card">
+    <div class="label">正收益占比</div>
+    <div class="value green">53.8%</div>
+  </div>
+  <div class="card">
+    <div class="label">平均最大回撤</div>
+    <div class="value red">27.85%</div>
+  </div>
+  <div class="card">
+    <div class="label">平均夏普比率</div>
+    <div class="value green">0.1418</div>
+  </div>
+  <div class="card">
+    <div class="label">零交易占比</div>
+    <div class="value yellow">0.0%</div>
+  </div>
+  <div class="card">
+    <div class="label">最佳策略(平均)</div>
+    <div class="value green">动量策略</div>
+  </div>
+</div>
+
+<h2>一、策略综合排名（按平均收益率）</h2>
+<table>
+<tr>
+  <th>排名</th><th>策略</th><th>类型</th>
+  <th>平均收益</th><th>中位收益</th><th>正收益%</th>
+  <th>夏普</th><th>平均回撤</th><th>胜率</th>
+  <th>平均交易</th><th>零交易%</th>
+</tr>
+<tr class="rank-1">
+  <td class="bold">1</td>
+  <td>动量策略</td>
+  <td><span class="tag tag-trend">趋势</span></td>
+  <td class="bold green">+67.6%</td>
+  <td>24.09%</td>
+  <td>60.0%</td>
+  <td>0.2708</td>
+  <td>48.11%</td>
+  <td>38.75%</td>
+  <td>58.3</td>
+  <td class="">0.0%</td>
+</tr><tr class="">
+  <td class="bold">2</td>
+  <td>ATR海龟策略</td>
+  <td><span class="tag tag-trend">趋势</span></td>
+  <td class="bold green">+41.12%</td>
+  <td>32.92%</td>
+  <td>60.0%</td>
+  <td>0.3318</td>
+  <td>40.92%</td>
+  <td>37.39%</td>
+  <td>31.8</td>
+  <td class="">0.0%</td>
+</tr><tr class="">
+  <td class="bold">3</td>
+  <td>MACD策略</td>
+  <td><span class="tag tag-trend">趋势</span></td>
+  <td class="bold green">+33.82%</td>
+  <td>23.0%</td>
+  <td>70.0%</td>
+  <td>0.9851</td>
+  <td>26.98%</td>
+  <td>39.57%</td>
+  <td>19.5</td>
+  <td class="">0.0%</td>
+</tr><tr class="">
+  <td class="bold">4</td>
+  <td>布林带策略</td>
+  <td><span class="tag tag-reversal">反转</span></td>
+  <td class="bold green">+10.4%</td>
+  <td>6.65%</td>
+  <td>80.0%</td>
+  <td>0.6804</td>
+  <td>11.72%</td>
+  <td>48.46%</td>
+  <td>7.4</td>
+  <td class="">0.0%</td>
+</tr><tr class="">
+  <td class="bold">5</td>
+  <td>回调入场策略</td>
+  <td><span class="tag tag-trend">趋势</span></td>
+  <td class="bold green">+7.94%</td>
+  <td>0.33%</td>
+  <td>50.0%</td>
+  <td>0.0812</td>
+  <td>33.02%</td>
+  <td>29.55%</td>
+  <td>15.3</td>
+  <td class="">0.0%</td>
+</tr><tr class="">
+  <td class="bold">6</td>
+  <td>双均线策略</td>
+  <td><span class="tag tag-trend">趋势</span></td>
+  <td class="bold green">+3.82%</td>
+  <td>-2.51%</td>
+  <td>40.0%</td>
+  <td>0.0494</td>
+  <td>10.09%</td>
+  <td>39.17%</td>
+  <td>2.3</td>
+  <td class="">0.0%</td>
+</tr><tr class="">
+  <td class="bold">7</td>
+  <td>布林带+RSI组合</td>
+  <td><span class="tag tag-reversal">反转</span></td>
+  <td class="bold red">-2.76%</td>
+  <td>-9.61%</td>
+  <td>40.0%</td>
+  <td>-0.3524</td>
+  <td>31.02%</td>
+  <td>38.7%</td>
+  <td>24.7</td>
+  <td class="">0.0%</td>
+</tr><tr class="rank-worst">
+  <td class="bold">8</td>
+  <td>RSI超买超卖</td>
+  <td><span class="tag tag-reversal">反转</span></td>
+  <td class="bold red">-6.78%</td>
+  <td>-7.57%</td>
+  <td>30.0%</td>
+  <td>-0.9116</td>
+  <td>20.92%</td>
+  <td>32.68%</td>
+  <td>7.8</td>
+  <td class="">0.0%</td>
+</tr></table>
+<h2>二、策略 × 股票 收益矩阵（%）</h2>
+<table>
+<tr><th>策略 \ 股票</th><th>东方财富<br><small>300059</small></th><th>爱尔眼科<br><small>300015</small></th><th>同花顺<br><small>300033</small></th><th>亿纬锂能<br><small>300014</small></th><th>乐普医疗<br><small>300003</small></th><th>汇川技术<br><small>300124</small></th><th>阳光电源<br><small>300274</small></th><th>宁德时代<br><small>300750</small></th><th>沃森生物<br><small>300142</small></th><th>泰格医药<br><small>300039</small></th><th>平均</th><th>中位</th></tr><tr><td class='bold'>双均线策略</td><td class='green'>+12.11%</td><td class='red'>-2.17%</td><td class='green'>+18.35%</td><td class='green'>+38.24%</td><td class='red'>-3.39%</td><td class='red'>-8.94%</td><td class='red'>-2.86%</td><td class='green'>+1.3%</td><td class='red'>-8.69%</td><td class='red'>-5.77%</td><td class='bold green'>+3.82%</td><td>-2.51%</td></tr><tr><td class='bold'>RSI超买超卖</td><td class='red'>-33.76%</td><td class='red'>-7.06%</td><td class='red'>-13.71%</td><td class='red'>-1.11%</td><td class='red'>-8.09%</td><td class='green'>+17.5%</td><td class='red'>-13.54%</td><td class='green'>+0.64%</td><td class='green'>+22.72%</td><td class='red'>-31.4%</td><td class='bold red'>-6.78%</td><td>-7.57%</td></tr><tr><td class='bold'>MACD策略</td><td class='green'>+15.82%</td><td class='red'>-33.23%</td><td class='green'>+161.43%</td><td class='red'>-1.28%</td><td class='green'>+13.95%</td><td class='red'>-1.45%</td><td class='green'>+44.04%</td><td class='green'>+52.66%</td><td class='green'>+56.07%</td><td class='green'>+30.17%</td><td class='bold green'>+33.82%</td><td>23.0%</td></tr><tr><td class='bold'>布林带策略</td><td class='green'>+44.67%</td><td class='green'>+8.44%</td><td class='green'>+11.75%</td><td class='green'>+4.87%</td><td class='red'>-4.06%</td><td class='green'>+35.44%</td><td class='green'>+0.55%</td><td class='green'>+4.8%</td><td class='red'>-14.93%</td><td class='green'>+12.5%</td><td class='bold green'>+10.4%</td><td>6.65%</td></tr><tr><td class='bold'>动量策略</td><td class='red'>-69.15%</td><td class='red'>-28.74%</td><td class='green'>+137.69%</td><td class='green'>+28.68%</td><td class='red'>-39.65%</td><td class='green'>+28.95%</td><td class='green'>+19.5%</td><td class='green'>+428.14%</td><td class='green'>+201.35%</td><td class='red'>-30.78%</td><td class='bold green'>+67.6%</td><td>24.09%</td></tr><tr><td class='bold'>布林带+RSI组合</td><td class='green'>+26.39%</td><td class='red'>-8.34%</td><td class='red'>-10.88%</td><td class='red'>-15.85%</td><td class='red'>-39.17%</td><td class='green'>+31.64%</td><td class='red'>-40.8%</td><td class='green'>+9.51%</td><td class='red'>-32.24%</td><td class='green'>+52.17%</td><td class='bold red'>-2.76%</td><td>-9.61%</td></tr><tr><td class='bold'>ATR海龟策略</td><td class='red'>-3.15%</td><td class='red'>-64.22%</td><td class='green'>+99.41%</td><td class='green'>+28.36%</td><td class='red'>-44.67%</td><td class='green'>+81.89%</td><td class='green'>+112.89%</td><td class='green'>+182.89%</td><td class='green'>+37.47%</td><td class='red'>-19.69%</td><td class='bold green'>+41.12%</td><td>32.92%</td></tr><tr><td class='bold'>回调入场策略</td><td class='red'>-35.55%</td><td class='red'>-14.87%</td><td class='green'>+17.77%</td><td class='green'>+52.1%</td><td class='red'>-2.99%</td><td class='green'>+14.25%</td><td class='red'>-29.0%</td><td class='green'>+77.04%</td><td class='green'>+2.66%</td><td class='red'>-2.0%</td><td class='bold green'>+7.94%</td><td>0.33%</td></tr><tr class='bold'><td>股票平均</td><td class='red'>-5.33%</td><td class='red'>-18.77%</td><td class='green'>+52.73%</td><td class='green'>+16.75%</td><td class='red'>-16.01%</td><td class='green'>+24.91%</td><td class='green'>+11.35%</td><td class='green'>+94.62%</td><td class='green'>+33.05%</td><td class='green'>+0.65%</td><td class='green'>+19.4%</td><td>14.05%</td></tr></table>
+<h2>三、各股票最佳/最差策略</h2>
+<table>
+<tr><th>股票</th><th>行业</th><th>8策略平均</th><th>最佳策略</th><th>最佳收益</th><th>最差策略</th><th>最差收益</th><th>正收益策略数</th></tr><tr>
+  <td class="bold">东方财富</td>
+  <td>券商+互联网</td>
+  <td class="bold red">-5.33%</td>
+  <td>布林带策略</td>
+  <td class="green">+44.67%</td>
+  <td>动量策略</td>
+  <td class="red">-69.15%</td>
+  <td>4/8</td>
+</tr><tr>
+  <td class="bold">爱尔眼科</td>
+  <td>医疗服务</td>
+  <td class="bold red">-18.77%</td>
+  <td>布林带策略</td>
+  <td class="green">+8.44%</td>
+  <td>ATR海龟策略</td>
+  <td class="red">-64.22%</td>
+  <td>1/8</td>
+</tr><tr>
+  <td class="bold">同花顺</td>
+  <td>金融科技</td>
+  <td class="bold green">+52.73%</td>
+  <td>MACD策略</td>
+  <td class="green">+161.43%</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-13.71%</td>
+  <td>6/8</td>
+</tr><tr>
+  <td class="bold">亿纬锂能</td>
+  <td>锂电池</td>
+  <td class="bold green">+16.75%</td>
+  <td>回调入场策略</td>
+  <td class="green">+52.1%</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-15.85%</td>
+  <td>5/8</td>
+</tr><tr>
+  <td class="bold">乐普医疗</td>
+  <td>医疗器械</td>
+  <td class="bold red">-16.01%</td>
+  <td>MACD策略</td>
+  <td class="green">+13.95%</td>
+  <td>ATR海龟策略</td>
+  <td class="red">-44.67%</td>
+  <td>1/8</td>
+</tr><tr>
+  <td class="bold">汇川技术</td>
+  <td>工控自动化</td>
+  <td class="bold green">+24.91%</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+81.89%</td>
+  <td>双均线策略</td>
+  <td class="red">-8.94%</td>
+  <td>6/8</td>
+</tr><tr>
+  <td class="bold">阳光电源</td>
+  <td>光伏逆变器</td>
+  <td class="bold green">+11.35%</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+112.89%</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-40.8%</td>
+  <td>4/8</td>
+</tr><tr>
+  <td class="bold">宁德时代</td>
+  <td>新能源电池</td>
+  <td class="bold green">+94.62%</td>
+  <td>动量策略</td>
+  <td class="green">+428.14%</td>
+  <td>RSI超买超卖</td>
+  <td class="red">+0.64%</td>
+  <td>8/8</td>
+</tr><tr>
+  <td class="bold">沃森生物</td>
+  <td>生物医药</td>
+  <td class="bold green">+33.05%</td>
+  <td>动量策略</td>
+  <td class="green">+201.35%</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-32.24%</td>
+  <td>5/8</td>
+</tr><tr>
+  <td class="bold">泰格医药</td>
+  <td>CRO医药研发</td>
+  <td class="bold green">+0.65%</td>
+  <td>布林带+RSI组合</td>
+  <td class="green">+52.17%</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-31.4%</td>
+  <td>3/8</td>
+</tr></table>
+<h2>四、各策略诊断与问题分析</h2>
+<div class="diag-box good">
+  <h3>双均线策略 <span class="tag tag-trend">趋势</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: +3.82% | 中位: -2.51% | 夏普: 0.0494 | 回撤: 10.09% | 胜率: 39.17% | 交易: 2.3</p>
+  <p>✅ 策略表现良好，未发现严重问题</p>
+</div>
+<div class="diag-box danger">
+  <h3>RSI超买超卖 <span class="tag tag-reversal">反转</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: -6.78% | 中位: -7.57% | 夏普: -0.9116 | 回撤: 20.92% | 胜率: 32.68% | 交易: 7.8</p>
+  <p>🔴 平均收益-6.78%，策略整体严重亏损</p>
+  <p>⚠️ 平均最大回撤20.92%</p>
+  <p style='color:#eab308;margin-top:6px'>💡 改进建议:</p>
+  <p style='color:#94a3b8;padding-left:16px'>→ 策略逻辑可能在创业板不适用，需要重新审视参数或逻辑</p>
+</div>
+<div class="diag-box warn">
+  <h3>MACD策略 <span class="tag tag-trend">趋势</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: +33.82% | 中位: 23.0% | 夏普: 0.9851 | 回撤: 26.98% | 胜率: 39.57% | 交易: 19.5</p>
+  <p>⚠️ 平均最大回撤26.98%</p>
+  <p>⚠️ 收益波动极大(标准差52.64%)，策略不稳定</p>
+</div>
+<div class="diag-box good">
+  <h3>布林带策略 <span class="tag tag-reversal">反转</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: +10.4% | 中位: 6.65% | 夏普: 0.6804 | 回撤: 11.72% | 胜率: 48.46% | 交易: 7.4</p>
+  <p>✅ 策略表现良好，未发现严重问题</p>
+</div>
+<div class="diag-box danger">
+  <h3>动量策略 <span class="tag tag-trend">趋势</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: +67.6% | 中位: 24.09% | 夏普: 0.2708 | 回撤: 48.11% | 胜率: 38.75% | 交易: 58.3</p>
+  <p>🔴 平均最大回撤48.11%，风险极高</p>
+  <p>⚠️ 收益波动极大(标准差151.76%)，策略不稳定</p>
+  <p style='color:#eab308;margin-top:6px'>💡 改进建议:</p>
+  <p style='color:#94a3b8;padding-left:16px'>→ 建议收紧止损或增加趋势反转保护</p>
+</div>
+<div class="diag-box warn">
+  <h3>布林带+RSI组合 <span class="tag tag-reversal">反转</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: -2.76% | 中位: -9.61% | 夏普: -0.3524 | 回撤: 31.02% | 胜率: 38.7% | 交易: 24.7</p>
+  <p>⚠️ 平均收益-2.76%，策略整体亏损</p>
+  <p>🔴 平均最大回撤31.02%，风险极高</p>
+  <p>⚠️ 收益波动极大(标准差31.82%)，策略不稳定</p>
+  <p style='color:#eab308;margin-top:6px'>💡 改进建议:</p>
+  <p style='color:#94a3b8;padding-left:16px'>→ 建议收紧止损或增加趋势反转保护</p>
+</div>
+<div class="diag-box danger">
+  <h3>ATR海龟策略 <span class="tag tag-trend">趋势</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: +41.12% | 中位: 32.92% | 夏普: 0.3318 | 回撤: 40.92% | 胜率: 37.39% | 交易: 31.8</p>
+  <p>🔴 平均最大回撤40.92%，风险极高</p>
+  <p>⚠️ 收益波动极大(标准差77.89%)，策略不稳定</p>
+  <p style='color:#eab308;margin-top:6px'>💡 改进建议:</p>
+  <p style='color:#94a3b8;padding-left:16px'>→ 建议收紧止损或增加趋势反转保护</p>
+</div>
+<div class="diag-box danger">
+  <h3>回调入场策略 <span class="tag tag-trend">趋势</span></h3>
+  <p style="margin:4px 0;color:#94a3b8">平均: +7.94% | 中位: 0.33% | 夏普: 0.0812 | 回撤: 33.02% | 胜率: 29.55% | 交易: 15.3</p>
+  <p>🔴 平均最大回撤33.02%，风险极高</p>
+  <p>⚠️ 平均胜率29.55%，交易质量差</p>
+  <p>⚠️ 收益波动极大(标准差34.78%)，策略不稳定</p>
+  <p style='color:#eab308;margin-top:6px'>💡 改进建议:</p>
+  <p style='color:#94a3b8;padding-left:16px'>→ 建议收紧止损或增加趋势反转保护</p>
+  <p style='color:#94a3b8;padding-left:16px'>→ 入场信号噪音过多，需优化确认条件</p>
+</div>
+<h2>五、创业板适配性分析与改进方向</h2>
+
+<h3>5.1 创业板特征</h3>
+<div class="diag-box">
+  <p>创业板股票相比主板有显著差异：</p>
+  <p>• <strong>涨跌幅限制±20%</strong>（主板±10%），单日波动更大</p>
+  <p>• <strong>成长性强</strong>，科技/医药占比高，估值波动大</p>
+  <p>• <strong>游资活跃</strong>，短线波动剧烈，技术指标噪音更多</p>
+  <p>• <strong>趋势持续性差</strong>，快速拉涨后容易A杀</p>
+</div>
+
+<h3>5.2 策略表现总评</h3>
+<div class="diag-box"><p>✅ 8策略在创业板平均收益+19.39%，策略整体在创业板有效</p>
+  <p style="margin-top:10px"><strong>趋势类策略平均:</strong> 30.86% | <strong>反转类策略平均:</strong> 0.29%</p>
+  <p>→ 趋势策略更适合创业板（差异: 30.57%）</p>
+</div>
+
+<h3>5.3 核心改进建议</h3>
+<ul class="improve-list">
+  <li><strong>创业板涨跌幅±20%适配</strong>
+    <br>→ ATR止损倍数对创业板应更宽松（2.0→2.5），避免被正常波动震出
+    <br>→ 涨跌停过滤阈值需从3%调整为5%+（创业板±20%限制下3%跳空很常见）
+  </li>
+  <li><strong>波动率差异化参数</strong>
+    <br>→ 创业板平均波动率高于主板，ADX阈值应适当降低（20→18）
+    <br>→ 动量策略的突破阈值（5%）在创业板可能偏低，容易产生假突破信号
+  </li>
+  <li><strong>趋势跟踪 vs 均值回归</strong>
+    <br>→ 创业板趋势持续性差，纯趋势策略容易在快速反转中亏损
+    <br>→ 趋势策略在创业板表现优于反转
+    <br>→ 建议在组合策略中根据板块（创业板 vs 主板）动态调整策略权重
+  </li>
+  <li><strong>创业板专属过滤规则</strong>
+    <br>→ 增加20cm涨停附近不追涨规则
+    <br>→ 创业板次新股（上市<2年）波动极端，应单独处理或排除
+    <br>→ 创业板龙头效应更明显，可增加市值/成交量排名过滤
+  </li>
+  <li><strong>冷却期优化</strong>
+    <br>→ 创业板波动大，止损退出后快速反弹概率高，冷却期应适当缩短
+    <br>→ 止盈退出可短冷却甚至无冷却，硬止损后长冷却
+  </li>
+</ul>
+
+<h2>附录：完整回测数据</h2>
+<table>
+<tr><th>股票</th><th>行业</th><th>策略</th><th>收益率%</th><th>夏普</th><th>最大回撤%</th><th>交易次数</th><th>胜率%</th></tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>ATR海龟策略</td>
+  <td class="red">-44.67%</td>
+  <td>-0.9852</td>
+  <td>56.95%</td>
+  <td>33</td>
+  <td>24.24%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-39.17%</td>
+  <td>-1.6983</td>
+  <td>46.22%</td>
+  <td>26</td>
+  <td>23.08%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>布林带策略</td>
+  <td class="red">-4.06%</td>
+  <td>-0.2905</td>
+  <td>24.72%</td>
+  <td>12</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>双均线策略</td>
+  <td class="red">-3.39%</td>
+  <td>-1.3815</td>
+  <td>9.15%</td>
+  <td>2</td>
+  <td>0.0%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>MACD策略</td>
+  <td class="green">+13.95%</td>
+  <td>0.4691</td>
+  <td>25.51%</td>
+  <td>24</td>
+  <td>37.5%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>动量策略</td>
+  <td class="red">-39.65%</td>
+  <td>-0.4967</td>
+  <td>60.86%</td>
+  <td>61</td>
+  <td>32.79%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>回调入场策略</td>
+  <td class="red">-2.99%</td>
+  <td>-0.0413</td>
+  <td>34.83%</td>
+  <td>14</td>
+  <td>28.57%</td>
+</tr><tr>
+  <td>乐普医疗</td><td>医疗器械</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-8.09%</td>
+  <td>-0.78</td>
+  <td>25.48%</td>
+  <td>10</td>
+  <td>20.0%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+28.36%</td>
+  <td>0.4921</td>
+  <td>37.16%</td>
+  <td>32</td>
+  <td>46.88%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-15.85%</td>
+  <td>-0.4669</td>
+  <td>33.21%</td>
+  <td>26</td>
+  <td>38.46%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>布林带策略</td>
+  <td class="green">+4.87%</td>
+  <td>0.424</td>
+  <td>13.67%</td>
+  <td>8</td>
+  <td>37.5%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>双均线策略</td>
+  <td class="green">+38.24%</td>
+  <td>6.4919</td>
+  <td>8.75%</td>
+  <td>1</td>
+  <td>100.0%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>MACD策略</td>
+  <td class="red">-1.28%</td>
+  <td>0.2378</td>
+  <td>41.43%</td>
+  <td>15</td>
+  <td>40.0%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>动量策略</td>
+  <td class="green">+28.68%</td>
+  <td>0.3827</td>
+  <td>53.89%</td>
+  <td>63</td>
+  <td>39.68%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>回调入场策略</td>
+  <td class="green">+52.1%</td>
+  <td>1.3033</td>
+  <td>28.81%</td>
+  <td>17</td>
+  <td>35.29%</td>
+</tr><tr>
+  <td>亿纬锂能</td><td>锂电池</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-1.11%</td>
+  <td>-0.2922</td>
+  <td>8.56%</td>
+  <td>3</td>
+  <td>66.67%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>ATR海龟策略</td>
+  <td class="red">-64.22%</td>
+  <td>-0.9095</td>
+  <td>66.24%</td>
+  <td>30</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-8.34%</td>
+  <td>-0.2381</td>
+  <td>21.89%</td>
+  <td>31</td>
+  <td>48.39%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>布林带策略</td>
+  <td class="green">+8.44%</td>
+  <td>0.5938</td>
+  <td>12.77%</td>
+  <td>11</td>
+  <td>36.36%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>双均线策略</td>
+  <td class="red">-2.17%</td>
+  <td>-0.2462</td>
+  <td>19.87%</td>
+  <td>3</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>MACD策略</td>
+  <td class="red">-33.23%</td>
+  <td>-1.0909</td>
+  <td>49.48%</td>
+  <td>22</td>
+  <td>22.73%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>动量策略</td>
+  <td class="red">-28.74%</td>
+  <td>-0.1992</td>
+  <td>51.43%</td>
+  <td>40</td>
+  <td>37.5%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>回调入场策略</td>
+  <td class="red">-14.87%</td>
+  <td>-0.167</td>
+  <td>39.0%</td>
+  <td>13</td>
+  <td>53.85%</td>
+</tr><tr>
+  <td>爱尔眼科</td><td>医疗服务</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-7.06%</td>
+  <td>-0.7616</td>
+  <td>13.76%</td>
+  <td>6</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+99.41%</td>
+  <td>1.147</td>
+  <td>27.03%</td>
+  <td>31</td>
+  <td>38.71%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-10.88%</td>
+  <td>-0.2243</td>
+  <td>24.72%</td>
+  <td>28</td>
+  <td>35.71%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>布林带策略</td>
+  <td class="green">+11.75%</td>
+  <td>1.0706</td>
+  <td>10.12%</td>
+  <td>7</td>
+  <td>57.14%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>双均线策略</td>
+  <td class="green">+18.35%</td>
+  <td>2.8316</td>
+  <td>16.26%</td>
+  <td>4</td>
+  <td>50.0%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>MACD策略</td>
+  <td class="green">+161.43%</td>
+  <td>4.0836</td>
+  <td>8.61%</td>
+  <td>14</td>
+  <td>57.14%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>动量策略</td>
+  <td class="green">+137.69%</td>
+  <td>0.8983</td>
+  <td>34.85%</td>
+  <td>61</td>
+  <td>40.98%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>回调入场策略</td>
+  <td class="green">+17.77%</td>
+  <td>0.5871</td>
+  <td>26.38%</td>
+  <td>18</td>
+  <td>27.78%</td>
+</tr><tr>
+  <td>同花顺</td><td>金融科技</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-13.71%</td>
+  <td>-1.7064</td>
+  <td>16.61%</td>
+  <td>7</td>
+  <td>14.29%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>ATR海龟策略</td>
+  <td class="red">-19.69%</td>
+  <td>-0.2083</td>
+  <td>39.4%</td>
+  <td>33</td>
+  <td>27.27%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>布林带+RSI组合</td>
+  <td class="green">+52.17%</td>
+  <td>1.0802</td>
+  <td>24.08%</td>
+  <td>23</td>
+  <td>56.52%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>布林带策略</td>
+  <td class="green">+12.5%</td>
+  <td>4.1781</td>
+  <td>2.91%</td>
+  <td>2</td>
+  <td>100.0%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>双均线策略</td>
+  <td class="red">-5.77%</td>
+  <td>-2.1503</td>
+  <td>5.77%</td>
+  <td>1</td>
+  <td>0.0%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>MACD策略</td>
+  <td class="green">+30.17%</td>
+  <td>1.0515</td>
+  <td>20.31%</td>
+  <td>17</td>
+  <td>41.18%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>动量策略</td>
+  <td class="red">-30.78%</td>
+  <td>-0.3185</td>
+  <td>43.18%</td>
+  <td>51</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>回调入场策略</td>
+  <td class="red">-2.0%</td>
+  <td>0.0005</td>
+  <td>27.77%</td>
+  <td>11</td>
+  <td>27.27%</td>
+</tr><tr>
+  <td>泰格医药</td><td>CRO医药研发</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-31.4%</td>
+  <td>-1.4869</td>
+  <td>37.35%</td>
+  <td>10</td>
+  <td>30.0%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>ATR海龟策略</td>
+  <td class="red">-3.15%</td>
+  <td>0.1185</td>
+  <td>45.49%</td>
+  <td>31</td>
+  <td>32.26%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>布林带+RSI组合</td>
+  <td class="green">+26.39%</td>
+  <td>0.5728</td>
+  <td>30.33%</td>
+  <td>28</td>
+  <td>42.86%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>布林带策略</td>
+  <td class="green">+44.67%</td>
+  <td>2.4904</td>
+  <td>8.5%</td>
+  <td>12</td>
+  <td>58.33%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>双均线策略</td>
+  <td class="green">+12.11%</td>
+  <td>5.0991</td>
+  <td>6.65%</td>
+  <td>2</td>
+  <td>50.0%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>MACD策略</td>
+  <td class="green">+15.82%</td>
+  <td>0.8677</td>
+  <td>31.5%</td>
+  <td>10</td>
+  <td>50.0%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>动量策略</td>
+  <td class="red">-69.15%</td>
+  <td>-0.8869</td>
+  <td>74.15%</td>
+  <td>70</td>
+  <td>25.71%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>回调入场策略</td>
+  <td class="red">-35.55%</td>
+  <td>-1.1784</td>
+  <td>40.28%</td>
+  <td>16</td>
+  <td>12.5%</td>
+</tr><tr>
+  <td>东方财富</td><td>券商+互联网</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-33.76%</td>
+  <td>-2.285</td>
+  <td>33.76%</td>
+  <td>10</td>
+  <td>20.0%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+81.89%</td>
+  <td>0.6801</td>
+  <td>45.65%</td>
+  <td>32</td>
+  <td>43.75%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>布林带+RSI组合</td>
+  <td class="green">+31.64%</td>
+  <td>0.7765</td>
+  <td>23.26%</td>
+  <td>27</td>
+  <td>55.56%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>布林带策略</td>
+  <td class="green">+35.44%</td>
+  <td>2.5895</td>
+  <td>7.85%</td>
+  <td>6</td>
+  <td>83.33%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>双均线策略</td>
+  <td class="red">-8.94%</td>
+  <td>-1.5616</td>
+  <td>10.72%</td>
+  <td>4</td>
+  <td>25.0%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>MACD策略</td>
+  <td class="red">-1.45%</td>
+  <td>0.0084</td>
+  <td>36.19%</td>
+  <td>29</td>
+  <td>24.14%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>动量策略</td>
+  <td class="green">+28.95%</td>
+  <td>0.3004</td>
+  <td>58.71%</td>
+  <td>63</td>
+  <td>42.86%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>回调入场策略</td>
+  <td class="green">+14.25%</td>
+  <td>0.3425</td>
+  <td>39.6%</td>
+  <td>20</td>
+  <td>25.0%</td>
+</tr><tr>
+  <td>汇川技术</td><td>工控自动化</td>
+  <td>RSI超买超卖</td>
+  <td class="green">+17.5%</td>
+  <td>0.9415</td>
+  <td>19.24%</td>
+  <td>10</td>
+  <td>50.0%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+37.47%</td>
+  <td>0.5869</td>
+  <td>29.82%</td>
+  <td>31</td>
+  <td>41.94%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-32.24%</td>
+  <td>-2.1056</td>
+  <td>37.76%</td>
+  <td>19</td>
+  <td>21.05%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>布林带策略</td>
+  <td class="red">-14.93%</td>
+  <td>-5.4627</td>
+  <td>15.89%</td>
+  <td>5</td>
+  <td>0.0%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>双均线策略</td>
+  <td class="red">-8.69%</td>
+  <td>-8.4819</td>
+  <td>10.18%</td>
+  <td>2</td>
+  <td>0.0%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>MACD策略</td>
+  <td class="green">+56.07%</td>
+  <td>1.5101</td>
+  <td>17.88%</td>
+  <td>23</td>
+  <td>43.48%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>动量策略</td>
+  <td class="green">+201.35%</td>
+  <td>1.0919</td>
+  <td>27.19%</td>
+  <td>60</td>
+  <td>48.33%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>回调入场策略</td>
+  <td class="green">+2.66%</td>
+  <td>0.1284</td>
+  <td>35.39%</td>
+  <td>17</td>
+  <td>35.29%</td>
+</tr><tr>
+  <td>沃森生物</td><td>生物医药</td>
+  <td>RSI超买超卖</td>
+  <td class="green">+22.72%</td>
+  <td>1.4239</td>
+  <td>16.39%</td>
+  <td>8</td>
+  <td>62.5%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+112.89%</td>
+  <td>0.908</td>
+  <td>33.91%</td>
+  <td>40</td>
+  <td>37.5%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>布林带+RSI组合</td>
+  <td class="red">-40.8%</td>
+  <td>-1.7973</td>
+  <td>48.43%</td>
+  <td>26</td>
+  <td>26.92%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>布林带策略</td>
+  <td class="green">+0.55%</td>
+  <td>0.0247</td>
+  <td>10.17%</td>
+  <td>7</td>
+  <td>28.57%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>双均线策略</td>
+  <td class="red">-2.86%</td>
+  <td>-0.9584</td>
+  <td>9.22%</td>
+  <td>3</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>MACD策略</td>
+  <td class="green">+44.04%</td>
+  <td>1.0373</td>
+  <td>19.1%</td>
+  <td>26</td>
+  <td>46.15%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>动量策略</td>
+  <td class="green">+19.5%</td>
+  <td>0.2977</td>
+  <td>50.65%</td>
+  <td>63</td>
+  <td>41.27%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>回调入场策略</td>
+  <td class="red">-29.0%</td>
+  <td>-1.5709</td>
+  <td>32.74%</td>
+  <td>12</td>
+  <td>16.67%</td>
+</tr><tr>
+  <td>阳光电源</td><td>光伏逆变器</td>
+  <td>RSI超买超卖</td>
+  <td class="red">-13.54%</td>
+  <td>-4.1901</td>
+  <td>16.26%</td>
+  <td>4</td>
+  <td>0.0%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>ATR海龟策略</td>
+  <td class="green">+182.89%</td>
+  <td>1.4886</td>
+  <td>27.58%</td>
+  <td>25</td>
+  <td>48.0%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>布林带+RSI组合</td>
+  <td class="green">+9.51%</td>
+  <td>0.577</td>
+  <td>20.3%</td>
+  <td>13</td>
+  <td>38.46%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>布林带策略</td>
+  <td class="green">+4.8%</td>
+  <td>1.1859</td>
+  <td>10.55%</td>
+  <td>4</td>
+  <td>50.0%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>双均线策略</td>
+  <td class="green">+1.3%</td>
+  <td>0.8513</td>
+  <td>4.29%</td>
+  <td>1</td>
+  <td>100.0%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>MACD策略</td>
+  <td class="green">+52.66%</td>
+  <td>1.676</td>
+  <td>19.82%</td>
+  <td>15</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>动量策略</td>
+  <td class="green">+428.14%</td>
+  <td>1.6386</td>
+  <td>26.22%</td>
+  <td>51</td>
+  <td>45.1%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>回调入场策略</td>
+  <td class="green">+77.04%</td>
+  <td>1.4074</td>
+  <td>25.36%</td>
+  <td>15</td>
+  <td>33.33%</td>
+</tr><tr>
+  <td>宁德时代</td><td>新能源电池</td>
+  <td>RSI超买超卖</td>
+  <td class="green">+0.64%</td>
+  <td>0.0205</td>
+  <td>21.76%</td>
+  <td>10</td>
+  <td>30.0%</td>
+</tr></table>
+<div class="footer">
+  创业板策略回测分析报告 | v13 后复权 + 真实A股费率 | 生成于 2026-04-07 06:27:30<br>
+  此报告仅用于策略改进参考，不构成投资建议
+</div>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 """
 量化交易系统配置文件
+v6: 新增市场状态相关配置
 """
 import os
 from dotenv import load_dotenv
@@ -20,6 +21,10 @@ DB_PATH = os.path.join(os.path.dirname(__file__), "data", "quant.db")
 BACKTEST_START = "2022-01-01"
 BACKTEST_END   = "2024-12-31"
 INITIAL_CASH   = 1_000_000   # 初始资金 100万
+
+# ========== v6 市场状态配置 ==========
+REGIME_CSV_PATH = os.path.join(os.path.dirname(__file__), "data", "market_regime.csv")
+MACRO_CSV_PATH  = os.path.join(os.path.dirname(__file__), "data", "market_macro.csv")
 
 # ========== 支持的市场 ==========
 MARKETS = {
