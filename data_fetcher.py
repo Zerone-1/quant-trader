@@ -37,19 +37,27 @@ class DataFetcher:
     @staticmethod
     def get_cn_stock(symbol: str, start: str, end: str) -> pd.DataFrame:
         """
-        获取A股日线数据（baostock）
-        symbol: 如 '600519'（茅台，沪市）、'000001'（平安，深市）
+        获取A股日线数据（优先 akshare，失败时 fallback 到 baostock）
+        symbol: 如 '600519'（茅台，沪市）、'000001'（平安，深市）、'300124'（汇川技术，创业板）
         """
+        # 优先使用 akshare（数据更新及时，创业板/科创板覆盖好）
+        df = DataFetcher._get_cn_from_akshare(symbol, start, end)
+        if not df.empty:
+            return df
+
+        # akshare 失败 → fallback 到 baostock
+        logger.info(f"akshare 获取失败，切换到 baostock 获取 {symbol}...")
+        return DataFetcher._get_cn_from_baostock(symbol, start, end)
+
+    @staticmethod
+    def _get_cn_from_baostock(symbol: str, start: str, end: str) -> pd.DataFrame:
+        """通过 baostock 获取 A 股数据"""
         try:
-            logger.info(f"获取A股数据: {symbol} {start}~{end}")
             _bs_login()
 
-            # A 股代码校验：必须是 6 位纯数字（沪深主板/创业板/科创板）
             if not (symbol.isdigit() and len(symbol) == 6):
-                logger.warning(f"A 股代码格式无效: {symbol}，需要6位纯数字")
                 return pd.DataFrame()
 
-            # 自动判断交易所前缀：6开头(含688科创板)→sh，0/3开头→sz
             if symbol.startswith("6"):
                 bs_code = f"sh.{symbol}"
             elif symbol.startswith("0") or symbol.startswith("3"):
@@ -60,10 +68,8 @@ class DataFetcher:
             rs = bs.query_history_k_data_plus(
                 bs_code,
                 "date,open,high,low,close,volume",
-                start_date=start,
-                end_date=end,
-                frequency="d",
-                adjustflag="3"   # v13: 后复权（回测需要，当前价格=实际价格）
+                start_date=start, end_date=end,
+                frequency="d", adjustflag="3"
             )
 
             data_list = []
@@ -73,7 +79,6 @@ class DataFetcher:
             _bs_logout()
 
             if not data_list:
-                logger.warning(f"A股 {symbol} 未获取到数据，请检查代码和日期范围")
                 return pd.DataFrame()
 
             df = pd.DataFrame(data_list, columns=rs.fields)
@@ -82,15 +87,63 @@ class DataFetcher:
             df["date"] = pd.to_datetime(df["date"])
             df.set_index("date", inplace=True)
             df.dropna(inplace=True)
-            logger.info(f"A股 {symbol} 获取 {len(df)} 条记录")
+            logger.info(f"[baostock] A股 {symbol} 获取 {len(df)} 条记录")
             return df
 
         except Exception as e:
-            logger.error(f"获取A股数据失败: {e}")
+            logger.warning(f"[baostock] 获取 {symbol} 失败: {e}")
             try:
                 _bs_logout()
             except Exception:
                 pass
+            return pd.DataFrame()
+
+    @staticmethod
+    def _get_cn_from_akshare(symbol: str, start: str, end: str) -> pd.DataFrame:
+        """通过 akshare 获取 A 股数据（fallback 方案）"""
+        try:
+            import akshare as ak
+            import warnings
+            warnings.filterwarnings("ignore")
+
+            # akshare stock_zh_a_hist 使用东方财富数据源，数据更新及时
+            ak_start = start.replace("-", "")
+            ak_end = end.replace("-", "")
+
+            df = ak.stock_zh_a_hist(
+                symbol=symbol,
+                period="daily",
+                start_date=ak_start,
+                end_date=ak_end,
+                adjust="qfq"
+            )
+
+            if df is None or df.empty:
+                logger.warning(f"[akshare] A股 {symbol} 未获取到数据")
+                return pd.DataFrame()
+
+            # 统一列名
+            col_map = {"日期": "date", "开盘": "open", "收盘": "close",
+                       "最高": "high", "最低": "low", "成交量": "volume"}
+            df = df.rename(columns=col_map)
+
+            required_cols = ["date", "open", "high", "low", "close", "volume"]
+            missing = [c for c in required_cols if c not in df.columns]
+            if missing:
+                logger.warning(f"[akshare] {symbol} 缺少列: {missing}, 可用列: {list(df.columns)}")
+                return pd.DataFrame()
+
+            df = df[required_cols].copy()
+            for col in ["open", "high", "low", "close", "volume"]:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+            df["date"] = pd.to_datetime(df["date"])
+            df.set_index("date", inplace=True)
+            df.dropna(inplace=True)
+            logger.info(f"[akshare] A股 {symbol} 获取 {len(df)} 条记录")
+            return df
+
+        except Exception as e:
+            logger.error(f"[akshare] 获取 A股 {symbol} 失败: {e}")
             return pd.DataFrame()
 
     # ---------- 港股 ----------

@@ -1212,9 +1212,12 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 function dateOffset(days) {
-  // days 为负数时往前推
+  // days 为负数时往前推，正确处理跨年
   const d = new Date();
-  d.setDate(d.getDate() + days);
+  d.setFullYear(d.getFullYear(), d.getMonth(), d.getDate() + days);
+  // 如果结果超过今天，则截断为今天
+  const now = new Date();
+  if (d > now) d.setTime(now.getTime());
   return d.toISOString().slice(0, 10);
 }
 
@@ -1226,11 +1229,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const startIds  = ['bt-start', 'kl-start'];
   endIds.forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.value = endDate;
+    if (el) {
+      el.value = endDate;
+      el.max = endDate;  // 禁止选择未来日期
+    }
   });
   startIds.forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.value = startDate;
+    if (el) {
+      el.value = startDate;
+      el.max = endDate;  // 禁止选择超过结束日期
+    }
   });
   // 初始化股票搜索组件
   initStockSearch('bt');

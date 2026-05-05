@@ -33,7 +33,7 @@ code,name,pinyin_abbr
 600048,保利发展,blfz
 600050,中国联通,zglt
 600052,东望时代,dwsd
-600053,九鼎投资,jdtz
+600053,*ST九鼎,sjd
 600054,黄山旅游,hsly
 600055,万东医疗,wdyl
 600056,中国医药,zgyy
@@ -57,9 +57,9 @@ code,name,pinyin_abbr
 600077,*ST宋都,ssd
 600078,澄星股份,cxgf
 600079,ST人福,srf
-600080,金花股份,jhgf
+600080,ST金花,sjh
 600081,东风科技,dfkj
-600082,海泰发展,htfz
+600082,ST海泰,sht
 600083,*ST博信,sbx
 600085,同仁堂,trt
 600088,中视传媒,zscm
@@ -90,7 +90,7 @@ code,name,pinyin_abbr
 600115,中国东航,zgdh
 600116,三峡水利,sxsl
 600118,中国卫星,zgwx
-600119,长江投资,cjtz
+600119,*ST长投,szt
 600120,浙江东方,zjdf
 600121,郑州煤电,zzmd
 600122,*ST宏图,sht
@@ -100,7 +100,7 @@ code,name,pinyin_abbr
 600127,金健米业,jjmy
 600128,苏豪弘业,shhy
 600129,太极集团,tjjt
-600130,*ST波导,sbd
+600130,波导股份,bdgf
 600131,国网信通,gwxt
 600132,重庆啤酒,cqpj
 600133,东湖高新,dhgx
@@ -136,7 +136,7 @@ code,name,pinyin_abbr
 600176,中国巨石,zgjs
 600177,雅戈尔,yge
 600178,东安动力,dadl
-600180,瑞茂通,rmt
+600180,*ST瑞茂,srm
 600182,S佳通,sjt
 600183,生益科技,sykj
 600184,光电股份,gdgf
@@ -186,7 +186,7 @@ code,name,pinyin_abbr
 600236,桂冠电力,ggdl
 600237,铜峰电子,tfdz
 600238,*ST椰岛,syd
-600239,云南城投,ynct
+600239,ST云城,syc
 600240,退市华业,tshy
 600242,退市中昌,tszc
 600243,*ST海华,shh
@@ -203,7 +203,7 @@ code,name,pinyin_abbr
 600260,*ST凯乐,skl
 600261,阳光照明,ygzm
 600262,北方股份,bfgf
-600265,ST景谷,sjg
+600265,*ST景谷,sjg
 600266,城建发展,cjfz
 600267,海正药业,hzyy
 600268,国电南自,gdnz
@@ -278,7 +278,7 @@ code,name,pinyin_abbr
 600354,敦煌种业,dhzy
 600355,*ST精伦,sjl
 600356,恒丰纸业,hfzy
-600358,ST联合,slh
+600358,国旅联合,gllh
 600359,新农开发,xnkf
 600360,*ST华微,shw
 600361,创新新材,cxxc
@@ -288,7 +288,7 @@ code,name,pinyin_abbr
 600367,红星发展,hxfz
 600368,五洲交通,wzjt
 600369,西南证券,xnzq
-600370,三房巷,sfx
+600370,*ST三房,ssf
 600371,万向德农,wxdn
 600372,中航机载,zhjz
 600373,中文传媒,zwcm
@@ -354,7 +354,7 @@ code,name,pinyin_abbr
 600469,风神股份,fsgf
 600470,六国化工,lghg
 600475,华光环能,hghn
-600476,湘邮科技,xykj
+600476,*ST湘邮,sxy
 600477,杭萧钢构,hxgg
 600478,科力远,kly
 600479,千金药业,qjyy
@@ -404,10 +404,10 @@ code,name,pinyin_abbr
 600533,栖霞建设,qxjs
 600535,天士力,tsl
 600536,中国软件,zgrj
-600537,亿晶光电,yjgd
+600537,*ST亿晶,syj
 600538,国发股份,gfgf
 600540,新赛股份,xsgf
-600543,莫高股份,mggf
+600543,*ST莫高,smg
 600545,卓郎智能,zlzn
 600546,山煤国际,smgj
 600547,山东黄金,sdhj
@@ -438,7 +438,7 @@ code,name,pinyin_abbr
 600577,精达股份,jdgf
 600578,京能电力,jndl
 600579,中化装备,zhzb
-600580,卧龙电驱,wldq
+600580,XD卧龙电,xwld
 600582,天地科技,tdkj
 600583,海油工程,hygc
 600584,长电科技,zdkj
@@ -461,7 +461,7 @@ code,name,pinyin_abbr
 600602,云赛智联,yszl
 600603,广汇物流,ghwl
 600604,市北高新,sbgx
-600605,汇通能源,htny
+600605,XD汇通能,xhtn
 600606,绿地控股,ldkg
 600608,*ST沪科,shk
 600609,金杯汽车,jbqc
@@ -521,7 +521,7 @@ code,name,pinyin_abbr
 600675,中华企业,zhqy
 600676,交运股份,jygf
 600677,*ST航通,sht
-600678,四川金顶,scjd
+600678,ST金顶,sjd
 600679,上海凤凰,shfh
 600680,*ST上普,ssp
 600681,百川能源,bcny
@@ -567,7 +567,7 @@ code,name,pinyin_abbr
 600727,鲁北化工,lbhg
 600728,佳都科技,jdkj
 600729,重庆百货,cqbh
-600730,中国高科,zggk
+600730,*ST高科,sgk
 600731,湖南海利,hnhl
 600732,爱旭股份,axgf
 600736,苏州高新,szgx
@@ -589,7 +589,7 @@ code,name,pinyin_abbr
 600756,浪潮软件,lcrj
 600757,长江传媒,cjcm
 600758,辽宁能源,lnny
-600759,洲际油气,zjyq
+600759,ST洲际,szj
 600760,中航沈飞,zhsf
 600761,安徽合力,ahhl
 600763,通策医疗,tcyl
@@ -636,7 +636,7 @@ code,name,pinyin_abbr
 600815,厦工股份,sggf
 600816,建元信托,jyxt
 600817,宇通重工,ytzg
-600818,中路股份,zlgf
+600818,ST中路,szl
 600819,耀皮玻璃,ypbl
 600820,隧道股份,sdgf
 600821,金开新能,jkxn
@@ -696,7 +696,7 @@ code,name,pinyin_abbr
 600886,国投电力,gtdl
 600887,伊利股份,ylgf
 600888,新疆众和,xjzh
-600889,南京化纤,njhx
+600889,*ST京化,sjh
 600890,退市中房,tszf
 600891,退市秋林,tsql
 600892,*ST大晟,sdc
@@ -759,7 +759,7 @@ code,name,pinyin_abbr
 601007,金陵饭店,jlfd
 601008,连云港,lyg
 601009,南京银行,njyh
-601010,文峰股份,wfgf
+601010,ST文峰,swf
 601011,宝泰隆,btl
 601012,隆基绿能,ljln
 601015,陕西黑猫,sxhm
@@ -841,7 +841,7 @@ code,name,pinyin_abbr
 601555,东吴证券,dwzq
 601558,退市锐电,tsrd
 601566,九牧王,jmw
-601567,三星医疗,sxyl
+601567,三星电气,sxdq
 601579,会稽山,kjs
 601588,北辰实业,bcsy
 601595,上海电影,shdy
@@ -889,8 +889,8 @@ code,name,pinyin_abbr
 601878,浙商证券,zszq
 601880,辽港股份,lggf
 601881,中国银河,zgyh
-601882,海天精工,htjg
-601886,江河集团,jhjt
+601882,XD海天精,xhtj
+601886,XD江河集,xjhj
 601888,中国中免,zgzm
 601890,亚星锚链,yxml
 601898,中煤能源,zmny
@@ -926,8 +926,8 @@ code,name,pinyin_abbr
 603003,退市龙宇,tsly
 603005,晶方科技,jfkj
 603006,联明股份,lmgf
-603007,*ST花王,shw
-603008,喜临门,xlm
+603007,花王股份,hwgf
+603008,ST喜临门,sxlm
 603009,北特科技,btkj
 603010,万盛股份,wsgf
 603011,合锻智能,hdzn
@@ -1042,7 +1042,7 @@ code,name,pinyin_abbr
 603258,电魂网络,dhwl
 603260,合盛硅业,hsgy
 603266,天龙股份,tlgf
-603268,*ST松发,ssf
+603268,松发股份,sfgf
 603269,海鸥股份,hogf
 603277,银都股份,ydgf
 603278,大业股份,dygf
@@ -1082,7 +1082,7 @@ code,name,pinyin_abbr
 603356,华菱精工,hljg
 603357,设计总院,sjzy
 603358,华达科技,hdkj
-603359,东珠生态,dzst
+603359,*ST东珠,sdz
 603360,百傲化学,bahx
 603363,傲农生物,answ
 603365,水星家纺,sxjf
@@ -1130,7 +1130,7 @@ code,name,pinyin_abbr
 603555,ST贵人,sgr
 603556,海兴电力,hxdl
 603557,ST起步,sqb
-603558,健盛集团,jsjt
+603558,XD健盛集,xjsj
 603559,ST通脉,stm
 603566,普莱柯,plk
 603567,珍宝岛,zbd
@@ -1180,7 +1180,7 @@ code,name,pinyin_abbr
 603668,天马科技,tmkj
 603669,灵康药业,lkyy
 603676,卫信康,wxk
-603677,奇精机械,qjjx
+603677,XD奇精机,xqjj
 603678,火炬电子,hjdz
 603679,华体科技,htkj
 603680,今创集团,jcjt
@@ -1205,7 +1205,7 @@ code,name,pinyin_abbr
 603726,朗迪集团,ldjt
 603727,博迈科,bmk
 603728,鸣志电器,mzdq
-603729,龙韵股份,lygf
+603729,ST龙韵,sly
 603730,岱美股份,dmgf
 603737,三棵树,sks
 603738,泰晶科技,tjkj
@@ -1239,7 +1239,7 @@ code,name,pinyin_abbr
 603823,百合花,bhh
 603825,ST华扬,shy
 603826,坤彩科技,kckj
-603828,ST柯利达,skld
+603828,*ST利达,sld
 603829,洛凯股份,lkgf
 603833,欧派家居,opjj
 603838,*ST四通,sst
@@ -1283,7 +1283,7 @@ code,name,pinyin_abbr
 603918,金桥信息,jqxx
 603919,金徽酒,jhj
 603920,世运电路,sydl
-603922,金鸿顺,jhs
+603922,ST金鸿顺,sjhs
 603926,铁流股份,tlgf
 603928,兴业股份,xygf
 603929,亚翔集成,yxjc
@@ -1293,7 +1293,7 @@ code,name,pinyin_abbr
 603938,三孚股份,sfgf
 603939,益丰药房,yfyf
 603958,哈森股份,hsgf
-603959,百利科技,blkj
+603959,ST百利,sbl
 603960,克来机电,kljd
 603963,*ST大药,sdy
 603966,法兰泰克,fltk
@@ -1324,11 +1324,11 @@ code,name,pinyin_abbr
 000007,全新好,qxh
 000008,神州高铁,szgt
 000009,中国宝安,zgba
-000010,美丽生态,mlst
+000010,*ST美丽,sml
 000011,深物业A,swya
 000012,南玻A,nba
 000014,沙河股份,shgf
-000016,深康佳A,skja
+000016,*ST康佳A,skja
 000017,深中华A,szha
 000018,神城A退,scat
 000020,深华发A,shfa
@@ -1482,8 +1482,8 @@ code,name,pinyin_abbr
 000605,渤海股份,bhgf
 000607,华媒控股,hmkg
 000608,*ST阳光,syg
-000609,ST中迪,szd
-000610,西安旅游,xaly
+000609,*ST中迪,szd
+000610,*ST西旅,sxl
 000611,天首退,tst
 000612,焦作万方,jzwf
 000613,东海A退,dhat
@@ -1499,13 +1499,13 @@ code,name,pinyin_abbr
 000628,高新发展,gxfz
 000630,铜陵有色,tlys
 000631,顺发恒能,sfhn
-000632,三木集团,smjt
+000632,ST三木,ssm
 000633,合金投资,hjtz
 000635,英力特,ylt
 000636,风华高科,fhgk
 000637,茂化实华,mhsh
 000638,*ST万方,swf
-000639,西王食品,xwsp
+000639,ST西王,sxw
 000650,仁和药业,rhyy
 000651,格力电器,gldq
 000652,泰达股份,tdgf
@@ -1577,7 +1577,7 @@ code,name,pinyin_abbr
 000739,普洛药业,plyy
 000750,国海证券,ghzq
 000751,锌业股份,xygf
-000752,ST西发,sxf
+000752,*ST西发,sxf
 000753,漳州发展,zzfz
 000755,山西高速,sxgs
 000756,新华制药,xhzy
@@ -1624,7 +1624,7 @@ code,name,pinyin_abbr
 000822,山东海化,sdhh
 000823,超声电子,csdz
 000825,太钢不锈,tgbx
-000826,启迪环境,qdhj
+000826,*ST启环,sqh
 000828,东莞控股,dgkg
 000829,天音控股,tykg
 000830,鲁西化工,lxhg
@@ -1633,7 +1633,7 @@ code,name,pinyin_abbr
 000835,长动退,zdt
 000836,ST富通,sft
 000837,秦川机床,qcjc
-000838,财信发展,cxfz
+000838,*ST发展,sfz
 000839,国安股份,gagf
 000848,承德露露,cdll
 000850,华茂股份,hmgf
@@ -1676,7 +1676,7 @@ code,name,pinyin_abbr
 000908,ST景峰,sjf
 000909,*ST数源,ssy
 000910,大亚圣象,dysx
-000911,广农糖业,gnty
+000911,*ST广糖,sgt
 000913,钱江摩托,qjmt
 000915,华特达因,htdy
 000917,电广传媒,dgcm
@@ -1835,7 +1835,7 @@ code,name,pinyin_abbr
 002099,海翔药业,hxyy
 002100,天康生物,tksw
 002101,广东鸿图,gdht
-002102,能特科技,ntkj
+002102,ST能特,snt
 002104,恒宝股份,hbgf
 002105,信隆健康,xljk
 002106,莱宝高科,lbgk
@@ -1899,12 +1899,12 @@ code,name,pinyin_abbr
 002172,澳洋健康,ayjk
 002173,创新医疗,cxyl
 002174,游族网络,yzwl
-002175,东方智造,dfzz
+002175,*ST东智,sdz
 002176,江特电机,jtdj
 002177,御银股份,yygf
 002178,延华智能,yhzn
 002179,中航光电,zhgd
-002180,纳思达,nsd
+002180,奔图科技,btkj
 002181,粤传媒,ycm
 002182,宝武镁业,bwmy
 002183,怡亚通,yyt
@@ -1930,7 +1930,7 @@ code,name,pinyin_abbr
 002204,大连重工,dlzg
 002205,国统股份,gtgf
 002206,海利得,hld
-002207,准油股份,zygf
+002207,*ST准油,szy
 002208,合肥城建,hfcj
 002209,达意隆,dyl
 002210,飞马国际,fmgj
@@ -1947,7 +1947,7 @@ code,name,pinyin_abbr
 002224,三力士,sls
 002225,濮耐股份,pngf
 002226,江南化工,jnhg
-002227,奥特迅,atx
+002227,*ST特迅,stx
 002228,合兴包装,hxbz
 002229,鸿博股份,hbgf
 002230,科大讯飞,kdxf
@@ -2033,7 +2033,7 @@ code,name,pinyin_abbr
 002319,乐通股份,ltgf
 002320,海峡股份,hxgf
 002322,理工能科,lgnk
-002323,雅博股份,ybgf
+002323,*ST雅博,syb
 002324,普利特,plt
 002325,*ST洪涛,sht
 002326,永太科技,ytkj
@@ -2068,7 +2068,7 @@ code,name,pinyin_abbr
 002356,赫美集团,hmjt
 002358,森源电气,sydq
 002359,北讯退,bxt
-002360,同德化工,tdhg
+002360,ST同德,std
 002361,神剑股份,sjgf
 002362,汉王科技,hwkj
 002363,隆基机械,ljjx
@@ -2134,7 +2134,7 @@ code,name,pinyin_abbr
 002428,云南锗业,ynzy
 002429,兆驰股份,zcgf
 002430,杭氧股份,hygf
-002431,棕榈股份,zlgf
+002431,ST棕榈,szl
 002432,九安医疗,jayl
 002433,太安退,tat
 002434,万里扬,wly
@@ -2198,7 +2198,7 @@ code,name,pinyin_abbr
 002498,汉缆股份,hlgf
 002499,科林退,klt
 002500,山西证券,sxzq
-002501,利源股份,lygf
+002501,*ST利源,sly
 002502,ST鼎龙,sdl
 002503,*ST搜特,sst
 002504,*ST弘高,shg
@@ -2218,7 +2218,7 @@ code,name,pinyin_abbr
 002522,浙江众成,zjzc
 002526,山东矿机,sdkj
 002527,新时达,xsd
-002528,ST英飞拓,syft
+002528,*ST英飞,syf
 002529,*ST海源,shy
 002530,金财互联,jchl
 002531,天顺风能,tsfn
@@ -2230,11 +2230,11 @@ code,name,pinyin_abbr
 002539,云图控股,ytkg
 002540,亚太科技,ytkj
 002541,鸿路钢构,hlgg
-002542,中化岩土,zhyt
+002542,*ST中岩,szy
 002543,万和电气,whdq
 002544,普天科技,ptkj
 002546,新联电子,xldz
-002547,春兴精工,cxjg
+002547,*ST春兴,scx
 002548,金新农,jxn
 002549,凯美特气,kmtq
 002550,千红制药,qhzy
@@ -2266,7 +2266,7 @@ code,name,pinyin_abbr
 002577,雷柏科技,lbkj
 002578,闽发铝业,mfly
 002579,中京电子,zjdz
-002581,ST未名,swm
+002581,*ST未名,swm
 002582,好想你,hxn
 002583,海能达,hnd
 002585,双星新材,sxxc
@@ -2281,7 +2281,7 @@ code,name,pinyin_abbr
 002595,豪迈科技,hmkj
 002596,海南瑞泽,hnrz
 002597,金禾实业,jhsy
-002598,山东章鼓,sdzg
+002598,ST章鼓,szg
 002599,盛通股份,stgf
 002600,领益智造,lyzz
 002601,龙佰集团,lbjt
@@ -2300,7 +2300,7 @@ code,name,pinyin_abbr
 002616,长青集团,cqjt
 002617,露笑科技,lxkj
 002618,丹邦退,dbt
-002620,ST瑞和,srh
+002620,*ST瑞和,srh
 002621,*ST美吉,smj
 002623,亚玛顿,ymd
 002624,完美世界,wmsj
@@ -2309,11 +2309,11 @@ code,name,pinyin_abbr
 002627,三峡旅游,sxly
 002628,成都路桥,cdlq
 002629,仁智股份,rzgf
-002630,ST华西,shx
+002630,*ST华西,shx
 002631,德尔未来,dewl
 002632,道明光学,dmgx
 002633,申科股份,skgf
-002634,棒杰股份,bjgf
+002634,*ST棒杰,sbj
 002635,安洁科技,ajkj
 002636,金安国纪,jagj
 002637,赞宇科技,zykj
@@ -2365,9 +2365,9 @@ code,name,pinyin_abbr
 002688,金河生物,jhsw
 002689,ST远智,syz
 002690,美亚光电,mygd
-002691,冀凯股份,jkgf
+002691,*ST冀凯,sjk
 002693,*ST双成,ssc
-002694,顾地科技,gdkj
+002694,*ST顾地,sgd
 002695,煌上煌,hsh
 002696,百洋股份,bygf
 002697,红旗连锁,hqls
@@ -2387,9 +2387,9 @@ code,name,pinyin_abbr
 002714,牧原股份,mygf
 002715,登云股份,dygf
 002716,湖南白银,hnby
-002717,ST岭南,sln
+002717,*ST岭南,sln
 002718,友邦吊顶,ybdd
-002719,麦趣尔,mqe
+002719,ST麦趣,smq
 002722,物产金轮,wcjl
 002723,小崧股份,xsgf
 002724,海洋王,hyw
@@ -2507,7 +2507,7 @@ code,name,pinyin_abbr
 002852,道道全,ddq
 002853,皮阿诺,pan
 002855,捷荣技术,jrjs
-002856,美芝股份,mzgf
+002856,*ST美芝,smz
 002858,力盛体育,lsty
 002859,洁美科技,jmkj
 002860,星帅尔,xse
@@ -2598,7 +2598,7 @@ code,name,pinyin_abbr
 300024,机器人,jqr
 300025,华星创业,hxcy
 300026,红日药业,hryy
-300027,华谊兄弟,hyxd
+300027,ST华谊,shy
 300028,金亚退,jyt
 300029,*ST天龙,stl
 300030,阳普医疗,ypyl
@@ -2613,14 +2613,14 @@ code,name,pinyin_abbr
 300041,回天新材,htxc
 300042,朗科科技,lkkj
 300043,星辉娱乐,xhyl
-300044,ST赛为,ssw
+300044,*ST赛为,ssw
 300045,华力创通,hlct
 300046,台基股份,tjgf
 300047,天源迪科,tydk
 300048,合康新能,hkxn
 300050,世纪鼎利,sjdl
 300051,琏升科技,lskj
-300052,ST中青宝,szqb
+300052,中青宝,zqb
 300053,航宇微,hyw
 300054,鼎龙股份,dlgf
 300055,万邦达,wbd
@@ -2632,7 +2632,7 @@ code,name,pinyin_abbr
 300063,天龙集团,tljt
 300065,海兰信,hlx
 300066,三川智慧,sczh
-300068,南都电源,nddy
+300068,ST南都,snd
 300069,金利华电,jlhd
 300070,碧水源,bsy
 300072,海新能科,hxnk
@@ -2644,7 +2644,7 @@ code,name,pinyin_abbr
 300078,思创智联,sczl
 300079,数码视讯,smsx
 300080,易成新能,ycxn
-300081,恒信东方,hxdf
+300081,ST恒信,shx
 300082,奥克股份,akgf
 300083,创世纪,csj
 300084,海默科技,hmkj
@@ -2679,7 +2679,7 @@ code,name,pinyin_abbr
 300120,经纬辉开,jwhk
 300121,阳谷华泰,yght
 300122,智飞生物,zfsw
-300123,亚光科技,ygkj
+300123,ST亚光,syg
 300124,汇川技术,hcjs
 300125,*ST聆达,sld
 300126,锐奇股份,rqgf
@@ -2700,12 +2700,12 @@ code,name,pinyin_abbr
 300143,盈康生命,yksm
 300144,宋城演艺,scyy
 300145,南方泵业,nfby
-300147,ST香雪,sxx
+300147,*ST香雪,sxx
 300148,天舟文化,tzwh
 300149,睿智医药,rzyy
 300150,世纪瑞尔,sjre
 300151,昌红科技,chkj
-300152,ST新动力,sxdl
+300152,*ST动力,sdl
 300153,科泰电源,ktdy
 300154,瑞凌股份,rlgf
 300155,安居宝,ajb
@@ -2760,7 +2760,7 @@ code,name,pinyin_abbr
 300209,行云科技,xykj
 300210,森远股份,sygf
 300211,*ST亿通,syt
-300212,易华录,yhl
+300212,*ST易录,syl
 300213,佳讯飞鸿,jxfh
 300214,日科化学,rkhx
 300215,电科院,dky
@@ -2790,7 +2790,7 @@ code,name,pinyin_abbr
 300242,佳云科技,jykj
 300243,瑞丰高材,rfgc
 300244,迪安诊断,dazd
-300245,天玑科技,tjkj
+300245,ST天玑,stj
 300246,宝莱特,blt
 300247,融捷健康,rjjk
 300248,新开普,xkp
@@ -2835,7 +2835,7 @@ code,name,pinyin_abbr
 300292,吴通控股,wtkg
 300293,蓝英装备,lyzb
 300294,博雅生物,bysw
-300295,三六五网,slww
+300295,*ST三六五,sslw
 300296,利亚德,lyd
 300297,蓝盾退,ldt
 300298,三诺生物,snsw
@@ -2874,7 +2874,7 @@ code,name,pinyin_abbr
 300334,津膜科技,jmkj
 300335,迪森股份,dsgf
 300336,新文退,xwt
-300338,ST开元,sky
+300338,*ST开元,sky
 300339,润和软件,rhrj
 300340,科恒股份,khgf
 300342,天银机电,tyjd
@@ -2916,7 +2916,7 @@ code,name,pinyin_abbr
 300381,溢多利,ydl
 300382,斯莱克,slk
 300384,三联虹普,slhp
-300385,雪浪环境,xlhj
+300385,ST雪浪,sxl
 300386,飞天诚信,ftcx
 300387,富邦科技,fbkj
 300388,节能国祯,jngz
@@ -3169,7 +3169,7 @@ code,name,pinyin_abbr
 300665,飞鹿股份,flgf
 300666,江丰电子,jfdz
 300667,必创科技,bckj
-300668,杰恩设计,jesj
+300668,杰恩股份,jegf
 300669,沪宁股份,hngf
 300670,大烨智能,dyzn
 300671,富满微,fmw
@@ -3278,7 +3278,7 @@ code,name,pinyin_abbr
 603706,东方环宇,dfhy
 603105,芯能科技,xnkj
 603713,密尔克卫,mekw
-002932,明德生物,mdsw
+002932,*ST明德,smd
 601869,长飞光纤,zfgx
 603657,春光科技,cgkj
 601606,长城军工,ccjg
@@ -3311,6 +3311,7 @@ code,name,pinyin_abbr
 601319,中国人保,zgrb
 300751,迈为股份,mwgf
 399102,创业板综,cybz
+399300,沪深300,hs3
 002943,宇晶股份,yjgf
 603187,海容冷链,hrll
 601860,紫金银行,zjyh
@@ -3381,7 +3382,7 @@ code,name,pinyin_abbr
 601698,中国卫通,zgwt
 603867,新化股份,xhgf
 600968,海油发展,hyfz
-300594,朗进科技,ljkj
+300594,ST朗进,slj
 002956,西麦食品,xmsp
 603687,大胜达,dsd
 603983,丸美生物,wmsw
@@ -3401,7 +3402,7 @@ code,name,pinyin_abbr
 002959,小熊电器,xxdq
 603662,柯力传感,klcg
 603115,海星股份,hxgf
-002960,青鸟消防,qnxf
+002960,青鸟智控,qnzk
 603915,国茂股份,gmgf
 300787,海能实业,hnsy
 003816,中国广核,zggh
@@ -3430,10 +3431,10 @@ code,name,pinyin_abbr
 300798,锦鸡股份,jjgf
 000998,隆平高科,lpgk
 002384,东山精密,dsjm
-002739,万达电影,wddy
+002739,儒意电影,rydy
 600069,退市银鸽,tsyg
 600076,康欣新材,kxxc
-600084,中信尼雅,zxny
+600084,*ST尼雅,sny
 600086,退市金钰,tsjy
 600117,西宁特钢,xntg
 600148,长春一东,ccyd
@@ -3453,7 +3454,7 @@ code,name,pinyin_abbr
 600378,昊华科技,hhkj
 600393,ST粤泰,syt
 600399,抚顺特钢,fstg
-600423,柳化股份,lhgf
+600423,*ST柳化,slh
 600485,*ST信威,sxw
 600512,腾达建设,tdjs
 600515,海南机场,hnjc
@@ -3485,7 +3486,7 @@ code,name,pinyin_abbr
 000035,中国天楹,zgty
 000038,大通退,dtt
 000046,*ST泛海,sfh
-000056,皇庭国际,htgj
+000056,*ST皇庭,sht
 000506,招金黄金,zjhj
 000516,国际医学,gjyx
 000533,顺钠股份,sngf
@@ -3515,7 +3516,7 @@ code,name,pinyin_abbr
 600701,退市工新,tsgx
 600711,盛屯矿业,stky
 600733,北汽蓝谷,bqlg
-600734,实达集团,sdjt
+600734,*ST实达,ssd
 600735,ST新华锦,sxhj
 600751,海航科技,hhkj
 600753,*ST海钦,shq
@@ -3648,7 +3649,7 @@ code,name,pinyin_abbr
 688051,佳华科技,jhkj
 300823,建科智能,jkzn
 603221,爱丽家居,aljj
-002977,天箭科技,tjkj
+002977,*ST天箭,stj
 688228,开普云,kpy
 688189,南新制药,nxzy
 300825,阿尔特,aet
@@ -3896,7 +3897,7 @@ code,name,pinyin_abbr
 003007,直真科技,zzkj
 605099,共创草坪,gccp
 300897,山科智能,skzn
-605336,帅丰电器,sfdq
+605336,*ST帅电,ssd
 688330,宏力达,hld
 605338,巴比食品,bbsp
 003011,海象新材,hxxc
@@ -4099,7 +4100,7 @@ code,name,pinyin_abbr
 603690,至纯科技,zckj
 002442,龙星科技,lxkj
 688018,乐鑫科技,lxkj
-002726,龙大美食,ldms
+002726,ST龙大,sld
 603843,*ST正平,szp
 002545,东方铁塔,dftt
 002252,上海莱士,shls
@@ -4177,7 +4178,7 @@ code,name,pinyin_abbr
 300682,朗新科技,lxkj
 603822,ST嘉澳,sja
 000029,深深房A,ssfa
-002647,*ST仁东,srd
+002647,仁东控股,rdkg
 002163,海南发展,hnfz
 002413,雷科防务,lkfw
 688321,微芯生物,wxsw
@@ -4256,7 +4257,7 @@ code,name,pinyin_abbr
 688639,华恒生物,hhsw
 300975,商络电子,sldz
 688682,霍莱沃,hlw
-688201,信安世纪,xasj
+688201,ST信安,sxa
 605016,百龙创园,blcy
 605117,德业股份,dygf
 300983,尤安设计,yasj
@@ -4390,7 +4391,7 @@ code,name,pinyin_abbr
 301036,双乐股份,slgf
 001212,中旗新材,zqxc
 688670,金迪克,jdk
-688511,*ST天微,stw
+688511,天微电子,twdz
 688509,正元地信,zydx
 605577,龙版传媒,lbcm
 605507,国邦医药,gbyy
@@ -4446,7 +4447,7 @@ code,name,pinyin_abbr
 301058,中粮科工,zlkg
 688103,国力电子,gldz
 301060,兰卫医学,lwyx
-688622,禾信仪器,hxyq
+688622,*ST禾信,shx
 301059,金三江,jsj
 688707,振华新材,zhxc
 605033,美邦股份,mbgf
@@ -4519,7 +4520,7 @@ code,name,pinyin_abbr
 002592,ST八菱,sbl
 300312,邦讯退,bxt
 300004,南风股份,nfgf
-300198,ST纳川,snc
+300198,*ST纳川,snc
 300444,双杰电气,sjdq
 300086,康芝药业,kzyy
 002103,广博股份,gbgf
@@ -4652,7 +4653,7 @@ code,name,pinyin_abbr
 688173,希荻微,xdw
 603150,万朗磁塑,wlcs
 688223,晶科能源,jkny
-688270,臻镭科技,zlkj
+688270,ST臻镭,szl
 688171,纬德信息,wdxx
 301217,铜冠铜箔,tgtb
 301122,采纳股份,cngf
@@ -4749,7 +4750,7 @@ code,name,pinyin_abbr
 688525,佰维存储,bwcc
 301297,富乐德,fld
 301105,鸿铭股份,hmgf
-688496,清越科技,qykj
+688496,ST清越,sqy
 001301,尚太科技,stkj
 688475,萤石网络,yswl
 301301,川宁生物,cnsw
@@ -4762,7 +4763,7 @@ code,name,pinyin_abbr
 301255,通力科技,tlkj
 688172,燕东微,ydw
 301398,星源卓镁,xyzm
-301265,华新环保,hxhb
+301265,华新科技,hxkj
 301368,丰立智能,flzn
 001223,欧克科技,okkj
 688503,聚和材料,jhcl
@@ -4841,7 +4842,7 @@ code,name,pinyin_abbr
 301183,东田微,dtw
 301107,瑜欣电子,yxdz
 688213,思特威,stw
-603272,联翔股份,lxgf
+603272,*ST联翔,slx
 301171,易点天下,ydtx
 688292,浩瀚深度,hhsd
 688203,海正生材,hzsc
@@ -5013,7 +5014,7 @@ code,name,pinyin_abbr
 688531,日联科技,rlkj
 301141,中科磁业,zkcy
 301314,科瑞思,krs
-688535,华海诚科,hhck
+688535,DR华海诚,dhhc
 688343,云天励飞,ytlf
 301203,国泰环保,gthb
 688484,南芯科技,nxkj
@@ -5096,7 +5097,7 @@ code,name,pinyin_abbr
 301395,仁信新材,rxxc
 301291,明阳电气,mydq
 688429,时创能源,scny
-688582,芯动联科,xdlk
+688582,XD芯动联,xxdl
 301210,金杨精密,jyjm
 301292,海科新源,hkxy
 301488,豪恩汽电,heqd

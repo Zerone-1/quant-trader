@@ -279,8 +279,31 @@ def _load_cn_all() -> pd.DataFrame:
         return _CN_ALL_CACHE
 
 
+def _fetch_hk_from_akshare() -> pd.DataFrame:
+    """从 akshare 拉取港股全量列表（内部函数）"""
+    import akshare as ak
+    logger.info("正在从 akshare 拉取港股全量列表（约30秒）...")
+    df = ak.stock_hk_spot()
+    if df is not None and not df.empty:
+        df = df[["代码", "中文名称"]].copy()
+        df.rename(columns={"代码": "code", "中文名称": "name"}, inplace=True)
+        df["code"] = df["code"].astype(str).str.strip()
+        df["name"] = df["name"].astype(str).str.strip()
+        df = df[df["code"].str.match(r"^\d{5}$")]
+        df = df[~df["code"].str.startswith(("8", "9"))]
+        import re
+        df["name"] = df["name"].apply(lambda n: re.sub(r"[－\-][ＲＷＳＨＫA-Z]{1,4}$", "", str(n)).strip())
+        df = df.drop_duplicates(subset=["code"])
+        return df
+    return pd.DataFrame()
+
+
 def _load_hk_all() -> pd.DataFrame:
-    """从 akshare 获取全量港股列表（带内存+CSV双重缓存）"""
+    """从 akshare 获取全量港股列表（带内存+CSV双重缓存）
+
+    优化：CSV 不存在或过期时，立即返回静态列表（不阻塞启动），
+    后台刷新由 warmup_search_cache() 负责启动。
+    """
     global _HK_ALL_CACHE
     if _HK_ALL_CACHE is not None:
         return _HK_ALL_CACHE
@@ -293,36 +316,41 @@ def _load_hk_all() -> pd.DataFrame:
             logger.info(f"港股搜索: 从本地缓存加载 {len(_HK_ALL_CACHE)} 只")
             return _HK_ALL_CACHE
 
-    # 2. CSV 过期或不存在，从 akshare 拉取
-    try:
-        import akshare as ak
-        logger.info("正在从 akshare 拉取港股全量列表（首次较慢，约30秒）...")
-        df = ak.stock_hk_spot()
-        if df is not None and not df.empty:
-            df = df[["代码", "中文名称"]].copy()
-            df.rename(columns={"代码": "code", "中文名称": "name"}, inplace=True)
-            df["code"] = df["code"].astype(str).str.strip()
-            df["name"] = df["name"].astype(str).str.strip()
-            df = df[df["code"].str.match(r"^\d{5}$")]
-            df = df[~df["code"].str.startswith(("8", "9"))]
-            import re
-            df["name"] = df["name"].apply(lambda n: re.sub(r"[－\-][ＲＷＳＨＫA-Z]{1,4}$", "", str(n)).strip())
-            df = df.drop_duplicates(subset=["code"])
-            _HK_ALL_CACHE = _add_pinyin_column(df)
-            _save_cache_csv(df, _HK_CACHE_FILE)
-            logger.info(f"港股全量缓存: {len(_HK_ALL_CACHE)} 只（含拼音索引）")
-            return _HK_ALL_CACHE
-    except Exception as e:
-        logger.warning(f"akshare 港股列表获取失败，使用静态列表: {e}")
-
-    # 3. 回退静态列表
+    # 2. CSV 不存在或过期，立即返回静态列表（不阻塞启动）
+    #    后台刷新由 warmup_search_cache() 负责
+    logger.info("港股缓存不可用，先使用静态列表（后台将刷新）...")
     static = pd.DataFrame(HK_STOCKS, columns=["code", "name"])
     _HK_ALL_CACHE = _add_pinyin_column(static)
     return _HK_ALL_CACHE
 
 
+def _fetch_us_from_akshare() -> pd.DataFrame:
+    """从 akshare 拉取美股全量列表（内部函数，可能被同步或后台调用）"""
+    import akshare as ak
+    logger.info("正在从 akshare 拉取美股全量列表（约2-3分钟）...")
+    df = ak.stock_us_spot()
+    if df is not None and not df.empty:
+        df = df[["symbol", "name", "cname"]].copy()
+        df.rename(columns={"symbol": "code", "cname": "name_cn", "name": "name_en"}, inplace=True)
+        df["code"] = df["code"].astype(str).str.strip()
+        df["name_cn"] = df["name_cn"].astype(str).str.strip()
+        df["name_en"] = df["name_en"].astype(str).str.strip()
+        df["name"] = df.apply(
+            lambda r: r["name_cn"] if r["name_cn"] else r["name_en"], axis=1
+        )
+        df["search_name"] = df["name_cn"] + " " + df["name_en"]
+        df = df[df["code"].str.len() >= 1]
+        df = df.drop_duplicates(subset=["code"])
+        return df
+    return pd.DataFrame()
+
+
 def _load_us_all() -> pd.DataFrame:
-    """从 akshare 获取全量美股列表（带内存+CSV双重缓存）"""
+    """从 akshare 获取全量美股列表（带内存+CSV双重缓存）
+
+    优化：CSV 不存在或过期时，立即返回静态列表（不阻塞启动），
+    后台刷新由 warmup_search_cache() 负责启动。
+    """
     global _US_ALL_CACHE
     if _US_ALL_CACHE is not None:
         return _US_ALL_CACHE
@@ -335,32 +363,9 @@ def _load_us_all() -> pd.DataFrame:
             logger.info(f"美股搜索: 从本地缓存加载 {len(_US_ALL_CACHE)} 只")
             return _US_ALL_CACHE
 
-    # 2. CSV 过期或不存在，从 akshare 拉取
-    try:
-        import akshare as ak
-        logger.info("正在从 akshare 拉取美股全量列表（首次较慢，约2-3分钟）...")
-        df = ak.stock_us_spot()
-        if df is not None and not df.empty:
-            df = df[["symbol", "name", "cname"]].copy()
-            df.rename(columns={"symbol": "code", "cname": "name_cn", "name": "name_en"}, inplace=True)
-            df["code"] = df["code"].astype(str).str.strip()
-            df["name_cn"] = df["name_cn"].astype(str).str.strip()
-            df["name_en"] = df["name_en"].astype(str).str.strip()
-            df["name"] = df.apply(
-                lambda r: r["name_cn"] if r["name_cn"] else r["name_en"], axis=1
-            )
-            df["search_name"] = df["name_cn"] + " " + df["name_en"]
-            df = df[df["code"].str.len() >= 1]
-            df = df.drop_duplicates(subset=["code"])
-            _US_ALL_CACHE = _add_pinyin_column(df)
-            # 保存 CSV 缓存（只保存 code, name, search_name 三个搜索必需字段）
-            _save_cache_csv(df[["code", "name", "search_name"]], _US_CACHE_FILE)
-            logger.info(f"美股全量缓存: {len(_US_ALL_CACHE)} 只（含拼音索引）")
-            return _US_ALL_CACHE
-    except Exception as e:
-        logger.warning(f"akshare 美股列表获取失败，使用静态列表: {e}")
-
-    # 3. 回退静态列表
+    # 2. CSV 不存在或过期，立即返回静态列表（不阻塞启动）
+    #    后台刷新由 warmup_search_cache() 负责
+    logger.info("美股缓存不可用，先使用静态列表（后台将刷新）...")
     static = pd.DataFrame(US_STOCKS, columns=["code", "name"])
     _US_ALL_CACHE = _add_pinyin_column(static)
     return _US_ALL_CACHE
@@ -435,7 +440,12 @@ def search_stocks(q: str, market: str = "cn", limit: int = 12) -> List[Dict]:
 
             matched = matched.copy()
             matched["_score"] = matched.apply(_score, axis=1)
-            matched = matched.sort_values(["_score", "code"]).head(limit)
+            # 动态调整 limit：纯数字前缀匹配（如搜"300"）时放大结果数，
+            # 因为代码前缀可能命中数百只股票，默认12条不够用
+            effective_limit = limit
+            if q_lower.isdigit() and len(matched) > limit:
+                effective_limit = min(len(matched), 50)  # 纯数字前缀最多50条
+            matched = matched.sort_values(["_score", "code"]).head(effective_limit)
 
             for _, row in matched.iterrows():
                 # 确定具体的市场子分类
@@ -480,7 +490,10 @@ def search_stocks(q: str, market: str = "cn", limit: int = 12) -> List[Dict]:
             matched = matched.copy()
             matched["_score"] = matched.apply(_score_hk, axis=1)
             # 同分时按代码升序（港股5位数字代码，小的排前面更直观）
-            matched = matched.sort_values(["_score", "code"]).head(limit)
+            effective_limit = limit
+            if q_lower.isdigit() and len(matched) > limit:
+                effective_limit = min(len(matched), 50)
+            matched = matched.sort_values(["_score", "code"]).head(effective_limit)
             for _, row in matched.iterrows():
                 results.append({"code": row["code"], "name": row["name"], "market": "hk"})
 
@@ -526,11 +539,14 @@ def search_stocks(q: str, market: str = "cn", limit: int = 12) -> List[Dict]:
 
             matched = matched.copy()
             matched["_score"] = matched.apply(_score_us, axis=1)
-            matched = matched.sort_values(["_score", "code"]).head(limit)
+            effective_limit = limit
+            if q_upper.isalnum() and len(matched) > limit:
+                effective_limit = min(len(matched), 50)
+            matched = matched.sort_values(["_score", "code"]).head(effective_limit)
             for _, row in matched.iterrows():
                 results.append({"code": row["code"], "name": row["name"], "market": "us"})
 
-    return results[:limit]
+    return results  # 已在各分支内部控制数量，不再二次截断
 
 
 def warmup_search_cache(background: bool = True) -> None:
@@ -542,40 +558,64 @@ def warmup_search_cache(background: bool = True) -> None:
     background=True 时，过期的缓存刷新在后台线程进行，不阻塞主线程
     background=False 时，同步等待刷新完成（用于 CLI / 测试）
     """
-    # 先尝试从 CSV 快速加载
+    # 先尝试从 CSV 快速加载（毫秒级，不阻塞）
     try:
-        _load_hk_all()  # 触发 CSV 加载
+        _load_hk_all()  # 触发 CSV 加载，若无缓存则立即返回静态列表
     except Exception as e:
         logger.warning(f"港股缓存预热失败: {e}")
     try:
-        _load_us_all()  # 触发 CSV 加载
+        _load_us_all()  # 触发 CSV 加载，若无缓存则立即返回静态列表
     except Exception as e:
         logger.warning(f"美股缓存预热失败: {e}")
 
     if background:
-        # 后台静默刷新过期的缓存
+        # 后台静默刷新过期的缓存（从 akshare 真正拉取全量数据）
         def _bg_refresh_hk():
             if _cache_age(_HK_CACHE_FILE) >= _CACHE_MAX_AGE_DAYS * 86400:
                 logger.info("[后台] 港股缓存已过期，开始静默刷新...")
-                global _HK_ALL_CACHE
-                _HK_ALL_CACHE = None  # 清除内存缓存，强制重新拉取
                 try:
-                    _load_hk_all()
+                    df = _fetch_hk_from_akshare()
+                    if not df.empty:
+                        global _HK_ALL_CACHE
+                        _HK_ALL_CACHE = _add_pinyin_column(df)
+                        _save_cache_csv(df, _HK_CACHE_FILE)
+                        logger.info(f"[后台] 港股缓存刷新完成: {len(_HK_ALL_CACHE)} 只")
                 except Exception as e:
                     logger.warning(f"[后台] 港股缓存刷新失败: {e}")
 
         def _bg_refresh_us():
             if _cache_age(_US_CACHE_FILE) >= _CACHE_MAX_AGE_DAYS * 86400:
                 logger.info("[后台] 美股缓存已过期，开始静默刷新...")
-                global _US_ALL_CACHE
-                _US_ALL_CACHE = None
                 try:
-                    _load_us_all()
+                    df = _fetch_us_from_akshare()
+                    if not df.empty:
+                        global _US_ALL_CACHE
+                        _US_ALL_CACHE = _add_pinyin_column(df)
+                        _save_cache_csv(df[["code", "name", "search_name"]], _US_CACHE_FILE)
+                        logger.info(f"[后台] 美股缓存刷新完成: {len(_US_ALL_CACHE)} 只")
                 except Exception as e:
                     logger.warning(f"[后台] 美股缓存刷新失败: {e}")
 
         threading.Thread(target=_bg_refresh_hk, daemon=True, name="hk-cache-refresh").start()
         threading.Thread(target=_bg_refresh_us, daemon=True, name="us-cache-refresh").start()
-        logger.info("搜索缓存预热完成（后台刷新已启动）")
+        logger.info("搜索缓存预热完成（后台刷新已启动，启动不再阻塞）")
     else:
+        # 同步模式：直接拉取
+        logger.info("同步模式：开始刷新缓存...")
+        try:
+            df = _fetch_hk_from_akshare()
+            if not df.empty:
+                global _HK_ALL_CACHE
+                _HK_ALL_CACHE = _add_pinyin_column(df)
+                _save_cache_csv(df, _HK_CACHE_FILE)
+        except Exception as e:
+            logger.warning(f"港股同步刷新失败: {e}")
+        try:
+            df = _fetch_us_from_akshare()
+            if not df.empty:
+                global _US_ALL_CACHE
+                _US_ALL_CACHE = _add_pinyin_column(df)
+                _save_cache_csv(df[["code", "name", "search_name"]], _US_CACHE_FILE)
+        except Exception as e:
+            logger.warning(f"美股同步刷新失败: {e}")
         logger.info("搜索缓存预热完成（同步模式）")
