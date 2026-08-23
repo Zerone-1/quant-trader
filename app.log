@@ -450,3 +450,5 @@
 127.0.0.1 - - [05/May/2026 23:38:50] "POST /api/backtest HTTP/1.1" 200 -
 2026-05-05 23:38:50.491 | INFO     | data_fetcher:_get_cn_from_akshare:142 - [akshare] A股 688256 获取 1210 条记录
 127.0.0.1 - - [05/May/2026 23:38:50] "GET /api/quote?symbol=688256&market=cn&start=2021-05-06&end=2026-05-05 HTTP/1.1" 200 -
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/resource_tracker.py:216: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
