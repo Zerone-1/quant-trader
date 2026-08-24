@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 环境变量
+.env
+
+# 日志
+*.log
+
+# 搜索缓存（运行时自动生成）
+data/search_cache/
+
+# 系统/编辑器
+.DS_Store
+.idea/
+.vscode/
